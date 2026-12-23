@@ -17,7 +17,7 @@ export function serviceErrors(service: Service, text: (key: string) => string) {
       let url: URL | undefined;
       try { url = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(value) ? value : 'https://' + value); } catch { /* report below */ }
       if (!url || !['https:', 'http:'].includes(url.protocol) || !/\w\.[a-z][a-z0-9-]+$/i.test(url.hostname) || url.username)
-        errors[field.name] = 'Enter a website address, for example example.com.';
+        errors[field.name] = 'Enter a valid website address with a domain name.';
     }
   }
   return errors;

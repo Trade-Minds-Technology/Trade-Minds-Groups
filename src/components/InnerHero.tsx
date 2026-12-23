@@ -1,5 +1,6 @@
 import { Icon } from './Icon';
 import { photo, type PhotoName } from '@/content/photos';
+import { assetPath } from '@/lib/site';
 import s from './ui.module.css';
 
 const scenes: Partial<Record<PhotoName, [string, string, string]>> = {
@@ -43,7 +44,7 @@ export function InnerHero({ image }: { image?: PhotoName }) {
     </svg>
     {file ? <figure className={s.figure}>
       <div className={s.window}><picture><img src={file.large.src} srcSet={file.srcSet} sizes="(max-width: 860px) 85vw, 42vw" width={file.large.width} height={file.large.height} alt={file.alt} fetchPriority="high" /></picture></div>
-    </figure> : <div className={s.founding}><img src="/brand/trade-minds.webp" alt="" width={180} height={161} /><strong>Trade Minds Groups</strong></div>}
+    </figure> : <div className={s.founding}><img src={assetPath('/brand/trade-minds.webp')} alt="" width={180} height={161} /><strong>Trade Minds Groups</strong></div>}
     <a href={'#'+anchor} className={s.badge}>
       <span className={s.symbol} aria-hidden="true"><Icon name={(image && accents[image]) || 'compass'} /></span>
       <small>{topic}</small><strong>{link}<Icon name="arrow" size={18} /></strong></a>

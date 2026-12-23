@@ -120,6 +120,11 @@ main:focus { outline: none; }
 }
 /* Cover the viewport on frame 0 with the loader sky gradient so the page never flashes before the startup loader mounts */
 #tmg-splash:not([aria-hidden="true"]) { position: fixed; inset: 0; z-index: 2147483646; background: linear-gradient(180deg, #d3eaff 0%, #f1f8ff 27%, #fff 57%, #f8faff 100%); touch-action: none; }
+/* The cover leaves by itself when the loader cannot start: at once without JavaScript, after 6s when its file is missing.
+   !important keeps the wait under reduced motion, which clears every other delay. */
+@media (scripting: none) { #tmg-splash { display: none; } }
+#tmg-splash:not([data-active], [aria-hidden="true"]) { animation: cover-off 1ms linear 6s forwards; animation-delay: 6s !important; }
+@keyframes cover-off { to { visibility: hidden; } }
 /* page entrances wait until the startup loader begins to lift */
 @media (prefers-reduced-motion: no-preference) {
   #tmg-splash[data-active]:not([aria-hidden]) ~ :is(header, main) :is(*, ::before, ::after) { animation-play-state: paused !important; }

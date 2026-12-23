@@ -6,7 +6,7 @@ import './controls.css';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { Motion } from '@/components/Motion';
-import { onHold } from '@/lib/site';
+import { assetPath, onHold } from '@/lib/site';
 import { office } from '@/content/company';
 import { headerNavigation } from '@/lib/navigation';
 
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   alternates: { canonical: './' },
   title: { default: 'Trade Minds Groups · Business growth and transformation', template: '%s · Trade Minds Groups' },
   description: 'Strategy, marketing, hiring, training and business systems coordinated for small and medium-sized businesses.',
-  icons: { icon: '/brand/mark.webp' },
+  icons: { icon: assetPath('/brand/mark.webp') },
   robots: { index: false, follow: false },
 };
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#d3eaff' };
@@ -28,7 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         {/* Keep the splash host stable through hydration. Its artwork lives in a shadow root. */}
         <div id="tmg-splash" suppressHydrationWarning/>
-        <Script src="/startup-loader.js" strategy="afterInteractive" data-min-ms="1100" />
+        <Script src={assetPath('/startup-loader.js')} strategy="afterInteractive" data-min-ms="1100" />
         <a className="skip" href="#main">Skip to content</a>
         {!onHold && <Header menu={headerNavigation()} />}
         <main id="main" tabIndex={-1}>{children}</main>

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { office, directions, officeAddress } from '@/content/company';
 import { navigation } from '@/lib/navigation';
-import { canLink } from '@/lib/site';
+import { assetPath, canLink } from '@/lib/site';
 import s from './Footer.module.css';
 
 export function Footer() {
@@ -16,7 +16,7 @@ export function Footer() {
       <div className="wrap">
         <div className={s.grid}>
           <div className={s.intro} data-reveal="footer">
-            <Link href="/" className={s.brand}><img src="/brand/trade-minds.webp" alt="" width={180} height={161} loading="lazy" /><span>Trade Minds <b>Groups</b></span></Link>
+            <Link href="/" className={s.brand}><img src={assetPath('/brand/trade-minds.webp')} alt="" width={180} height={161} loading="lazy" /><span>Trade Minds <b>Groups</b></span></Link>
             <address className={s.address}><a href={office.tel}>{office.phone}</a><a href={directions} target="_blank" rel="noopener noreferrer">{officeAddress}</a></address>
           </div>
           {columns.map(([title, items]) => (

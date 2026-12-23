@@ -5,7 +5,7 @@ import { Icon } from './Icon';
 
 const records=[
   ['Website','Capture the enquiry','A visitor selects an industry, describes the requirement and chooses how to be contacted.','Source and permission','Check the enquiry details'],
-  ['CMS','Keep the offer up to date','An editor confirms which services, examples and contact routes can appear on the website.','Approved content','Review before publication'],
+  ['CMS','Keep the offer up to date','An editor confirms which services, case studies and contact routes can appear on the website.','Approved content','Review before publication'],
   ['CRM','Assign a next step','Sales reviews the enquiry, assigns responsibility and agrees when to follow up.','Named owner','Schedule a conversation'],
   ['Reports','Review the handover','Check which follow-ups are due, what changed and where support or fulfilment needs to step in.','Open commitments','Review exceptions'],
 ];

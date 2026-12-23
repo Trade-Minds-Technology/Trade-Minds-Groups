@@ -63,7 +63,7 @@ export function Handover(){
   const item=frameworks[selected];
   return <div className={p.handover} data-figure="outcomes">
     <h3>Business outcomes depend on the handover.</h3>
-    <p>Example · Follow a request for a quote from the first campaign to delivery.</p>
+    <p>Follow a request for a quote from the first campaign to delivery.</p>
     <div className={p.stages} role="group" aria-label="Explore business outcomes" onKeyDown={stepKeys}>
       {handovers.map(([label],i)=>
         <button key={label} type="button" aria-pressed={i===selected} aria-controls="handover-result" onClick={()=>setSelected(i)}>

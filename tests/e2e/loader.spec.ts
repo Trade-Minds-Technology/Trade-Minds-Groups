@@ -55,3 +55,12 @@ test('page works when the loader file is missing', async ({ page }) => {
   await page.locator('[data-tmg-brand]').click();
   await page.waitForURL(url => url.pathname === '/');
 });
+
+test('without JavaScript nothing covers the page', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto('/about');
+  await page.locator('[data-tmg-brand]').click({ timeout: 5000 });
+  await page.waitForURL(url => url.pathname === '/');
+  await context.close();
+});

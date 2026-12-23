@@ -99,11 +99,26 @@ function revealBlocks() {
     const el = e.target.closest('[data-reveal].pre');
     if (el) reveal(el);
   };
+  // a press holds a block that is still sliding in, so its link cannot move away from the pointer
+  let held: Animation[] = [];
+  const hold = (e: Event) => {
+    const el = e.target instanceof Element && e.target.closest('[data-reveal]');
+    held = el ? el.getAnimations().filter(a => a.playState === 'running') : [];
+    held.forEach(a => a.pause());
+  };
+  const release = () => { held.forEach(a => a.play()); held = []; };
   const show = () => { io.disconnect(); below.forEach(el => el.classList.remove('pre')); };
   addEventListener('beforeprint', show);
   document.addEventListener('focusin', focus);
+  document.addEventListener('pointerdown', hold);
+  document.addEventListener('pointerup', release);
+  document.addEventListener('pointercancel', release);
   return () => {
     show();
+    release();
+    document.removeEventListener('pointerdown', hold);
+    document.removeEventListener('pointerup', release);
+    document.removeEventListener('pointercancel', release);
     removeEventListener('beforeprint', show);
     document.removeEventListener('focusin', focus);
   };

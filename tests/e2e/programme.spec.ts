@@ -42,7 +42,7 @@ test('Division examples respond to real actions on touch screens',async({browser
       await diagram.getByRole('button').last().tap();
       await expect(diagram.getByRole('button').last()).toHaveAttribute('aria-pressed','true');
       const example=page.locator('[data-reveal="example"]');
-      await page.locator('main a[href="#try-example"]').tap();
+      await page.locator('main a[href="#try-it"]').tap();
       if (i===0){
         await example.getByRole('slider').press('End');
         await expect(example.locator('output')).toContainText('100%');

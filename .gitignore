@@ -10,6 +10,7 @@ playwright-report/
 # Generated public assets (synced from assets/ and derived/ by npm run assets)
 public/brand/
 public/photos/
+public/one-figures/
 
 # Unused images (not referenced by the app)
 assets/brand/trade-minds.png

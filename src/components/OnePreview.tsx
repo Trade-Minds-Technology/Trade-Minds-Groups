@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { Icon } from './Icon';
 import { stepKeys } from './stepKeys';
+import { assetPath } from '@/lib/site';
 import s from './OnePreview.module.css';
 
 const capacities = [
@@ -50,7 +51,7 @@ export function CapacityOrbit({ active, select, detailed = false }: {
       </svg>}
       <span className={s.core} aria-hidden="true">
         {detailed ? <><strong>ONE</strong><small>Growth system</small></> :
-          <><img src="/brand/trade-minds.webp" alt="" width={180} height={161} loading="lazy"/><strong>Business<br/>outcomes</strong></>}
+          <><img src={assetPath('/brand/trade-minds.webp')} alt="" width={180} height={161} loading="lazy"/><strong>Business<br/>outcomes</strong></>}
       </span>
       {capacities.map((x,i)=><button key={x.name} type="button" aria-pressed={i===active}
         aria-controls={detailed?'capacity-summary':undefined} onClick={()=>select(i)}>

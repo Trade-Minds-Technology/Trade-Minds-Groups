@@ -86,7 +86,7 @@ export function CostExample() {
       <label>Potential profit improvement <strong>{rate}% per year</strong>
         <input type="range" min="0" max="50" value={rate} aria-valuetext={rate+' percent per year'} onChange={e=>setRate(Number(e.target.value))}/>
       </label>
-      <div className="actions"><button className="btn quiet" type="button" onClick={()=>{setRate(20);setProfit(20);pick(3);}}>Reset example</button>
+      <div className="actions"><button className="btn quiet" type="button" onClick={()=>{setRate(20);setProfit(20);pick(3);}}>Reset values</button>
       <Link className="link" href="/insights#cost">More scenarios <Icon name="arrow"/></Link></div>
       <p className="note">This illustration assumes a constant growth rate. Actual results depend on the business, market, investment and implementation.</p>
     </div>

@@ -29,7 +29,7 @@ export default function Catalogue() {
           </div>
         </Disclosure>}
       </SystemsChapter>
-      <Section id="industries" label="Software planning" title="What to agree before a rollout." intro="Bring an example of your current workflow. We’ll check which modules fit your process before preparing a proposal." tint>
+      <Section id="industries" label="Software planning" title="What to agree before a rollout." intro="Show us how your team works today. We’ll check which modules fit your process before preparing a proposal." tint>
         <div id="delivery" className={s.two}>
           <div><h3>Implementation and pricing</h3>
             <dl className={s.defs}>{delivery.map(([name,detail])=><div key={name}><dt>{name}</dt><dd>{detail}</dd></div>)}</dl>

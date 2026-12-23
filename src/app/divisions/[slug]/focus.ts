@@ -27,6 +27,6 @@ export const focus: Record<string, {intro:string; problem:string; cause:string; 
     intro:'Follow one enquiry across your website, team and CRM. Identify manual steps, missing records and decisions that should stay with a person.',
     cause:'Why do tools go unused?', problem:'Where does the handover break?', scope:'Processes, systems and reporting measures.',
     fit:'What needs to connect first?', questions:'Planning an implementation.',
-    ask:'Walk us through one process that involves duplicate entry or missed follow-ups.', work:'Process example'
+    ask:'Walk us through one process that involves duplicate entry or missed follow-ups.', work:'Enquiry workflow'
   }
 };

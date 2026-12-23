@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { Icon } from './Icon';
+import { assetPath } from '@/lib/site';
 import s from './DivisionFan.module.css';
 
 export interface Card { slug: string; name: string; tagline: string; need: string; outcome: string; icon: string; photo: { src: string; srcSet: string; width: number; height: number } }
@@ -110,7 +111,7 @@ export function DivisionFan({ cards, label, title }: { cards: Card[]; label: str
                 <span className={s.badge}><Icon name={c.icon} /></span>
                 <span className={s.lift}><Icon name="diagonal" /></span>
                 <div className={s.face}>
-                  {front && <span className={s.brand}><img src="/brand/trade-minds.webp" alt="" width={180} height={161} loading="lazy" />Trade Minds Groups</span>}
+                  {front && <span className={s.brand}><img src={assetPath('/brand/trade-minds.webp')} alt="" width={180} height={161} loading="lazy" />Trade Minds Groups</span>}
                   <strong>{c.name}</strong>
                   {front && <><small>{c.tagline}</small><Link href={`/divisions/${c.slug}`} aria-label={`Explore division: ${c.name}`} draggable={false}>Explore division<Icon name="diagonal" /></Link></>}
                 </div>

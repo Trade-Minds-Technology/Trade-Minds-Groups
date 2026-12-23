@@ -98,25 +98,43 @@
 #reality:where([data-section]) .symptoms .ico { width: 2.6em; height: 2.6em; border-radius: .85em; }
 
 /* 06 connection */
-#connection:where([data-section]) { background: radial-gradient(ellipse 45% 70% at 80% 70%, #4a2ea882, transparent), linear-gradient(130deg, #070d26, #17265a); }
+#connection:where([data-section]) {
+  padding-bottom:clamp(36px,4vw,76px); color:var(--navy);
+  background:radial-gradient(ellipse 40% 130% at 82% 50%,#c7e8ff,transparent 74%),
+    linear-gradient(115deg,#fcfaff 2%,#eeefff 55%,#e2edff);
+}
+#connection:where([data-section]) :is(.label,h2 em,.text-link) { color:var(--indigo); }
+#connection:where([data-section]) p { color:#354575; }
+#connection:where([data-section]) :focus-visible { outline-color:var(--indigo); }
 #connection:where([data-section]) .net-pair { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 1.6em; }
 #connection:where([data-section]) .network { padding: 1.9em 1.3em 1.2em; border-radius: clamp(22px, 2.1vw, 40px); }
-#connection:where([data-section]) .strained path { stroke: #ff9fb6; stroke-dasharray: none; opacity: .8; }
-#connection:where([data-section]) .strained circle { stroke: #ff9fb6; }
-#connection:where([data-section]) .joined { background: radial-gradient(ellipse at center, #7a3ce66b, transparent 72%), #ffffff0f; border-color: #8ddcff5c; }
-#connection:where([data-section]) .joined rect { fill: #1d2a68; }
+#connection:where([data-section]) .network figcaption { display:grid; justify-items:center; gap:.6em; text-align:center; }
+#connection:where([data-section]) .network figcaption span { font-size:clamp(12px,.76vw,15px); font-weight:680; color:#075998; letter-spacing:.13em; text-transform:uppercase; }
+#connection:where([data-section]) .strained { background:linear-gradient(140deg,#fff8fb,#ffffffad); border-color:#e4cedf; }
+#connection:where([data-section]) .strained figcaption span { color:#a03358; }
+#connection:where([data-section]) .strained path { stroke:#bd5378; stroke-dasharray:none; }
+#connection:where([data-section]) .strained circle { stroke:#cc6486; }
+#connection:where([data-section]) .joined { background:radial-gradient(ellipse at center,#ded7ff,transparent 74%),#ffffffb8; border-color:#b3c8f6; }
+#connection:where([data-section]) .joined path { stroke:#167dc0; }
+#connection:where([data-section]) .joined rect { fill:#1d2a68; stroke:#358acf; }
 #connection:where([data-section]) .halo { fill: none; stroke-width: 2; opacity: 0; transform-origin: 250px 168px; }
 #connection:where([data-section]) .joined .halo { stroke: #af82ff; }
-#connection:where([data-section]) .flow { display: none; }
-#connection:where([data-section]) .turn { position: absolute; z-index: 1; top: 50%; left: 50%; translate: -50% -50%; display: grid; place-items: center; width: clamp(54px, 4.5vw, 84px); aspect-ratio: 1; border: 5px solid #101a45; border-radius: 50%; background: linear-gradient(140deg, #8a2bff, #01a2e8); color: #fff; }
+#connection:where([data-section]) .flow { display:none; }
+#connection:where([data-section]) .turn { position: absolute; z-index: 1; top: 50%; left: 50%; translate: -50% -50%; display: grid; place-items: center; width: clamp(54px, 4.5vw, 84px); aspect-ratio: 1; border: 5px solid #fff; border-radius: 50%; background: linear-gradient(140deg, #8a2bff, #01a2e8); color: #fff; }
 #connection:where([data-section]) .turn svg { width: 42%; height: auto; }
 #connection:where([data-section]) .text-link { display: flex; width: fit-content; margin: 1.7em auto 0; }
 @media (prefers-reduced-motion: no-preference) {
-  #connection:where([data-section])[data-live] .flow { display: block; }
-  #connection:where([data-section]) .flow path { stroke: #dff6ff; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1 46; animation: flow 2.4s linear 2; }
-  #connection:where([data-section])[data-live] .halo { animation: halo 2.4s ease-out 2; }
+  /* A shared offset keeps the purple dots and their white edges in sync. */
+  #connection[data-live] .flow {
+    display:block; stroke-linecap:round; stroke-dasharray:1 59;
+    animation:connection-flow 1.5s linear infinite;
+  }
+  #connection .flow path { stroke:white; stroke-width:8; }
+  #connection .flow path:last-child { stroke:var(--indigo); stroke-width:5; }
+  #connection[data-live] .strained .halo { animation:halo 2.4s ease-out 2; }
+  #connection[data-live] .joined .halo { animation:halo 3s ease-out infinite; }
 }
-@keyframes flow { to { stroke-dashoffset: -94; } }
+@keyframes connection-flow { to { stroke-dashoffset:-60; } }
 @keyframes halo { from { opacity: .85; transform: scale(1); } to { opacity: 0; transform: scale(1.42); } }
 
 /* 09 systems: the workspace sits in a tinted panel */
@@ -275,6 +293,9 @@
   #reality:where([data-section]) .owner-shot { min-height: 0; aspect-ratio: 1.15; border-radius: 90px 24px 24px 24px; }
   #connection:where([data-section]) .net-pair { grid-template-columns: minmax(0, 1fr); gap: 1.2em; }
   #connection:where([data-section]) .turn { rotate: 90deg; }
+  #connection:where([data-section]) .network { padding:1.7em .65em 1.2em; }
+  #connection:where([data-section]) .joined { padding-top:2.1em; }
+  #connection:where([data-section]) .network text { font-size:23px; }
   #stories:where([data-section]) .case-strip { grid-template-columns: minmax(0, 1fr); gap: 1em; }
   #founder:where([data-section]) .book { min-height: 0; aspect-ratio: 1.15; border-radius: 24px 24px 24px 90px; }
   #founder:where([data-section]) li { grid-template-columns: auto 1fr; gap: 0 .9em; }

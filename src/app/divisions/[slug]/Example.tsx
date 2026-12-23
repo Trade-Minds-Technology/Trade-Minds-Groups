@@ -20,7 +20,7 @@ function Pipeline() {
 function Message() {
   const [retail,setRetail]=useState(false);
   return <figure className={e.message} data-reveal="example">
-    <figcaption>Example · textile supplier</figcaption>
+    <figcaption>Buyer messages for a textile supplier</figcaption>
     <span>Original message</span><p>“Quality fabrics and great service.”</p>
     <div className={e.pick} role="group" aria-label="Choose a buyer">
       <button type="button" aria-pressed={!retail} onClick={()=>setRetail(false)}>Uniform buyer</button>
@@ -60,7 +60,7 @@ function Practice() {
 function Workflow() {
   const [exception,setException]=useState(false);
   return <figure className={e.automation} data-reveal="example">
-    <figcaption>Example · website enquiry</figcaption>
+    <figcaption>Routing a website enquiry</figcaption>
     <ol>{[['grid','Enquiry','Capture the request'],['chip','CRM',exception?'Flag a missing owner':'Assign an owner'],
       ['person',exception?'Manager':'Sales',exception?'Choose a salesperson':'Approve a reply']].map(([icon,title,caption])=>
       <li key={title}><Icon name={icon}/><b>{title}</b><span>{caption}</span></li>)}</ol>

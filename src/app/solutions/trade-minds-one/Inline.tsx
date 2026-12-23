@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import art from '@/content/one-figures.json';
+import { assetPath } from '@/lib/site';
 import s from './direct.module.css';
 
 type Name = keyof typeof art;
@@ -51,7 +52,7 @@ export function Artwork({name,alt,className}:{name:Name;alt:string;className?:st
   const review=useContext(Review);
   if(!review) return null;
   const {width,height,page}=art[name];
-  return <img src={'/api/one-figures/'+name+'.webp'} width={width} height={height} alt={alt} data-art-page={page}
+  return <img src={assetPath('/one-figures/'+name+'.webp')} width={width} height={height} alt={alt} data-art-page={page}
     className={className} loading="lazy" decoding="async"/>;
 }
 

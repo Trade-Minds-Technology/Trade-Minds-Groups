@@ -18,7 +18,7 @@ export function validate(body: unknown, services: Service[]): { ok: true; lead: 
   if (!text('company')) errors.company = 'Enter your company name.';
   if (!text('country')) errors.country = 'Enter your country.';
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(text('email'))) errors.email = 'Enter a business email such as name@company.com.';
-  if (text('phone') && (!/^\+?[0-9 ()-]{7,22}$/.test(text('phone')) || !/^\d{7,15}$/.test(text('phone').replace(/\D/g, '')))) errors.phone = 'Use digits with the country code, for example +44 20 7946 0000.';
+  if (text('phone') && (!/^\+?[0-9 ()-]{7,22}$/.test(text('phone')) || !/^\d{7,15}$/.test(text('phone').replace(/\D/g, '')))) errors.phone = 'Enter a phone number with the country code and 7 to 15 digits.';
   if (input.privacy !== true) errors.privacy = 'Confirm that your details may be used to answer this enquiry.';
   if (text('contactMethod') === 'Phone' && !text('phone')) errors.phone = 'Add a phone number, or choose email.';
   if (service) Object.assign(errors,serviceErrors(service,text));

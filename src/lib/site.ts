@@ -12,3 +12,5 @@ export const onHold = mode === 'public' && (
 export const repository = createRepository(onHold ? [] : records, mode);
 export const canLink = repository.canLink;
 export const route = (id: number) => repository.byId(id);
+export const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+export const assetPath = (path: string) => `${basePath}${path.startsWith('/') ? path : `/${path}`}`;

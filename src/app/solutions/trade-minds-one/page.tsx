@@ -133,7 +133,7 @@ export default function One() {
     </section>
 
     <Section id="transformation" label="Business outcomes" title={<>What changes in <em>daily work?</em></>}
-      intro="Select a team to see an example. The changes depend on your business and the work you agree on.">
+      intro="Choose a team to compare how it works before and after implementation. The changes depend on your business and the agreed scope.">
       <Transformation/>
       <div className={s.details+' '+plan.resources}>
         <Disclosure id="changes" icon="layers" title="Compare all six changes"><Comparison labels={['Business area','Before','After']} rows={transformation}/></Disclosure>
@@ -169,7 +169,7 @@ export default function One() {
             <Disclosure id="differences" icon="layers" title="12 differences between providers and ONE"><Compare rows={providerComparison}/></Disclosure>
             <Disclosure id="coverage" icon="grid" title="Compare services by provider"><CoverageTable/></Disclosure>
           </div>
-          {review && <Disclosure id="story" icon="trend" title="An anonymised example from the programme"><CaseStory/></Disclosure>}
+          {review && <Disclosure id="story" icon="trend" title="Case study of a 35-person business"><CaseStory/></Disclosure>}
           <Disclosure id="experience" icon="person" title="Leadership and experience"><Experience/></Disclosure>
         </div>
       </div>
@@ -186,7 +186,7 @@ export default function One() {
       description="Find out how much time to set aside, how we work with your existing tools and how you’ll track progress."
       contact="/contact?service=trade-minds-one#enquiry" />
     <Section id="next" label="Your next step" title={<>Tell us where <em>work slows down.</em></>}
-      intro="Bring one example, such as a missed follow-up or a delayed order. We’ll help you decide where to begin.">
+      intro="Tell us about a missed follow-up, a delayed order or another recurring problem. We’ll help you decide where to begin.">
       <Disclosure icon="steps" title="What happens after your assessment?">
         <ol className={s.steps}>{['Complete the initial business questionnaire.','Attend the owner-level diagnosis discussion.','Review the findings and priority roadmap.','Choose the right starting point for implementation.'].map(item=><li key={item}>{item}</li>)}</ol>
         <h3>How we work with owners</h3>

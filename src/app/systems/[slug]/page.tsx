@@ -44,7 +44,7 @@ export default async function SystemPage({ params }: { params: Promise<{ slug: s
       <Section id="detail" label={property ? "Property operations" : "Distribution operations"} title={property ? "Review each visit and booking." : "Check quotations and pending orders."}>
         <Disclosure title={property ? "From property campaigns to booking support" : "From product campaigns to delivery coordination"} open><dl className={s.defs}>{x.functions.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl></Disclosure>
         <Disclosure title={property ? "Agent activity, visit status and bookings" : "Dealer activity, order status and stock visibility"}><dl className={s.defs}>{x.reports.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl></Disclosure>
-        <Disclosure title={property ? "Example approval for a site visit" : "Example approval for a dealer quote"}>
+        <Disclosure title={property ? "How a site visit is approved" : "How a dealer quote is approved"}>
           <p>{property ? 'Ask the demo team to verify how proposed appointments reach an agent.' : 'Confirm whether a quote can be held for a stock or credit check.'}</p>
           <ol className={s.flow}>{(x.slug === 'real-estate' ?
             [['Trigger','A site visit is requested.'],['Action','Prepare a proposed appointment for the assigned agent.'],['Approval','The agent checks availability with the buyer before confirming.'],['Exception','The unit or time is unavailable. Ask the owner to offer alternatives.']] :

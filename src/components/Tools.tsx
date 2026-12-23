@@ -93,7 +93,7 @@ export function Cost() {
         <Field name="rate" label="Assumed yearly improvement" suffix="%" value={v.rate} onChange={set('rate')} error={errors.rate} />
         <Field name="years" label="Years, 1 to 10" value={v.years} onChange={set('years')} error={errors.years} />
       </div>
-      <div className={s.row}><button type="button" className="btn quiet" onClick={() => { reset(); setCurrency('INR'); }}>Reset to the example</button></div>
+      <div className={s.row}><button type="button" className="btn quiet" onClick={() => { reset(); setCurrency('INR'); }}>Reset values</button></div>
       {r.ok && (
         <div className={s.results} aria-live="polite" data-pending={pending || undefined}>
           <p className="note">Difference over {r.value.years.length} {r.value.years.length === 1 ? 'year' : 'years'} in this scenario</p>
@@ -125,7 +125,7 @@ export function Funnel() {
         <Field name="orderValue" label="Average order value, optional" value={v.orderValue} onChange={set('orderValue')} error={errors.orderValue} />
         <label className={s.field}>Currency (no conversion)<select value={currency} onChange={(e) => setCurrency(e.target.value as Currency)}>{currencies.map(([c, n]) => <option key={c} value={c}>{n}</option>)}</select></label>
       </div>
-      <div className={s.row}><button type="button" className="btn quiet" onClick={() => { reset(); setCurrency('INR'); }}>Reset to the example</button></div>
+      <div className={s.row}><button type="button" className="btn quiet" onClick={() => { reset(); setCurrency('INR'); }}>Reset values</button></div>
       {r.ok && (
         <div className={s.results} aria-live="polite" data-pending={pending || undefined}>
           <p className="note">Customers per month in this scenario</p>
@@ -156,7 +156,7 @@ export function Checklist({ id }: { id: keyof typeof checklists }) {
   return (
     <>
       {id === 'automation' && <div className={s.example}>
-        <h3>Example workflow from enquiry to delivery</h3>
+        <h3>From enquiry to delivery</h3>
         <p>Use the checklist to see which handovers have a documented process.</p>
         <ol>{handovers.map(([stage,detail],i) => <li key={stage} data-ready={done.includes(i+1)}>
           <strong>{stage}</strong><span>{done.includes(i+1) ? 'Process in place' : 'To review'}</span><p>{detail}</p>

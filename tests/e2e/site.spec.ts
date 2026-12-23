@@ -16,6 +16,11 @@ for (const path of [...ROUTES, ...UTILITY]) {
     expect(res?.headers()['x-robots-tag']).toContain('noindex');
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page).toHaveTitle(/Trade Minds/);
+    const unwantedCopy = /\bexamples?\b|awaiting founder sign-off/i;
+    await expect(page.locator('body')).not.toContainText(unwantedCopy);
+    const labels = await page.locator('[aria-label],[alt],[placeholder],[title],meta[name="description"]').evaluateAll(nodes =>
+      nodes.flatMap(el => ['aria-label','alt','placeholder','title','content'].map(name => el.getAttribute(name))).join('\n'));
+    expect(labels).not.toMatch(unwantedCopy);
     await expect(page.locator('body')).not.toContainText(/illustrative (?:stock )?photographs?|photographs are illustrative stock/i);
     for (const width of WIDTHS) {
       await page.setViewportSize({ width, height: 844 });
@@ -292,6 +297,28 @@ test('the self-review keeps each question on screen, and typed enquiry details s
   await expect(page.locator('select[name="service"]')).toHaveValue('recruit');
 });
 
+test('a press on a link that is still sliding in stays on that link', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.setViewportSize({ width: 390, height: 664 });
+  await page.goto('/contact');
+  await expect(page.locator('#tmg-splash')).toHaveAttribute('aria-hidden', 'true', { timeout: 15000 });
+  const link = page.locator('footer').getByRole('link', { name: 'Careers', exact: true });
+  const block = page.locator('footer nav', { has: page.locator('a[href="/careers"]') });
+  await expect(block).toHaveClass(/pre/);
+  await page.addStyleTag({ content: 'footer [data-reveal] { transition-duration: 3s !important; }' });
+  await page.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+  await expect(block).not.toHaveClass(/pre/);
+  const top = () => link.evaluate((el) => el.getBoundingClientRect().top);
+  const box = (await link.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  const pressed = await top();
+  await page.waitForTimeout(500);
+  expect(Math.abs((await top()) - pressed)).toBeLessThan(1);
+  await page.mouse.up();
+  await expect(page).toHaveURL(/\/careers$/);
+});
+
 test('enlarged text: the header may wrap and the focused heading stays below it', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 720 });
   await page.goto('/assessment');
@@ -313,7 +340,7 @@ test('tools: deep links open only the chosen tool and calculate correctly', asyn
   await page.getByLabel('Enquiries per month').fill('-3');
   await expect(page.getByText('Monthly enquiries cannot be negative.')).toBeVisible();
   await expect(page.getByTestId('customers')).toHaveCount(0);
-  await page.getByRole('button', { name: 'Reset to the example' }).click();
+  await page.getByRole('button', { name: 'Reset values' }).click();
   await expect(page.getByTestId('customers')).toHaveText('20');
   // an emptied field keeps the last answer and reports its error once the visitor leaves it
   await page.getByLabel('Enquiries per month').fill('');
@@ -327,7 +354,7 @@ test('tools: deep links open only the chosen tool and calculate correctly', asyn
   for (const value of ['', '1,0']) {
     await page.getByLabel('Enquiries per month').fill(value);
     await expect(page.locator('#tool [role="alert"]')).toHaveCount(0);
-    await page.getByRole('button', { name: 'Reset to the example' }).click({ delay: 60, position: { x: 30, y: 10 } });
+    await page.getByRole('button', { name: 'Reset values' }).click({ delay: 60, position: { x: 30, y: 10 } });
     await expect(page.getByLabel('Enquiries per month')).toHaveValue('200');
   }
   const costCard = page.getByRole('link', { name: /Cost of staying stuck/ });
@@ -664,7 +691,7 @@ test('Phone paths to the industry workflow, full year and tools', async ({page})
   await scenario.locator('input[name=profit]').fill('100000');
   await expect(scenario.getByTestId('gap')).toContainText('1,36,800');
   await scenario.locator('select').selectOption('SGD');
-  await scenario.getByText('Reset to the example').click();
+  await scenario.getByText('Reset values').click();
   await expect(scenario.getByTestId('gap')).toContainText('27,36,000');
   await page.goto('/#insights');
   await page.locator('#insights a[href="/insights"]').click();
@@ -857,7 +884,7 @@ test('ONE business fit, example, comparison, frameworks, timeline and diagnostic
   await expect(page.getByRole('table',{name:'Profit in ₹ lakh'}).locator('tbody tr').last().locator('td')).toHaveText(['60.00','87.36','27.36']);
   await page.locator('#cost input').nth(1).press('Home');
   await expect(page.getByTestId('one-difference')).toHaveText('₹0.00 lakh');
-  await page.getByRole('button',{name:'Reset example'}).click();
+  await page.getByRole('button',{name:'Reset values'}).click();
   await expect(page.getByTestId('one-difference')).toHaveText('₹27.36 lakh');
   await expect(page.locator('#comparison table').first().locator('tbody tr')).toHaveCount(12);
   await expect(page.locator('#comparison table').last().locator('tbody td')).toHaveCount(50);

@@ -39,7 +39,7 @@ export default async function DivisionPage({ params }: { params: Promise<{ slug:
     <>
       {/* 01 */}
       <PageHero crumbs={[['Our Divisions', '/#divisions'], [d.name]]} label={`Trade Minds ${d.name}`} title={d.headline} lede={copy.intro} image={d.photo ?? undefined}>
-        <div className="actions"><Cta href={contact}>{record.ctaLabel}</Cta><a className="link" href="#try-example">{tryIt}<Icon name="drop" /></a></div>
+        <div className="actions"><Cta href={contact}>{record.ctaLabel}</Cta><a className="link" href="#try-it">{tryIt}<Icon name="drop" /></a></div>
       </PageHero>
       <Pathway model={path} variant={d.slug} engagement={d.engagement} />
       {/* 02–03 */}
@@ -50,7 +50,7 @@ export default async function DivisionPage({ params }: { params: Promise<{ slug:
             <p className={e.impact}>{d.consequence}</p>
             <Disclosure title={copy.cause} icon="compass"><p>{d.rootCause}</p></Disclosure>
           </div>
-          <div id="try-example"><Example slug={d.slug} /><p className={e.note}>{path.note}</p></div>
+          <div id="try-it"><span id="try-example" aria-hidden="true"/><Example slug={d.slug} /><p className={e.note}>{path.note}</p></div>
         </div>
       </Section>
       <Section id="deliverables" label={method} title={copy.scope} tint>

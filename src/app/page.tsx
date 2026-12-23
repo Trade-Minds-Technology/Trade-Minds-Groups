@@ -14,7 +14,7 @@ import { divisions } from '@/content/divisions';
 import { ninety } from '@/content/one';
 import { photo } from '@/content/photos';
 import { systems } from '@/content/systems';
-import { canLink, route, onHold } from '@/lib/site';
+import { assetPath, canLink, route, onHold } from '@/lib/site';
 import s from './home.module.css';
 
 const dayRange = (when: string) => when.replace('Days ', '').split('–').map(Number);
@@ -33,7 +33,7 @@ function Orb({ icon, id }: { icon: string; id: string }) {
 }
 
 export default function Home() {
-  if (onHold) return <div className="wrap section"><img src="/brand/mark.webp" alt="" width="54" height="48" style={{ width: 54 }} /><h1>Trade Minds Groups</h1><p className="lede">Our website is being prepared.</p></div>;
+  if (onHold) return <div className="wrap section"><img src={assetPath('/brand/mark.webp')} alt="" width="54" height="48" style={{ width: 54 }} /><h1>Trade Minds Groups</h1><p className="lede">Our website is being prepared.</p></div>;
   const cards = divisions.filter(d => route(d.id)).map(d => {
     const { large, srcSet } = photo(d.photo);
     return { slug: d.slug, name: d.name, tagline: route(d.id)!.tagline!, need: d.need, outcome: d.outcome, icon: d.icon, photo: { ...large, srcSet } };
@@ -82,7 +82,7 @@ export default function Home() {
                 <span className="sr">: {ninety.map((p) => `${p.when.toLowerCase()} ${p.name.toLowerCase()}`).join(', ')}</span>
               </Link>
             )}
-            <span className={s.script} aria-hidden="true"><img src="/art/note.svg" alt="" width={734} height={388} /><svg viewBox="0 0 70 51" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path pathLength="1" d="M9 4Q13 40 65 42M52 32l14 10-16 6" /></svg></span>
+            <span className={s.script} aria-hidden="true"><img src={assetPath('/art/note.svg')} alt="" width={734} height={388} /><svg viewBox="0 0 70 51" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path pathLength="1" d="M9 4Q13 40 65 42M52 32l14 10-16 6" /></svg></span>
           </div>
         </div>
         <ul className={`wrap ${s.portals}`} data-hero-orbs="">
@@ -128,7 +128,7 @@ export default function Home() {
           <svg className={s.bandArt} viewBox="0 0 600 420" fill="none" aria-hidden="true">
             <g className={s.bandLines} stroke="#88c7ff" opacity=".4"><ellipse cx="300" cy="210" rx="267" ry="148.5" transform="rotate(-32 300 210)" /><ellipse cx="300" cy="210" rx="306.5" ry="170" transform="rotate(-20 300 210)" /></g>
           </svg>
-          <span className={s.bandMark} data-reveal="logo" aria-hidden="true"><img src="/brand/trade-minds.webp" alt="" width={180} height={161} loading="lazy" /></span>
+          <span className={s.bandMark} data-reveal="logo" aria-hidden="true"><img src={assetPath('/brand/trade-minds.webp')} alt="" width={180} height={161} loading="lazy" /></span>
         </div>
       </section>
     </>

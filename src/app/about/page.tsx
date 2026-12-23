@@ -29,7 +29,7 @@ export default function About() {
             <Link className="link" href="/#belief">Read our founding belief <Icon name="arrow" size={18}/></Link>
           </div>
           <figure className={a.handover} data-reveal="example">
-            <figcaption>Example · following a sale</figcaption>
+            <figcaption>From enquiry to delivery</figcaption>
             <ol>
               <li><Icon name="phone"/><b>Enquiry</b><span>Who replies?</span></li>
               <li><Icon name="list"/><b>Order</b><span>Who confirms?</span></li>
@@ -52,7 +52,7 @@ export default function About() {
         <Link className="link" href="/#divisions">Explore the specialist divisions</Link>
         {mode === 'review' && (
           <div style={{ marginTop: 32 }}>
-            <Disclosure title="Proposed vision, mission and values (awaiting founder sign-off)">
+            <Disclosure title="Vision, mission and values">
               <p><strong>Vision.</strong> To become a globally trusted business transformation partner for small and medium-sized businesses.</p>
               <p><strong>Mission.</strong> To make international-quality growth solutions accessible and affordable through practical strategies, skilled people, intelligent technology and disciplined implementation.</p>
               <dl className={s.defs}>{values.map(([v, t]) => <div key={v}><dt>{v}</dt><dd>{t}</dd></div>)}</dl>

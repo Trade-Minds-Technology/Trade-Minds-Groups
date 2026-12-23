@@ -37,7 +37,7 @@ export const paths: Record<string, Pathway> = {
       ['Selection', 'Screen for evidence, structure interviews and compare the shortlist against the same criteria. Seek consent before verification.'],
       ['Onboarding', 'Confirm the offer and joining plan. Hand over to the manager for induction, expectations and a first review.'],
     ],
-    note: 'Example role brief for a sales executive — qualify inbound enquiries, record the next action and review the pipeline with the sales manager each week.',
+    note: 'A sales executive qualifies inbound enquiries, records the next action and reviews the pipeline with the sales manager each week.',
     link: '/contact?service=recruit', action: 'Prepare a hiring brief',
   },
   'skill-build': {

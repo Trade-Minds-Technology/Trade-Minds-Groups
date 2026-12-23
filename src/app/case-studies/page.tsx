@@ -26,12 +26,12 @@ export default function CaseStudies() {
           <div><dt>Record</dt><dd>Check the CRM timestamps against the original messages. Report missing records and exclusions.</dd></div>
           <div><dt>Permission</dt><dd>Ask the client to approve the wording, figures and any details that could identify the business.</dd></div>
         </dl>
-        <Cta href="/#stories" variant="text">View the illustrative reporting example</Cta>
+        <Cta href="/#stories" variant="text">See how we report progress</Cta>
       </Section>
       {approved.length > 0 && <Section id="approved-stories" label="Stories" title="Approved client stories." tint>
         <ul className={s.cards}>{approved.map((c) => <li key={c.id}><h3>{c.industry}</h3><p>{c.period}</p><h4>Before</h4><Ticks plain items={c.before} /><h4>Work</h4><Ticks items={c.work} /><h4>After</h4><Ticks items={c.after} /></li>)}</ul>
       </Section>}
-      <Band title="Discuss your business challenges." text="Start with the problem in front of you."><Cta href="/contact?service=trade-minds-one">Discuss an example</Cta></Band>
+      <Band title="Discuss your business challenges." text="Start with the problem in front of you."><Cta href="/contact?service=trade-minds-one">Talk through your challenge</Cta></Band>
     </>
   );
 }

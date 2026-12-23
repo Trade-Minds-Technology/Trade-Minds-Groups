@@ -3,6 +3,7 @@ import { divisions } from '@/content/divisions';
 import { Icon } from './Icon';
 import { Photo } from './ui';
 import { FounderSignature } from './FounderSignature';
+import { assetPath } from '@/lib/site';
 
 // Home page chapters. Sample 05 sets the order, copy and colours; the card and motion ideas come from the supplied references.
 
@@ -37,7 +38,7 @@ export function Belief() {
           <Link className="text-link" href="/about#belief">About Trade Minds Groups<Icon name="arrow" /></Link>
         </div>
         <div className="atlas">
-          <img src="/art/world.webp" srcSet="/art/world-720.webp 720w, /art/world-1080.webp 1080w, /art/world.webp 1440w" sizes="(max-width: 980px) 92vw, 47vw" loading="lazy" decoding="async" width="1440" height="600" alt="World map showing India" />
+          <img src={assetPath('/art/world.webp')} srcSet={`${assetPath('/art/world-720.webp')} 720w, ${assetPath('/art/world-1080.webp')} 1080w, ${assetPath('/art/world.webp')} 1440w`} sizes="(max-width: 980px) 92vw, 47vw" loading="lazy" decoding="async" width="1440" height="600" alt="World map showing India" />
           <figure className="pin"><Photo name="realestate" sizes="140px" /></figure>
           <span><i></i>India</span>
           <small>Where our story began</small>
@@ -78,7 +79,7 @@ export function Reality() {
       <div className="wrap">
         <figure className="owner-shot">
           <Photo name="desk" sizes="(max-width: 760px) 90vw, 43vw" />
-          <span className="scribble" aria-hidden="true"><img src="/art/familiar.svg" alt="" width={562} height={124} loading="lazy" /><svg viewBox="0 0 70 51" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path pathLength="1" d="M9 4Q13 40 65 42M52 32l14 10-16 6" /></svg></span>
+          <span className="scribble" aria-hidden="true"><img src={assetPath('/art/familiar.svg')} alt="" width={562} height={124} loading="lazy" /><svg viewBox="0 0 70 51" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path pathLength="1" d="M9 4Q13 40 65 42M52 32l14 10-16 6" /></svg></span>
         </figure>
         <div><span className="label">Business reality</span><h2>Hard work builds your business. <em>Systems help it scale.</em></h2><p>Even with good products, loyal customers and a skilled team, these problems can keep coming back.</p>
           <ul className="symptoms tinted">{signs.map(([icon, text]) => <li key={text}><span className="ico"><Icon name={icon} /></span>{text}</li>)}</ul>
@@ -99,17 +100,19 @@ export function Connection() {
       <div className="wrap">
         <div className="mh"><div><span className="label">The hidden growth problem</span><h2>Who connects <em>the work?</em></h2></div><p>When five teams work to separate plans, the owner becomes the link between them. Shared priorities make each handover clear.</p></div>
         <div className="net-pair">
-          <figure className="network strained"><figcaption>Everything goes through the owner</figcaption>
+          <figure className="network strained"><figcaption><span>Before</span>Everything goes through the owner</figcaption>
             <svg viewBox="0 0 500 324" role="img" aria-label="Five separate functions reporting to a single owner">
               {tangled.map(d => <path key={d} pathLength="1" d={d} />)}
               <Teams /><circle className="halo" cx="250" cy="168" r="61" />
               <g className="centre"><circle cx="250" cy="168" r="61" /><text x="250" y="174">Owner</text></g>
             </svg></figure>
           <span className="turn" aria-hidden="true"><Icon name="arrow" /></span>
-          <figure className="network joined"><figcaption>One shared plan</figcaption>
+          <figure className="network joined"><figcaption><span>After</span>One shared plan</figcaption>
             <svg viewBox="0 0 500 324" role="img" aria-label="Five functions coordinated by a common strategy">
               {joined.map(d => <path key={d} d={d} pathLength="1" />)}
-              <g className="flow">{joined.map(d => <path key={d} d={d} />)}</g>
+              <g className="flow" aria-hidden="true">
+                {joined.map(d => <g key={d}><path d={d} /><path d={d} /></g>)}
+              </g>
               <Teams /><circle className="halo" cx="250" cy="168" r="61" />
               <g className="centre"><circle cx="250" cy="168" r="61" /><text x="250" y="163">Shared<tspan x="250" dy="23">strategy</tspan></text></g>
             </svg></figure>
@@ -156,7 +159,7 @@ export function Founder() {
           <ol>{beginnings.map(([question, name]) => <li key={name}><i aria-hidden="true"><Icon name={divisions.find(d => d.name === name)!.icon} /></i><span>{question}</span><b>{name}</b></li>)}</ol>
           <Link className="text-link" href="#chapters">Explore the five chapters<Icon name="arrow" /></Link>
         </div>
-        <figure className="book"><Photo name="strategy" sizes="(max-width: 760px) 90vw, 43vw" /><figcaption><img src="/art/idea.svg" alt="One idea, five divisions." width={778} height={124} loading="lazy" /></figcaption></figure>
+        <figure className="book"><Photo name="strategy" sizes="(max-width: 760px) 90vw, 43vw" /><figcaption><img src={assetPath('/art/idea.svg')} alt="One idea, five divisions." width={778} height={124} loading="lazy" /></figcaption></figure>
       </div>
     </section>
   );
@@ -195,7 +198,7 @@ export function Questions({ items = questions, title = 'Before we begin.', conta
         <div className="questions">
           <div className="ask"><span className="label">Frequently asked questions</span><h2>{title}</h2>
             {description && <p>{description}</p>}
-            <img className="unsure" src="/art/unsure.svg" alt="Still not sure?" width={512} height={124} loading="lazy" />
+            <img className="unsure" src={assetPath('/art/unsure.svg')} alt="Still not sure?" width={512} height={124} loading="lazy" />
             <Link className="btn navy" href={contact}>Ask a question <Icon name="arrow" /></Link></div>
           <div>{items.map(([question, answer]) => <details key={question} name={multiple ? undefined : "questions"}><summary>{question}<Icon name="plus" /></summary><p>{answer}</p></details>)}</div>
         </div>

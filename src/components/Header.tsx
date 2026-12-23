@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState, type PointerEvent as Point } from 'react';
 import type { Menu } from '@/lib/navigation';
+import { assetPath } from '@/lib/site';
 import { Icon } from './Icon';
 import s from './Header.module.css';
 
@@ -93,7 +94,7 @@ export function Header({ menu }: { menu: Menu[] }) {
     <header className={s.header} ref={root} onBlur={(e) => { if (mobile && e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) close(); }}>
       <div className={`wrap ${s.bar}`}>
         <Link href="/" className={s.brand} onClick={() => { setAnchor(''); close(); }} data-tmg-brand="">
-          <img src="/brand/trade-minds.webp" alt="" width={180} height={161} />
+          <img src={assetPath('/brand/trade-minds.webp')} alt="" width={180} height={161} />
           <span>Trade Minds <b>Groups</b></span>
         </Link>
         <button type="button" className={s.burger} aria-expanded={mobile} aria-controls="site-menu" onClick={() => setMobile(!mobile)}>

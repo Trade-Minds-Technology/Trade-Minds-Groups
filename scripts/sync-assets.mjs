@@ -10,6 +10,10 @@ for (const file of files) {
   const source=file.startsWith('tmg-')?'assets/business/':'derived/photos/';
   cpSync(source+file, 'public/photos/'+file);
 }
+if (existsSync('assets/one-figures')) {
+  mkdirSync('public/one-figures', { recursive: true });
+  for (const f of readdirSync('assets/one-figures')) if (f.endsWith('.webp')) cpSync(`assets/one-figures/${f}`, `public/one-figures/${f}`);
+}
 // Retire old generated copies only if their source still exists and is byte-identical.
 for (const file of readdirSync('public/photos')) {
   if(files.has(file) || !/^[a-z0-9-]+\.webp$/.test(file)) continue;
