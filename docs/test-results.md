@@ -10,7 +10,7 @@ The rules of the UI UX Pro Max skill were used to check contrast, focus, touch s
 
 | Check | Result |
 | --- | --- |
-| Full browser suite (Chromium, Firefox, WebKit), 17:22 build | 189 passed, 0 failed |
+| Full browser suite (Chromium, Firefox, WebKit), project as it stood at 17:43 | 198 passed, 3 failed: the test "startup loader moves only by transform and opacity" in each browser, see below |
 | Unit tests, TypeScript, lint, review build, public build | Passed |
 | Horizontal overflow | 0 px on 19 addresses at 390, 768 and 1440 px |
 | Drawn lines against words in the closing bands | No word touched on 15 pages at 30 widths |
@@ -18,12 +18,21 @@ The rules of the UI UX Pro Max skill were used to check contrast, focus, touch s
 
 | Page (mobile Lighthouse) | Performance |
 | --- | --- |
-| / | 95, 91, 94 |
-| /about | 95, 98 |
-| /divisions/recruit | 97, 98 |
-| /assessment | 92 |
+| / | 93, 92, 93, 92, and one run at 78 |
+| /about | 98 |
+| /divisions/recruit | 97 |
+| /assessment | 98 |
+| /contact | 94 |
+| /solutions/trade-minds-one | 88, 90, 87, 89 |
 
-These runs used the opening loader as a normal script in `src/app/layout.tsx`. With `strategy="afterInteractive"`, added at 17:01, the page shows for about a second before the loader covers it, and the test "startup loader moves only by transform and opacity" fails in all three browsers.
+**Loader line.** `src/app/layout.tsx` starts the loader with `strategy="afterInteractive"` since 17:01, so it waits for the page scripts. On a slow phone its artwork starts at about 2.4 s instead of 1.1 s, with a plain cover before it. The failing test holds the page scripts back, so the loader cannot start in it. With the earlier plain script line that test passes and Trade Minds ONE measured 92 and 92, after one run at 76 on a server that had just started. The choice is open.
+
+**Found and fixed in this pass**
+
+- A block that is still sliding in is held while it is pressed. Before, a footer link could move away between press and release and the press was lost.
+- The new cover (`#tmg-splash` in `globals.css`) stayed for ever when the loader file was missing or JavaScript was off. It now leaves by itself: after 6 seconds, or at once without JavaScript.
+
+The WebKit test of the moving link row on Home failed once in an earlier full run (17:40) and then passed 8 of 8 repeats and the 17:43 run.
 
 ## Section by section update, 23 December 2026
 

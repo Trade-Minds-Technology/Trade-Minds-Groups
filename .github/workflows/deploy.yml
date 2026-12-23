@@ -34,7 +34,7 @@ jobs:
         run: npm run assets
 
       - name: Remove dynamic API routes for static export
-        run: node -e "require('node:fs').rmSync('src/app/api', { recursive: true, force: true })"
+        run: rm -rf src/app/api
 
       - name: Build static site
         env:
