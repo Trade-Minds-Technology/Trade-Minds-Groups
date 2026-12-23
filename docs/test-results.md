@@ -1,0 +1,86 @@
+# Trade Minds Groups · Local review results
+
+Open the [website](http://127.0.0.1:3015/), [Architecture Master V2 coverage](http://127.0.0.1:3015/review#master), [twenty-section comparison](design-05-full/index.html) or [handover guide](master-handover.md). The review uses a loopback server with no live CRM credentials.
+
+## Section by section update, 23 December 2026
+
+The 20 Home sections and the shared styles of the other pages were restyled on top of Sample 05. The tables further down describe the build before this update.
+
+| Check | Result |
+| --- | --- |
+| Full browser suite (Chromium, Firefox, WebKit) | 135 passed, 0 failed |
+| Unit tests, TypeScript, lint, review build, public build | Passed |
+| Horizontal overflow | 0 px on 17 pages at 12 widths from 320 to 1920 px |
+| Home length | 15,861 px at 1440 px wide, 20,382 px at 390 px wide |
+
+| Page (mobile Lighthouse) | Performance | Minimum | Median LCP | Worst CLS | Min. accessibility |
+| --- | --- | ---: | ---: | ---: | ---: |
+| / | 99, 95, 99 | 95 | 1.88 s | 0 | 100 |
+| /divisions/sales-growth-mentoring | 99, 99, 99 | 99 | 1.81 s | 0 | 100 |
+| /systems/real-estate | 97, 98, 98 | 97 | 2.41 s | 0 | 100 |
+| /assessment | 100, 100, 100 | 100 | 1.51 s | 0 | 100 |
+
+These results are for the build made at 12:16. Changes to the Trade Minds ONE page after that time are not covered. Before and after pictures are in `docs/screenshots/section-update/`.
+
+## Functional checks
+
+| Check | Result |
+| --- | --- |
+| Full browser suite | 132 passed, 0 failed, 0 flaky, 0 skipped |
+| Final spacing and roadmap contrast pass | 27 relevant browser tests repeated after CSS adjustments |
+| Unit tests | 8 passed |
+| TypeScript, lint, review build, public build | Passed |
+| Sample 05 section IDs and order | 20 of 20 visible in the original order at both comparison sizes |
+| Inner-page motion | 30 checks across 15 routes at 1440 and 390 px, including header scroll state, hero displacement and reduced motion |
+| Responsive photographs | 16 distinct photos decoded at both sizes in the local media check |
+
+The Playwright suite runs Chromium, Firefox and WebKit. It checks the 16 named pages and four utility pages, links and fragments, consent and form recovery, tool calculations, downloads, draft visibility, keyboard navigation and touch gestures. Widths checked are 320, 390, 768, 1024, 1440 and 1920 px. Automated axe checks run at 390 and 1440 px.
+
+See the [full test results](results/e2e.json), [targeted rerun](results/final-mobile.log), [header, fan and image checks](verification/scroll-checks.json) and [inner-page motion checks](verification/inner-scroll.json).
+
+## Homepage length
+
+| Viewport | Original 05 | Full home | Short view | Short screens | Overflow |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1440 × 900 | 15,169 px | 14,943 px | 3,385 px | 3.76 | 0 px |
+| 390 × 844 | 19,283 px | 19,609 px | 4,326 px | 5.13 | 0 px |
+
+The full homepage opens by default. The five-section view remains selectable. The [section measurements](design-05-full/sections.json) describe structure and dimensions. They do not represent a pixel-match percentage.
+
+## Mobile Lighthouse
+
+| Page | Performance | Minimum | Median | Median LCP | Worst CLS | Min. accessibility | Min. best practices |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| / | 94, 99, 95 | 94 | 95 | 1.88 s | 0 | 100 | 100 |
+| /divisions/sales-growth-mentoring | 100, 99, 100 | 99 | 100 | 1.81 s | 0 | 100 | 100 |
+| /systems/real-estate | 97, 99, 91 | 91 | 97 | 2.41 s | 0 | 100 | 100 |
+| /assessment | 93, 86, 99 | 86 | 93 | 1.50 s | 0 | 100 | 100 |
+
+11 of 12 cold local runs reached the mobile performance target of 90. See the [raw Lighthouse results](results/lighthouse.json).
+
+The assessment had one run below the target. A separate three-run [assessment profile](results/assessment-profile.json) recorded 100, 100, 100 on the same build. The table keeps the original results. Local performance can vary.
+
+## Routes in private review
+
+- [Home](http://127.0.0.1:3015/)
+- [About Trade Minds Groups](http://127.0.0.1:3015/about)
+- [Founder & Our Story](http://127.0.0.1:3015/founder-story)
+- [Trade Minds ONE](http://127.0.0.1:3015/solutions/trade-minds-one)
+- [Business Growth Assessment](http://127.0.0.1:3015/assessment)
+- [Sales Growth Mentoring](http://127.0.0.1:3015/divisions/sales-growth-mentoring)
+- [Brand Build](http://127.0.0.1:3015/divisions/brand-build)
+- [Recruit](http://127.0.0.1:3015/divisions/recruit)
+- [Skill Build](http://127.0.0.1:3015/divisions/skill-build)
+- [Technologies](http://127.0.0.1:3015/divisions/technologies)
+- [Business Management Systems](http://127.0.0.1:3015/solutions/business-management-systems)
+- [Real Estate Management System](http://127.0.0.1:3015/systems/real-estate)
+- [Trading & Distribution Management System](http://127.0.0.1:3015/systems/trading-distribution)
+- [Client Success Stories](http://127.0.0.1:3015/case-studies)
+- [Business Insights & Resources](http://127.0.0.1:3015/insights)
+- [Contact & Enquiries](http://127.0.0.1:3015/contact)
+
+Privacy, terms, cookies and the private review desk are additional utility pages. Products 03–06 have no public URL.
+
+## Review limits
+
+The score and case claims remain subject to approval. Public mode presents the holding page. Validation used synthetic enquiries and controlled CRM responses. Physical devices, Safari itself, screen readers, external hosting performance, real lead routing and live analytics remain untested. See the [approval list](approvals.md) and [photo register](asset-register.md).

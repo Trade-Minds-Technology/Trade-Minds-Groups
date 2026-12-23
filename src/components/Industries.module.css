@@ -1,0 +1,31 @@
+/* One wide photograph; the choices sit on it and the summary floats as a card. */
+.layout { position: relative; isolation: isolate; display: grid; align-items: end; min-height: clamp(470px, 41vw, 760px); padding: clamp(18px, 2vw, 40px); border-radius: clamp(26px, 2.6vw, 50px); overflow: hidden; background: var(--midnight); }
+.photo { position: absolute; inset: 0; z-index: -1; margin: 0; overflow: hidden; }
+.photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #0b103066, #0b103000 60%), linear-gradient(#0b103000 45%, #0b1030b8); }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; scale: 1.09; transition: opacity .62s, scale 1.12s var(--ease); }
+.photo img[src*="tn-realestate"] { object-position: 50% 74%; }
+.photo img[data-shot="on"] { opacity: 1; scale: 1; }
+.photo figcaption { position: absolute; z-index: 1; top: 1.5em; left: 1.7em; padding: .4em 1.05em; border-radius: 50px; background: #0b1030d9; color: #fff; font-size: 12px; line-height: 1.5; }
+.panel { display: grid; grid-template-columns: minmax(0, 40fr) minmax(0, 52fr); align-items: end; justify-content: space-between; gap: 2vw; }
+.choices { grid-column: 2; grid-row: 1; display: flex; gap: .7em; }
+.choices button { position: relative; display: flex; flex: 1; flex-direction: column; align-items: start; gap: .6em; padding: .55em .55em .75em; border: 1px solid #ffffff5c; border-radius: 1.15em; background: #0b1030a6; backdrop-filter: blur(12px); color: #fff; font-size: clamp(14px, 1.06vw, 19px); font-weight: 600; line-height: 1.25; text-align: left; transition: background .35s, color .35s, translate .4s var(--ease); }
+.choices button img { width: 100%; aspect-ratio: 2.1; object-fit: cover; border-radius: .8em; }
+.choices button:hover { translate: 0 -5px; }
+.choices button[aria-pressed="true"] { border-color: #fff; background: #fff; color: var(--indigo); }
+.summary { grid-column: 1; grid-row: 1; padding: clamp(20px, 2vw, 38px); border-radius: clamp(20px, 1.8vw, 34px); background: #fff; box-shadow: 0 30px 60px -30px #050a2acc; }
+.summary h3 { margin-bottom: .55em; font-size: clamp(23px, 1.95vw, 38px); }
+.summary p { max-width: 35em; margin: 0 0 .5em; }
+@media (prefers-reduced-motion: no-preference) { .summary > div { animation: enter .55s var(--ease); } }
+@keyframes enter { from { opacity: .1; translate: 0 12px; } }
+@media (max-width: 980px) { .panel { grid-template-columns: minmax(0, 1fr); gap: 12px; } .choices, .summary { grid-column: 1; grid-row: auto; } .layout { min-height: 620px; } }
+@media (max-width: 680px) {
+  .layout { min-height: 0; padding: 0; border-radius: 0; overflow: visible; background: none; }
+  .photo { position: relative; aspect-ratio: 1.35; border-radius: 24px 24px 90px 24px; }
+  .panel { position: relative; margin-top: -46px; padding-inline: 10px; }
+  .choices { gap: 7px; }
+  .choices button { border-color: var(--line); background: #fff; color: var(--body); font-size: 13px; box-shadow: 0 14px 26px -18px #273f8299; }
+  .choices button[aria-pressed="true"] { border-color: var(--violet); box-shadow: 0 0 0 1px var(--violet); }
+  .choices button img { aspect-ratio: 1.6; }
+  .summary { padding: 18px 8px 0; background: none; box-shadow: none; }
+}
+@media (forced-colors: active) { .choices button[aria-pressed="true"] { outline: 2px solid Highlight; } }

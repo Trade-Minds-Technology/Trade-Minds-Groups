@@ -1,0 +1,37 @@
+{
+  "name": "trade-minds-groups",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "assets": "node scripts/sync-assets.mjs",
+    "dev": "npm run assets && next dev -H 127.0.0.1 -p 3005",
+    "build": "npm run assets && next build",
+    "start": "next start -H 127.0.0.1 -p 3005",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"tests/unit/*.test.ts\"",
+    "test:e2e": "playwright test",
+    "build:public": "npm run assets && node scripts/build-public.mjs",
+    "capture": "node scripts/capture.mjs",
+    "compare": "node scripts/compare-design-05.mjs && node scripts/record-design-05.mjs && node scripts/report-design-05.mjs",
+    "lighthouse": "node scripts/lighthouse.mjs"
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "chrome-launcher": "^1.2.3",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "lighthouse": "^13.9.1",
+    "playwright-core": "^1.65.1",
+    "typescript": "^6.0.3"
+  }
+}

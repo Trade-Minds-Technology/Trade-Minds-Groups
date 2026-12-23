@@ -1,0 +1,460 @@
+{
+  "source": "../../documents/Trade_Minds_Groups_Website_Architecture_Master_V2.pdf",
+  "brand": "Trade Minds Groups",
+  "locale": "en-GB",
+  "homepage": [
+    {
+      "title": "Hero",
+      "id": "home",
+      "sourceSections": [
+        1
+      ],
+      "links": [
+        5,
+        4
+      ]
+    },
+    {
+      "title": "Five divisions",
+      "id": "divisions",
+      "sourceSections": [
+        7
+      ],
+      "links": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "title": "Trade Minds ONE",
+      "id": "one",
+      "sourceSections": [
+        8,
+        11,
+        17
+      ],
+      "links": [
+        4
+      ]
+    },
+    {
+      "title": "Systems and industries",
+      "id": "systems",
+      "sourceSections": [
+        9,
+        10
+      ],
+      "links": [
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "title": "Next step",
+      "id": "next-step",
+      "sourceSections": [
+        14,
+        18,
+        20
+      ],
+      "links": [
+        5,
+        19,
+        20
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": 1,
+      "title": "Home",
+      "path": "/",
+      "masterPages": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "purpose": "Choose the right service or check what is holding the business back.",
+      "next": "/assessment",
+      "stage": "preview"
+    },
+    {
+      "id": 2,
+      "title": "About Trade Minds Groups",
+      "path": "/about",
+      "masterPages": [
+        15
+      ],
+      "purpose": "Founding belief, values, intended audience, six business outcomes and the five divisions.",
+      "next": "/solutions/trade-minds-one",
+      "stage": "preview"
+    },
+    {
+      "id": 3,
+      "title": "Founder & Our Story",
+      "path": "/founder-story",
+      "masterPages": [
+        16,
+        17
+      ],
+      "purpose": "Sam’s mentoring origins, the gap between planning and follow-through, and why each division was created.",
+      "next": "/contact?service=sales-growth-mentoring",
+      "stage": "preview"
+    },
+    {
+      "id": 4,
+      "title": "Trade Minds ONE",
+      "path": "/solutions/trade-minds-one",
+      "masterPages": [
+        18,
+        19
+      ],
+      "purpose": "Fit, symptoms, five capacities, shared plan, ten steps, roadmap, responsibilities, comparison and answers.",
+      "next": "/assessment",
+      "stage": "preview"
+    },
+    {
+      "id": 5,
+      "title": "Business Growth Assessment",
+      "path": "/assessment",
+      "masterPages": [
+        13,
+        20
+      ],
+      "purpose": "A private, guided review of twelve areas with next steps and an optional conversation.",
+      "next": "/contact?service=trade-minds-one",
+      "stage": "preview"
+    },
+    {
+      "id": 6,
+      "title": "Sales Growth Mentoring",
+      "path": "/divisions/sales-growth-mentoring",
+      "masterPages": [
+        21,
+        22
+      ],
+      "purpose": "Sales direction, enquiry handling, conversions and accountability.",
+      "next": "/contact?service=sales-growth-mentoring",
+      "tagline": "Turn Strategy Into Growth.",
+      "ctaLabel": "Book a Sales Growth Strategy Session",
+      "stage": "preview"
+    },
+    {
+      "id": 7,
+      "title": "Brand Build",
+      "path": "/divisions/brand-build",
+      "masterPages": [
+        21,
+        23
+      ],
+      "purpose": "Audience, positioning, identity, demand generation and the handover to sales.",
+      "next": "/contact?service=brand-build",
+      "tagline": "Be Seen. Be Trusted. Be Chosen.",
+      "ctaLabel": "Request a Brand & Marketing Assessment",
+      "stage": "preview"
+    },
+    {
+      "id": 8,
+      "title": "Recruit",
+      "path": "/divisions/recruit",
+      "masterPages": [
+        21,
+        24
+      ],
+      "purpose": "Define the role, find and assess candidates, support onboarding and set expectations.",
+      "next": "/contact?service=recruit",
+      "tagline": "Right People. Stronger Businesses.",
+      "ctaLabel": "Submit Your Hiring Requirements",
+      "stage": "preview"
+    },
+    {
+      "id": 9,
+      "title": "Skill Build",
+      "path": "/divisions/skill-build",
+      "masterPages": [
+        21,
+        25
+      ],
+      "purpose": "Plan role-specific training, practise real tasks and check how skills transfer to work.",
+      "next": "/contact?service=skill-build",
+      "tagline": "Build Skills. Unlock Performance.",
+      "ctaLabel": "Request a Customised Training Programme",
+      "stage": "preview"
+    },
+    {
+      "id": 10,
+      "title": "Technologies",
+      "path": "/divisions/technologies",
+      "masterPages": [
+        21,
+        26
+      ],
+      "purpose": "Connect the website, content, customer records and operational workflows.",
+      "next": "/contact?service=technologies",
+      "tagline": "Smarter Systems. Better Business.",
+      "ctaLabel": "Book a Business Management System Demo",
+      "stage": "preview"
+    },
+    {
+      "id": 11,
+      "title": "Business Management Systems",
+      "path": "/solutions/business-management-systems",
+      "masterPages": [
+        27
+      ],
+      "purpose": "Help buyers compare industry workflows, verified capabilities and fit.",
+      "next": "/contact?service=technologies",
+      "stage": "preview"
+    },
+    {
+      "id": 12,
+      "title": "Real Estate Management System",
+      "path": "/systems/real-estate",
+      "masterPages": [
+        28,
+        29
+      ],
+      "purpose": "Property discovery, enquiries, assigned follow-ups, site visits and booking handover. Verify module availability.",
+      "next": "/contact?service=technologies&product=real-estate",
+      "stage": "product-review"
+    },
+    {
+      "id": 13,
+      "title": "Trading & Distribution Management System",
+      "path": "/systems/trading-distribution",
+      "masterPages": [
+        28,
+        30
+      ],
+      "purpose": "Catalogue enquiries, dealer follow-up, quotations and order handover. Verify module availability.",
+      "next": "/contact?service=technologies&product=trading-distribution",
+      "stage": "product-review"
+    },
+    {
+      "id": 14,
+      "title": null,
+      "path": null,
+      "masterPages": [
+        28,
+        31
+      ],
+      "purpose": "Internal product slot only. Requires approved name, slug, current capabilities, assets and demo arrangements.",
+      "next": null,
+      "stage": "draft-only"
+    },
+    {
+      "id": 15,
+      "title": null,
+      "path": null,
+      "masterPages": [
+        28,
+        32
+      ],
+      "purpose": "Internal product slot only. Requires approved name, slug, current capabilities, assets and demo arrangements.",
+      "next": null,
+      "stage": "draft-only"
+    },
+    {
+      "id": 16,
+      "title": null,
+      "path": null,
+      "masterPages": [
+        28,
+        33
+      ],
+      "purpose": "Internal product slot only. Requires approved name, slug, current capabilities, assets and demo arrangements.",
+      "next": null,
+      "stage": "draft-only"
+    },
+    {
+      "id": 17,
+      "title": null,
+      "path": null,
+      "masterPages": [
+        28,
+        34
+      ],
+      "purpose": "Internal product slot only. Requires approved name, slug, current capabilities, assets and demo arrangements.",
+      "next": null,
+      "stage": "draft-only"
+    },
+    {
+      "id": 18,
+      "title": "Client Success Stories",
+      "path": "/case-studies",
+      "masterPages": [
+        35
+      ],
+      "purpose": "Publish approved case evidence and permissions only. The catalogue example is pending review.",
+      "next": "/contact?service=trade-minds-one",
+      "stage": "evidence-pending"
+    },
+    {
+      "id": 19,
+      "title": "Business Insights & Resources",
+      "path": "/insights",
+      "masterPages": [
+        13,
+        14,
+        36
+      ],
+      "purpose": "Useful tools with input validation, immediate results, next actions and optional follow-up.",
+      "next": "/assessment",
+      "stage": "preview"
+    },
+    {
+      "id": 20,
+      "title": "Contact & Enquiries",
+      "path": "/contact",
+      "masterPages": [
+        37,
+        40
+      ],
+      "purpose": "Accept service and product context, collect relevant details, and explain the actual submission status.",
+      "next": null,
+      "stage": "preview"
+    }
+  ],
+  "sectionDestinations": [
+    {
+      "section": 1,
+      "name": "Hero banner",
+      "pageId": 1,
+      "masterPage": 5
+    },
+    {
+      "section": 2,
+      "name": "Experience and credibility",
+      "pageId": 2,
+      "fragment": "track-record",
+      "masterPage": 5
+    },
+    {
+      "section": 3,
+      "name": "Our founding belief",
+      "pageId": 2,
+      "fragment": "belief",
+      "masterPage": 5
+    },
+    {
+      "section": 4,
+      "name": "Six fundamental outcomes",
+      "pageId": 2,
+      "fragment": "outcomes",
+      "masterPage": 5
+    },
+    {
+      "section": 5,
+      "name": "Business reality",
+      "pageId": 4,
+      "fragment": "business-health",
+      "masterPage": 5
+    },
+    {
+      "section": 6,
+      "name": "The hidden growth killer",
+      "pageId": 4,
+      "fragment": "coordination",
+      "masterPage": 6
+    },
+    {
+      "section": 7,
+      "name": "Explore our five divisions",
+      "pageId": 1,
+      "fragment": "divisions",
+      "masterPage": 6
+    },
+    {
+      "section": 8,
+      "name": "Trade Minds ONE",
+      "pageId": 4,
+      "fragment": "capacities",
+      "masterPage": 6
+    },
+    {
+      "section": 9,
+      "name": "Technology product showcase",
+      "pageId": 11,
+      "fragment": "systems",
+      "masterPage": 6
+    },
+    {
+      "section": 10,
+      "name": "Industries we serve",
+      "pageId": 11,
+      "fragment": "industries",
+      "masterPage": 6
+    },
+    {
+      "section": 11,
+      "name": "Implementation methodology",
+      "pageId": 4,
+      "fragment": "method",
+      "masterPage": 7
+    },
+    {
+      "section": 12,
+      "name": "Client transformation stories",
+      "pageId": 18,
+      "masterPage": 7
+    },
+    {
+      "section": 13,
+      "name": "Founder and our story",
+      "pageId": 3,
+      "masterPage": 7
+    },
+    {
+      "section": 14,
+      "name": "Business insights and growth tools",
+      "pageId": 19,
+      "masterPage": 7
+    },
+    {
+      "section": 15,
+      "name": "The cost of staying stuck",
+      "pageId": 19,
+      "fragment": "cost",
+      "masterPage": 7
+    },
+    {
+      "section": 16,
+      "name": "Vendor model vs system model",
+      "pageId": 4,
+      "fragment": "comparison",
+      "masterPage": 8
+    },
+    {
+      "section": 17,
+      "name": "First 90 days and 12-month journey",
+      "pageId": 4,
+      "fragment": "roadmap",
+      "masterPage": 8
+    },
+    {
+      "section": 18,
+      "name": "Interactive lead magnets",
+      "pageId": 5,
+      "masterPage": 8
+    },
+    {
+      "section": 19,
+      "name": "Frequently asked questions",
+      "pageId": 4,
+      "fragment": "faq",
+      "masterPage": 8
+    },
+    {
+      "section": 20,
+      "name": "Final conversion section",
+      "pageId": 1,
+      "fragment": "next-step",
+      "masterPage": 8
+    }
+  ]
+}

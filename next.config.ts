@@ -1,0 +1,18 @@
+import type { NextConfig } from 'next';
+
+const config: NextConfig = {
+  distDir: process.env.NEXT_DIST_DIR || '.next',
+  poweredByHeader: false,
+  turbopack: { root: __dirname },
+  async rewrites() {
+    // The private review and public build share the local public/ directory.
+    // Require a separate release decision for photography, including direct asset URLs.
+    const block = process.env.SITE_MODE === 'public' && process.env.PHOTOS_APPROVED !== 'yes';
+    return { beforeFiles: block ? [{ source: '/photos/:path*', destination: '/unavailable-photo' }] : [] };
+  },
+  async headers() {
+    // The preview stays private: no indexing, whatever a crawler does with robots.txt.
+    return [{ source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }, { key: 'X-Content-Type-Options', value: 'nosniff' }, { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' }] }];
+  },
+};
+export default config;

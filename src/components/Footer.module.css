@@ -1,0 +1,22 @@
+.footer { background: #080d25; color: #fff; font-size: clamp(14px, 1.12vw, 19px); }
+.grid { display: grid; grid-template-columns: 1.35fr 1.2fr .96fr 1fr; gap: 2.4em; padding-block: clamp(36px, 2.9vw, 58px) 1em; }
+.brand { display: inline-flex; align-items: center; gap: .38em; min-height: 44px; color: #fff; text-decoration: none; font-weight: 720; font-size: clamp(18px, 1.48vw, 27px); line-height: 1; letter-spacing: -.055em; white-space: nowrap; }
+.brand img { width: 2.08em; height: auto; padding: .17em; border-radius: .42em; background: #fff; }
+.brand b { color: var(--light); font-weight: 490; }
+.intro p { margin: 1.1em 0 .8em; color: #c8d3ef; font-size: .95em; line-height: 1.6; }
+.top { display: inline-flex; align-items: center; gap: .3em; min-height: 32px; color: #c8d3ef; font-size: .95em; font-weight: 560; text-decoration: none; }
+.footer h2 { margin: 0 0 .85em; font-size: 1em; font-weight: 630; line-height: 1.5; letter-spacing: -.015em; }
+.footer li a { display: inline-block; padding: .13em 0; color: #c8d3ef; font-size: .95em; line-height: 1.6; text-decoration: none; }
+.footer :is(li a, .top):hover { color: var(--light); text-decoration: underline; text-underline-offset: .22em; }
+.footer :focus-visible { outline-color: #fff; }
+.colophon { max-width: none; margin: 0; padding-block: 1em; border-top: 1px solid #8897a954; color: #b8c2df; font-size: max(.84em, 13px); line-height: 1.5; }
+@media (max-width: 980px) { .grid { grid-template-columns: 1fr 1fr; gap: 2.85em; padding-block: 46px 2.4em; } .footer li a { padding: .3em 0; } }
+@media (max-width: 680px) {
+  .grid { grid-template-columns: 1fr 1fr; gap: 1.5em 1.25em; padding-block: 34px 1.2em; }
+  .intro { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto; align-items: center; }
+  .footer li a { padding: .13em 0; }
+  .intro p { grid-column: 1 / -1; grid-row: 2; margin-top: .6em; }
+  .grid > :last-child { grid-column: 1 / -1; }
+  .grid > :last-child ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.25em; }
+  .footer h2 { margin-bottom: .5em; }
+}

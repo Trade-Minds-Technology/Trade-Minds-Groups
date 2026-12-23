@@ -1,0 +1,97 @@
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 18px; }
+.cards > li { --tint: #6a10e0; --wash: #ece2ff; position: relative; padding: clamp(20px, 1.8vw, 32px); border-radius: clamp(20px, 1.7vw, 30px); background: radial-gradient(circle at 100% 0, var(--wash), transparent 58%), #fff; box-shadow: 0 0 0 1px var(--line), 0 16px 34px -24px #31468955; }
+.cards > li:nth-child(6n + 2) { --tint: #0070ad; --wash: #d8f1ff; }
+.cards > li:nth-child(6n + 3) { --tint: #a3286e; --wash: #ffe3f1; }
+.cards > li:nth-child(6n + 4) { --tint: #0a746c; --wash: #d3f4ee; }
+.cards > li:nth-child(6n + 5) { --tint: #935000; --wash: #ffedd2; }
+.cards > li:nth-child(6n + 6) { --tint: #3b38cc; --wash: #e2e5ff; }
+.cards :is(h3, h4) a { color: var(--navy); text-decoration: none; }
+.cards :is(h3, h4) a:hover { color: var(--indigo); text-decoration: underline; }
+/* one link in the card: the whole card opens it */
+.cards > li:has(> .icon) a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.cards h3, .cards h4 { margin-bottom: .4em; }
+.cards p { font-size: .95rem; }
+.cards p:global(.label) { font-size: .75rem; }
+.cardPhoto { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 22px 22px 64px 22px; }
+.icon { display: inline-grid; place-items: center; width: 52px; height: 52px; margin-bottom: 20px; border-radius: 17px; background: var(--wash, var(--pale)); color: var(--tint, var(--violet)); }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 42px); align-items: start; }
+.two > div:is(:has(> h3), :has(> h3) + div) { height: 100%; padding: clamp(20px, 2.2vw, 42px); border-radius: clamp(22px, 2vw, 36px); background: linear-gradient(140deg, #f3ecff, #e6dcff); }
+.two > div:has(> h3) + div, .two > ul + div { background: linear-gradient(140deg, #e9f7ff, #cfeeff); }
+.toc { position: sticky; top: var(--header); z-index: 20; background: #fffffff2; backdrop-filter: blur(8px); border-block: 1px solid var(--line); }
+.toc ul { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: thin; }
+.toc a { display: flex; align-items: center; min-height: 48px; padding: 0 12px; white-space: nowrap; font-size: .9rem; font-weight: 540; color: var(--navy); text-decoration: none; }
+.toc a:hover { color: var(--violet); }
+.flow { counter-reset: flow; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 14px; }
+.flow li { counter-increment: flow; border-top: 3px solid; border-image: var(--gradient) 1; padding-top: 14px; }
+.flow li::before { content: counter(flow, decimal-leading-zero); font-weight: 700; color: var(--violet); font-size: .8rem; display: block; }
+.flow strong { display: block; }
+.flow span { display: block; color: var(--body); font-size: .9rem; line-height: 1.45; }
+.flow small { display: block; color: var(--muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips li { border: 1px solid var(--line); border-radius: 30px; padding: 6px 14px; font-size: .9rem; background: #fff; }
+.defs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 12px; margin: 0; }
+.defs > div { padding: 1.1em 1.25em; border: 1px solid var(--line); border-radius: 1.2em; background: linear-gradient(150deg, #fff 40%, #f3eeff); }
+.defs > div::before { content: ""; display: block; width: 1.9em; height: 4px; margin-bottom: .85em; border-radius: 4px; background: var(--gradient); }
+.defs dt { font-weight: 650; }
+.defs dd { margin: 2px 0 0; color: var(--body); font-size: .94rem; }
+.table { overflow-x: auto; border-radius: clamp(18px, 1.7vw, 30px); background: #fff; box-shadow: 0 0 0 1px var(--line), 0 30px 60px -46px #273f82b3; }
+.table table { width: 100%; border-collapse: collapse; min-width: 480px; }
+.table th, .table td { text-align: left; padding: 1.05em 1.35em; border-bottom: 1px solid var(--line); vertical-align: top; }
+.table thead th { border: 0; background: var(--midnight); color: #fff; font-weight: 600; }
+.table thead th:last-child { background: linear-gradient(105deg, #7912ff, #4e48f1); }
+.table tbody tr:last-child > * { border-bottom: 0; }
+.table td { color: var(--body); }
+.table td:last-child { color: #2f1c66; font-weight: 570; background: #f3eeff; }
+.quote { position: relative; margin: 0; padding: clamp(24px, 3.2vw, 62px); border-radius: clamp(24px, 2.4vw, 44px); background: radial-gradient(ellipse 60% 110% at 92% 90%, #4a37b8, transparent), var(--midnight); color: #fff; font-size: clamp(1.25rem, 1rem + 1.1vw, 2rem); line-height: 1.42; letter-spacing: -.03em; text-wrap: pretty; }
+.quote::before { content: ""; display: block; width: 2.6em; height: 4px; margin-bottom: 1.1em; border-radius: 4px; background: var(--gradient); }
+.prose { max-width: 70ch; }
+.prose section { padding: clamp(20px, 2vw, 32px); border: 1px solid var(--line); border-radius: 1.4em; background: linear-gradient(150deg, #fff 40%, #f3eeff); }
+.prose section + section { margin-top: 12px; }
+.prose h2 { font-size: clamp(21px, 1.7vw, 28px); letter-spacing: -.04em; }
+.prose p { margin: 0; }
+.health { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 20px; }
+.health fieldset { border: 0; margin: 0; padding: 0; }
+.health legend { font-weight: 650; margin-bottom: 6px; padding: 0; }
+.health label { display: flex; gap: 10px; align-items: flex-start; min-height: 36px; padding-block: 6px; font-size: .94rem; color: var(--body); cursor: pointer; }
+.health input { margin-top: 1px; }
+@media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); } }
+/* five, six or ten items read as full rows on wide screens */
+@media (min-width: 900px) { .cards:has(> :nth-child(6):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .cards:has(> :nth-child(5):last-child), .flow:has(> :nth-child(10):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+/* three short columns fit a phone, so the last one is never cut off */
+@media (max-width: 640px) {
+  .table table { min-width: 0; font-size: .86rem; }
+  .table th, .table td { padding: 10px 7px; overflow-wrap: break-word; hyphens: auto; }
+  .flow:has(> :nth-child(10):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+
+.flow li { position: relative; padding: 1.35em; border-radius: 1.4em; background: linear-gradient(160deg, #fff 20%, #efe8ff); border: 1px solid #dce2f3; border-image: none; box-shadow: 0 15px 30px -25px #3b408c5e; }
+/* the last step is where the work leads */
+.flow li:last-child { border-color: #5b0bd0; background: radial-gradient(circle at 100% 100%, #0184c4, transparent 62%), linear-gradient(140deg, #8a2bff, #5b0bd0); color: #fff; }
+.flow li:last-child :is(span, small) { color: #f3efff; }
+.flow li:last-child::before { background: #fff; color: var(--indigo); }
+.flow li::before { display: grid; place-items: center; width: 2.7em; height: 2.7em; color: #fff; border-radius: 50%; background: var(--gradient); margin-bottom: 1em; }
+.flow li strong { margin-bottom: .4em; font-size: 1.1em; line-height: 1.2; }
+.cards > li { transition: translate .45s var(--ease),box-shadow .4s; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) { .cards > li:hover { translate: 0 -5px; box-shadow: 0 16px 46px -20px #31468955; } }
+@media(max-width:620px) { .flow li { padding: .86em 1em .86em 3.9em; } .flow li::before { position: absolute; top: 1em; left: 1em; } }
+
+
+/* Ten short steps fit in pairs with their numbers above the label. */
+.flow li { overflow-wrap: anywhere; }
+@media (max-width: 620px) {
+  .flow:has(> :nth-child(10):last-child) li { padding: .85em; }
+  .flow:has(> :nth-child(10):last-child) li::before { position: static; margin-bottom: .65em; }
+  .flow:has(> :nth-child(10):last-child) strong { font-size: 1em; }
+}
+* + .flow { margin-top: 20px; }
+/* phones: icon beside the text, so six cards stay short */
+@media (max-width: 620px) {
+  .cards > li:has(> .icon) { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 16px; padding: 15px; }
+  .cards > li > .icon { grid-row: span 2; width: 46px; height: 46px; margin: 0; border-radius: 15px; }
+  .cards > li > .icon:has(+ h3:last-child) { grid-row: auto; }
+  .cards > li:has(> .icon) > h3 { margin: 0; font-size: 18px; }
+  .cards > li:has(> .icon) > p { grid-column: 2; margin-top: .25em; line-height: 1.45; }
+  .cards { gap: 10px; }
+}

@@ -1,0 +1,14 @@
+import siteMap from '@content/site-map.json';
+import { createRepository, type Mode, type RouteRecord } from './repository';
+
+export const mode: Mode = process.env.SITE_MODE === 'public' ? 'public' : 'review';
+const records = siteMap.routes as RouteRecord[];
+// Core navigation, cross-links, contact and legal copy form one release.
+const core = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 19, 20];
+export const onHold = mode === 'public' && (
+  !core.every(id => records.some(r => r.id === id && r.stage === 'approved' && r.path))
+  || process.env.RELEASE_APPROVED !== 'yes' || process.env.PHOTOS_APPROVED !== 'yes'
+);
+export const repository = createRepository(onHold ? [] : records, mode);
+export const canLink = repository.canLink;
+export const route = (id: number) => repository.byId(id);

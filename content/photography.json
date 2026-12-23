@@ -1,0 +1,140 @@
+{
+  "credits": "assets/photos/CREDITS.md",
+  "sourceInventory": "../../design/connected/docs-photography.md",
+  "scope": "Illustrative real stock photography for private review. No staff, founder, client or premises attribution. Publication approval pending.",
+  "photos": [
+    {
+      "name": "hero",
+      "photographer": "Kindel Media",
+      "pexelsId": 7688083,
+      "placement": "Home hero",
+      "alt": "Two people reviewing plans and materials beside a laptop.",
+      "files": [
+        {
+          "src": "assets/photos/hero-sm.webp",
+          "width": 640,
+          "height": 480
+        },
+        {
+          "src": "assets/photos/hero.webp",
+          "width": 960,
+          "height": 720
+        }
+      ]
+    },
+    {
+      "name": "mentoring",
+      "photographer": "Ketut Subiyanto",
+      "pexelsId": 4308095,
+      "placement": "Mentoring or ONE",
+      "alt": "Two people working through notes together at a table.",
+      "files": [
+        {
+          "src": "assets/photos/mentoring-sm.webp",
+          "width": 640,
+          "height": 427
+        },
+        {
+          "src": "assets/photos/mentoring.webp",
+          "width": 1400,
+          "height": 934
+        }
+      ]
+    },
+    {
+      "name": "owner",
+      "photographer": "Aathif Aarifeen",
+      "pexelsId": 19747866,
+      "placement": "Business health or owner dependency",
+      "alt": "A man taking notes while working at a desk.",
+      "files": [
+        {
+          "src": "assets/photos/owner-sm.webp",
+          "width": 640,
+          "height": 427
+        },
+        {
+          "src": "assets/photos/owner.webp",
+          "width": 900,
+          "height": 600
+        }
+      ]
+    },
+    {
+      "name": "hands",
+      "photographer": "Arina Krasnikova",
+      "pexelsId": 6016352,
+      "placement": "Planning or briefing",
+      "alt": "People sharing a notebook and laptop during a discussion.",
+      "files": [
+        {
+          "src": "assets/photos/hands-sm.webp",
+          "width": 640,
+          "height": 427
+        },
+        {
+          "src": "assets/photos/hands.webp",
+          "width": 900,
+          "height": 601
+        }
+      ]
+    },
+    {
+      "name": "realestate",
+      "photographer": "Nishant Aneja",
+      "pexelsId": 24525165,
+      "placement": "Real estate",
+      "alt": "Two people reviewing a site plan beside a construction project.",
+      "files": [
+        {
+          "src": "assets/photos/realestate-sm.webp",
+          "width": 640,
+          "height": 576
+        },
+        {
+          "src": "assets/photos/realestate.webp",
+          "width": 900,
+          "height": 811
+        }
+      ]
+    },
+    {
+      "name": "trading",
+      "photographer": "Mandiri Abadi",
+      "pexelsId": 15016523,
+      "placement": "Trading and distribution",
+      "alt": "Warehouse workers packing furniture for dispatch.",
+      "files": [
+        {
+          "src": "assets/photos/trading-sm.webp",
+          "width": 640,
+          "height": 427
+        },
+        {
+          "src": "assets/photos/trading.webp",
+          "width": 900,
+          "height": 600
+        }
+      ]
+    },
+    {
+      "name": "textiles",
+      "photographer": "Mahmudul Hasan",
+      "pexelsId": 40813262,
+      "placement": "Textile retail context only",
+      "alt": "A shopkeeper surrounded by shelves of colourful fabrics.",
+      "files": [
+        {
+          "src": "assets/photos/textiles-sm.webp",
+          "width": 640,
+          "height": 427
+        },
+        {
+          "src": "assets/photos/textiles.webp",
+          "width": 900,
+          "height": 600
+        }
+      ]
+    }
+  ]
+}
