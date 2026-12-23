@@ -1,12 +1,13 @@
 import './design05.css';
 import './home-showcase.css';
 import { Experience, Belief, Outcomes, Reality, Connection, Method, Stories, Founder, Resources, Compare, Questions } from '@/components/DesignChapters';
-import { TourIndex, Workflow, Journey, HomeTools, Profit } from '@/components/DesignInteractions';
+import { Workflow, Journey, HomeTools, Profit } from '@/components/DesignInteractions';
 import { Industries } from '@/components/Industries';
 import { DesignMotion } from '@/components/DesignMotion';
 import Link from 'next/link';
 import { Cta, Photo } from '@/components/ui';
 import { DivisionFan } from '@/components/DivisionFan';
+import { HeroMarquee } from '@/components/HeroMarquee';
 import { HeroMotion } from '@/components/HeroMotion';
 import { OnePreview } from '@/components/OnePreview';
 import { SystemsPreview } from '@/components/SystemsPreview';
@@ -41,9 +42,12 @@ export default function Home() {
     return { slug: d.slug, name: d.name, tagline: route(d.id)!.tagline!, need: d.need, outcome: d.outcome, icon: d.icon, photo: { ...large, srcSet } };
   });
   const named = systems.filter((x) => route(x.id));
-  const one = canLink('/solutions/trade-minds-one');
+  const onePortal = { href: '/solutions/trade-minds-one', title: 'Trade Minds ONE', text: 'One coach, five divisions, one plan.', icon: 'nodes' };
+  const one = canLink(onePortal.href);
+  const highlights = cards.map(({ name, icon, slug }) => ({ name, icon, href: `/divisions/${slug}` }));
+  if (one) highlights.push({ name: onePortal.title, icon: onePortal.icon, href: onePortal.href });
   const portals = [
-    { href: '/solutions/trade-minds-one', title: 'Trade Minds ONE', text: 'One coach, five divisions, one plan.', icon: 'nodes' },
+    onePortal,
     { href: '/assessment', title: 'Growth assessment', text: 'Find your first business priority.', icon: 'target' },
     { href: '/solutions/business-management-systems', title: 'Business systems', text: 'Connect your website and CRM.', icon: 'grid' },
   ].filter((p) => canLink(p.href));
@@ -89,7 +93,7 @@ export default function Home() {
         </ul>
       </section>
 
-      <TourIndex />
+      <HeroMarquee items={highlights} />
       <Experience />
       <Belief />
       <Outcomes />

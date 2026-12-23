@@ -25,9 +25,13 @@ try{
     page.on('pageerror',err=>errors.push(err.message));
     page.on('response',res=>{if(res.status()>=400)errors.push(res.url())});
     await page.goto(base+'/solutions/trade-minds-one',{waitUntil:'networkidle'});
-    const sel=page.getByLabel('Jump to a section');
+    assert.equal(await page.locator('main a[href*="one-catalogue"],main nav[aria-label="On this page"]').count(),0);
     for(const [idx,[selector,phrase]] of expected.entries()){
-      await sel.selectOption(String(idx+1));
+      if(idx>=12&&idx<=16)await page.locator('#frameworks [data-choice]').nth(idx-12).click();
+      await page.locator(selector).evaluate(el=>{
+        if(el instanceof HTMLDetailsElement)el.open=true;
+        el.scrollIntoView({block:'start',behavior:'instant'});
+      });
       await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
       const element=page.locator(selector);
       await element.waitFor({state:'visible'});
@@ -37,8 +41,8 @@ try{
       assert.ok(box.y<890 && box.y+box.height>100,selector+' missed viewport');
       log.push({width,page:idx+1,target:selector,found:phrase});
     }
-    await page.getByRole('button',{name:'Expand all'}).click();
-    const live=page.locator('main [data-figure]:visible');
+    await page.locator('main details').evaluateAll(list=>list.forEach(el=>el.open=true));
+    const live=page.locator('main [data-figure]');
     assert.deepEqual(await live.evaluateAll(els=>els.map(el=>el.dataset.figure)),diagrams);
     assert.equal(await live.locator('img, image, iframe, object, canvas').count(),0);
     const figuresVisible=await page.locator('[data-art-page]').evaluateAll(async list=>Promise.all(list.map(async img=>{
@@ -48,7 +52,7 @@ try{
       return img.src.split('/').pop().split('.')[0];
     })));
     assert.deepEqual(figuresVisible.sort(),Object.keys(figures).sort());
-    assert.equal(await page.locator('main details:not([open]),main [data-framework][hidden],main img[src*="one-catalogue"]').count(),0);
+    assert.equal(await page.locator('main details:not([open]),main img[src*="one-catalogue"]').count(),0);
     for(const w of [320,360,390,500,768,820,1024,1240,1440,1920]){
       await page.setViewportSize({width:w,height:860});
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0,'overflow at '+w);

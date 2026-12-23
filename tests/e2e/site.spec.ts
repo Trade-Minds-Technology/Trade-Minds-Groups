@@ -162,7 +162,9 @@ test('server rejects invalid input whatever the client does', async ({ request }
 test('demo 2: Home → ONE → roadmap', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('link', { name: 'Explore Trade Minds ONE' }).click();
-  await page.getByRole('navigation', { name: 'On this page' }).getByRole('link', { name: 'Roadmap' }).click();
+  await expect(page).toHaveURL(/\/solutions\/trade-minds-one$/);
+  await expect(page.locator('#one-intro')).toBeVisible();
+  await page.locator('#roadmap').scrollIntoViewIfNeeded();
   await expect(page.locator('#roadmap')).toBeInViewport();
   const phase = page.getByRole('button', { name: /Months 7–9/ });
   await phase.click();
@@ -514,7 +516,7 @@ test('Each worksheet has an independent editable download', async ({ page }) => 
 });
 
 
-test('Design 05 sections, shortcuts, short view and local navigation', async ({ page }) => {
+test('Design 05 sections, hero marquee and local navigation', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
@@ -522,16 +524,16 @@ test('Design 05 sections, shortcuts, short view and local navigation', async ({ 
   const ids = ['home','experience','belief','outcomes','reality','connection','divisions','one','systems','industries','method','stories','founder','insights','cost','compare','roadmap','tools','faq','contact'];
   expect(await chapters.evaluateAll(items=>items.map(el=>el.id))).toEqual(ids);
   for (const id of ids) await expect(page.locator('#'+id)).toBeVisible();
-  const nav = page.getByRole('navigation', { name:'Homepage sections' });
-  await nav.locator('summary').click();
-  await expect(nav.getByRole('link')).toHaveCount(20);
-  await nav.locator('a[href="#compare"]').click();
-  await expect(page.locator('#compare')).toBeInViewport();
-  await nav.getByRole('checkbox').check();
-  await expect(page.locator('main > section:visible')).toHaveCount(5);
+  await expect(page.locator('.tour-index, [aria-label="Homepage sections"]')).toHaveCount(0);
+  const marquee=page.locator('#home + [data-hero-marquee]');
+  await expect(marquee).toBeVisible();
+  await expect(page.locator('[data-hero-marquee] + #experience')).toHaveCount(1);
+  const divisions=marquee.getByRole('list',{name:'Divisions and programme'});
+  await expect(divisions.locator('li')).toHaveCount(6);
+  await expect(divisions.locator('svg')).toHaveCount(6);
+  await expect(marquee.getByRole('list',{name:'Services and regions'}).locator('li')).toHaveCount(12);
   await page.getByRole('navigation',{name:'Main'}).getByRole('link',{name:'FAQ'}).click();
   await expect(page.locator('#faq')).toBeInViewport();
-  await expect(nav.getByRole('checkbox')).not.toBeChecked();
   const faq = page.locator('#faq details');
   await expect(faq).toHaveCount(5);
   await faq.first().locator('summary').click();
@@ -628,13 +630,12 @@ test('ONE direct content and all diagrams work without a reader and the download
   const errors=watch(page);
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.goto(oneUrl);
-  const menu=page.getByLabel('Jump to a section');
-  await expect(menu.locator('option:not([disabled])')).toHaveCount(31);
-  await expect(page.locator('main iframe,main embed,main dialog,main img[src^="/api/one-catalogue"]')).toHaveCount(0);
-  await page.getByRole('button',{name:'Expand all'}).click();
-  await expect(page.locator('main details:not([open])')).toHaveCount(0);
-  await expect(page.locator('[data-framework]:visible')).toHaveCount(5);
-  const figures=page.locator('main [data-figure]:visible');
+  await expect(page.locator('main nav[aria-label="On this page"],main select[aria-label="Jump to a section"], main a[href*="one-catalogue"],main iframe,main embed,main dialog,main img[src^="/api/one-catalogue"]')).toHaveCount(0);
+  await expect(page.locator('main')).not.toContainText(/Download original PDF|31 topics|Expand all/i);
+  await page.locator('main details').evaluateAll(list=>list.forEach(detail=>detail.setAttribute('open','')));
+  await expect(page.locator('[data-framework]')).toHaveCount(5);
+  await expect(page.locator('[data-framework]:visible')).toHaveCount(1);
+  const figures=page.locator('main [data-figure]');
   const expected='signals promise segments profit vendors pentagon flows rhythm marketing sales hiring automation outcomes journey year change leadership india ownership outputs assessment'.split(' ');
   expect(await figures.evaluateAll(els=>els.map(el=>el.getAttribute('data-figure')))).toEqual(expected);
   await expect(figures.locator('img, image, canvas, object, iframe')).toHaveCount(0);
@@ -643,9 +644,8 @@ test('ONE direct content and all diagrams work without a reader and the download
   await expect(page.locator('#story')).toContainText('35 employees');
   await expect(page.locator('#experience')).toContainText('15,000+');
   await expect(page.locator('#academy address')).toContainText('Coimbatore');
-  await page.getByRole('button',{name:'Collapse all'}).click();
-  await expect(page.locator('main details[open]')).toHaveCount(0);
-  await menu.selectOption('10');
+  await page.locator('main details').evaluateAll(list=>list.forEach(detail=>detail.removeAttribute('open')));
+  await page.locator('#one-intro a[href="#capacities"]').click();
   const figure=page.locator('[data-figure="pentagon"]');
   await expect(figure).toBeInViewport();
   await expect(figure.locator('[data-step] > svg')).toHaveCount(1);
@@ -657,11 +657,7 @@ test('ONE direct content and all diagrams work without a reader and the download
   await expect(blades.nth(2)).toBeFocused();
   await expect(blades.nth(2)).toHaveAttribute('aria-pressed','true');
   await expect(page.locator('#capacity-detail')).toContainText('Predictable Sales Conversion');
-  const downloading=page.waitForEvent('download');
-  await page.getByRole('link',{name:/Download original PDF/}).first().click();
-  const pdf=await downloading;
-  expect(pdf.suggestedFilename()).toBe('trademindone.pdf');
-  expect(await pdf.failure()).toBeNull();
+  expect((await request.get('/api/one-catalogue/trademindone.pdf')).status()).toBe(200);
   for(const file of ['one-catalogue/trademindone.pdf','one-figures/plant.webp','one-figures/website.webp','one-figures/leadership.webp']){
     expect((await request.get('http://127.0.0.1:3006/api/'+file)).status()).toBe(404);
   }
@@ -707,7 +703,7 @@ test('ONE business fit, example, comparison, frameworks, timeline and diagnostic
   await expect(page.locator('#faq details')).toHaveCount(10);
 });
 
-test('ONE compact navigation, all open panels and mobile topic selection', async({page})=>{
+test('ONE mobile layout, disclosures and framework selection', async({page})=>{
   await page.emulateMedia({reducedMotion:'no-preference'});
   await page.setViewportSize({width:390,height:844});
   await page.goto(oneUrl);
@@ -726,19 +722,105 @@ test('ONE compact navigation, all open panels and mobile topic selection', async
   }));
   expect(widest).toBe(0);
   await page.emulateMedia({reducedMotion:'reduce'});
-  await page.getByLabel('Jump to a section').selectOption('20');
+  await page.locator('#roadmap').scrollIntoViewIfNeeded();
   await expect(page.locator('#roadmap')).toBeInViewport();
-  await page.getByRole('button',{name:'Expand all'}).click();
+  await page.locator('main details').evaluateAll(list=>list.forEach(detail=>detail.setAttribute('open','')));
   for(const width of [320,390,768,1024,1440]){
     await page.setViewportSize({width,height:844});
     await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(0);
   }
   await page.setViewportSize({width:390,height:844});
-  const menu=page.getByLabel('Jump to a section');
-  await menu.selectOption('14');
+  await page.locator('#frameworks [data-choice]').nth(1).click();
+  await page.locator('[data-framework="2"]').scrollIntoViewIfNeeded();
   await expect(page.locator('[data-framework="2"]')).toBeInViewport();
-  await menu.selectOption('24');
-  await expect(page.locator('#experience')).toBeInViewport();
-  await menu.selectOption('31');
-  await expect(page.locator('#academy')).toBeInViewport();
+  await expect(page.locator('#experience')).toContainText('15,000+');
+  await expect(page.locator('#academy address')).toBeVisible();
 });
+
+
+test('hero marquee moves in opposite directions, pauses and respects reduced motion', async ({page})=>{
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.goto('/');
+  await page.mouse.move(1,1);
+  const bar=page.locator('[data-hero-marquee]');
+  await expect(page.locator('#tmg-splash')).toHaveAttribute('aria-hidden','true',{timeout:15000});
+  await bar.scrollIntoViewIfNeeded();
+  await page.evaluate(()=>document.fonts.ready);
+  const rows=bar.locator('ul:not([aria-hidden])');
+  const positions=()=>rows.evaluateAll(lists=>lists.map(el=>el.getBoundingClientRect().left));
+  const initial=await positions();
+  await expect.poll(async()=>{
+    const after=await positions();
+    return after[0]<initial[0] && after[1]>initial[1];
+  }).toBe(true);
+  const toggle=page.getByRole('checkbox',{name:'Pause scrolling highlights'});
+  await toggle.check();
+  await page.waitForTimeout(150);
+  const paused=await positions();
+  await page.waitForTimeout(230);
+  expect(await positions()).toEqual(paused);
+  await toggle.uncheck();
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await expect(bar.locator('ul:visible')).toHaveCount(2);
+  await expect(toggle).toBeHidden();
+  await expect.poll(()=>bar.evaluate(node=>node.getAnimations({subtree:true}).length)).toBe(0);
+});
+
+
+const highlights = [
+  ['Sales Growth Mentoring', '/divisions/sales-growth-mentoring'],
+  ['Brand Build', '/divisions/brand-build'],
+  ['Recruit', '/divisions/recruit'],
+  ['Skill Build', '/divisions/skill-build'],
+  ['Technologies', '/divisions/technologies'],
+  ['Trade Minds ONE', '/solutions/trade-minds-one'],
+];
+
+for (const touch of [false, true]) {
+  test(`hero marquee navigates to all six destinations by ${touch ? 'touch' : 'mouse'}`, async ({ browser, browserName }) => {
+    const page = await browser.newPage({
+      viewport: touch ? { width: 390, height: 844 } : { width: 1440, height: 900 },
+      isMobile: touch && browserName !== 'firefox', hasTouch: touch, reducedMotion: 'no-preference',
+    });
+    const errors = watch(page);
+    const bar = page.locator('[data-hero-marquee]');
+    try {
+      await page.goto('/');
+      await expect(page.locator('#tmg-splash')).toHaveAttribute('aria-hidden', 'true', { timeout: 15000 });
+      for (const [i, [name, href]] of highlights.entries()) {
+        if (!touch) await page.mouse.move(2, 2);
+        await expect(bar.getByRole('link')).toHaveCount(6);
+        await expect(bar.getByRole('link', { name, exact: true })).toHaveAttribute('href', href);
+        const copies = bar.locator(`a[href="${href}"]`);
+        await expect(copies).toHaveCount(4);
+        // Seek to the requested item without stopping the animation. Use a real pointer on
+        // whichever copy is on screen, including the repeat at the end of each loop.
+        await bar.evaluate(node => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
+        await copies.first().evaluate(link => {
+          const list = link.closest('ul')!;
+          const box = list.getBoundingClientRect();
+          const item = link.getBoundingClientRect();
+          const animation = list.parentElement!.getAnimations()[0];
+          const { duration, delay = 0 } = animation.effect!.getTiming();
+          const fraction = (item.x + item.width / 2 - box.x - innerWidth / 2) / box.width;
+          animation.currentTime = Number(duration) * (2 + fraction) + delay;
+        });
+        const hit = await copies.evaluateAll((links, useIcon) => {
+          const candidates = links.map(link => link.getBoundingClientRect());
+          const index = candidates.findIndex(rect => rect.left > 0 && rect.right < innerWidth - 16);
+          const target = useIcon ? links[index].querySelector('svg')! : links[index];
+          const r = target.getBoundingClientRect();
+          return { x: r.x + r.width / 2, y: r.y + r.height / 2, height: candidates[index].height };
+        }, i % 2 === 0);
+        expect(hit.height).toBeGreaterThanOrEqual(44);
+        if (touch) await page.touchscreen.tap(hit.x, hit.y);
+        else await page.mouse.click(hit.x, hit.y);
+        await expect(page).toHaveURL(href, { timeout: 10000 });
+        await expect(page.locator('h1')).toBeInViewport();
+        await page.goBack();
+        await expect(bar).toBeVisible();
+      }
+      expect(errors).toEqual([]);
+    } finally { await page.close(); }
+  });
+}

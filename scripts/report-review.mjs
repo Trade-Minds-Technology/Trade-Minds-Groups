@@ -41,12 +41,12 @@ table([['Check','Result'],['---','---'],
 '',
 '## Homepage length',
 '',
-table([['Viewport','Original 05','Full home','Short view','Short screens','Overflow'],['---','---:','---:','---:','---:','---:'],...[1440,390].map(w=>{
+table([['Viewport','Original 05','Full home','Screens','Overflow'],['---','---:','---:','---:','---:'],...[1440,390].map(w=>{
  const {sample,site}=sections[w];const h=w===1440?900:844;
- return [w+' × '+h,format(sample.height)+' px',format(site.height)+' px',format(site.shortHeight)+' px',(site.shortHeight/h).toFixed(2),site.overflow+' px'];
+ return [w+' × '+h,format(sample.height)+' px',format(site.height)+' px',(site.height/h).toFixed(2),site.overflow+' px'];
 })]),
 '',
-'The full homepage opens by default. The five-section view remains selectable. The [section measurements](design-05-full/sections.json) describe structure and dimensions. They do not represent a pixel-match percentage.',
+'The homepage shows all 20 sections, with two scrolling rows below the hero. The [section measurements](design-05-full/sections.json) describe structure and dimensions. They do not represent a pixel-match percentage.',
 '',
 '## Mobile Lighthouse',
 '',

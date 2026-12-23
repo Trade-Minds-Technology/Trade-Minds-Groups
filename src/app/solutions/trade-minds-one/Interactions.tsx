@@ -8,8 +8,7 @@ import g from './graphics.module.css';
 import { Icon } from '@/components/Icon';
 import { frameworks } from '@/content/one-catalogue';
 import { stagnationCost } from '@/lib/tools';
-import { useCapacity, useExpanded } from './Inline';
-import { pageTitles } from '@/content/one-catalogue';
+import { useCapacity } from './Inline';
 import d from './direct.module.css';
 import ui from '@/components/ui.module.css';
 import s from './one.module.css';
@@ -17,7 +16,6 @@ import s from './one.module.css';
 const summaries = ['Accountability rhythm','Non-negotiable rules','Non-negotiable rules','Standalone hiring flow','Client value'];
 export function CapacityExplorer() {
   const {selected,setSelected}=useCapacity();
-  const expanded = useExpanded();
   return <>
     <section className="section" id="frameworks" data-chapter="" aria-labelledby="framework-heading">
       <div className="wrap">
@@ -29,15 +27,12 @@ export function CapacityExplorer() {
           <FlowChooser selected={selected} choose={setSelected}/>
         </details>
         <div className={s.choices} role="group" aria-label="Select a framework" onKeyDown={stepKeys}>
-          {names.map((name,i)=><button type="button" data-choice="" key={name} aria-pressed={selected===i} aria-controls="capacity-detail" onClick={()=>{
-            setSelected(i);
-            if(expanded)document.querySelector('[data-framework="'+(i+1)+'"]')?.scrollIntoView();
-          }}>0{i+1} · {name}</button>)}
+          {names.map((name,i)=><button type="button" data-choice="" key={name} aria-pressed={selected===i} aria-controls="capacity-detail" onClick={()=>setSelected(i)}>0{i+1} · {name}</button>)}
         </div>
         <span className="sr" role="status">{frameworks[selected].name} framework selected</span>
         <div className={d.frames}>
           {frameworks.map((card,i)=><div id={i===selected?'capacity-detail':undefined} key={card.slug+i}
-            data-framework={i+1} hidden={!expanded&&i!==selected}>
+            data-framework={i+1} hidden={i!==selected}>
             <article className={s.framework}>
               <div className={s.frameLead}>
                 <span>Capacity 0{i+1}</span>
@@ -103,37 +98,3 @@ export function CostExample() {
 }
 
 export { AssessmentWheel } from './Journey';
-
-const targets = [
-  'one-intro','one-intro','business-health','audience','symptoms','cost','inaction','coordination',
-  'differences','principle','coverage','all-flows','frameworks','frameworks','frameworks','frameworks',
-  'frameworks','connections','method','first-quarter','full-year','transformation','story','experience',
-  'responsibilities','ownership','outputs','diagnosis','faq','next','academy',
-];
-
-export function JumpMenu({review}:{review:boolean}) {
-  return <div className={d.picker}>
-    <select aria-label="Jump to a section" value="" onChange={event=>{
-      const n=Number(event.target.value);
-      if(!n) return;
-      const id=targets[n-1];
-      let el=document.getElementById(id);
-      if(!el) return;
-      if(el instanceof HTMLDetailsElement) el.open=true;
-      if(n>=13&&n<=17){
-        el.querySelectorAll<HTMLButtonElement>('button[data-choice]')[n-13]?.click();
-        el=el.querySelector<HTMLElement>('[data-framework="'+(n-12)+'"]')||el;
-      }
-      const target=el;
-      requestAnimationFrame(()=>{
-        target.tabIndex=-1;
-        target.focus({preventScroll:true});
-        target.scrollIntoView({block:'start',behavior:'instant'});
-      });
-    }}>
-      <option value="" disabled>{review?'31 topics':'Explore topics'}</option>
-      {pageTitles.map((name,i)=>review||i!==30?<option key={name} value={i+1}>{String(i+1).padStart(2,'0')} · {name}</option>:null)}
-    </select>
-    <Icon name="drop" size={16}/>
-  </div>;
-}

@@ -1,7 +1,7 @@
 // Private interpretation of the 43 physical pages, including both catalogue appendices.
 export const coverage: [number, number, string, string, string][] = [
   [1, 4, 'Group identity and navigation', '/about', 'One logo, five divisions and one integrated programme. The header follows the subsequent blue-to-white reference.'],
-  [5, 8, 'Twenty home topics', '#topics', 'All twenty Design 05 sections are on the homepage. Short view keeps the five main sections. Each topic below links to both its section and its detailed destination.'],
+  [5, 8, 'Twenty home topics', '#topics', 'All twenty Design 05 sections are on the homepage. Each topic below links to both its section and its detailed destination.'],
   [9, 12, 'Page designs and primary actions', '#routes', 'Sixteen named destinations. Four additional product records stay private.'],
   [13, 14, 'Calculators, checklists and assessment', '/insights', 'Editable scenarios, readiness checks, summaries and optional enquiries. No email gate.'],
   [15, 15, 'Purpose, values and outcomes', '/about#belief', 'Review the vision, mission, seven values and evidence before sign-off.'],

@@ -19,12 +19,14 @@ try{
       await el.evaluate(b=>b.scrollIntoView({block:'center',behavior:'instant'}));
       if(touch)await el.tap();else await el.click();
     };
-    await visit(p.getByRole('button',{name:'Expand all'}));
-    const figures=p.locator('[data-figure]:visible');
+    await p.locator('main details').evaluateAll(list=>list.forEach(el=>el.open=true));
+    const figures=p.locator('[data-figure]');
     assert.equal(await figures.count(),21);
     const log={};
     for(const figure of await figures.all()){
       const key=await figure.getAttribute('data-figure');
+      const framework=await figure.evaluate(el=>el.closest('[data-framework]')?.dataset.framework);
+      if(framework)await visit(p.locator('#frameworks [data-choice]').nth(Number(framework)-1));
       const buttons=figure.locator('button[aria-pressed]:visible');
       const n=await buttons.count();
       assert(n>1,key);

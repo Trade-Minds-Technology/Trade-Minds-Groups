@@ -43,15 +43,11 @@ try {
       if(key==='site'){
         assert.deepEqual(errors,[]);
         assert.deepEqual(data.sections.map(s=>s.number+'/'+s.id),measurements.sample.sections.map(s=>s.number+'/'+s.id));
-        await page.getByLabel('Short view').check();
-        const compact=await measure();
-        data.shortHeight=compact.height;
-        data.shortSections=compact.sections.filter(s=>s.visible).map(s=>s.id);
-        assert.equal(data.shortSections.length,5);
-        assert.equal(compact.overflow,0);
+        assert.equal(await page.locator('[data-hero-marquee]').count(),1);
+        assert.equal(data.overflow,0);
       }
       measurements[key]=data;
-      console.log(width,key,data.height,data.shortHeight,errors);
+      console.log(width,key,data.height,errors);
       await page.close();
     }
     views[width]=measurements;

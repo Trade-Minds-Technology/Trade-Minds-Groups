@@ -16,7 +16,7 @@ try {
   const go = async (id,ms=1100) => {
     await page.locator('#'+id).evaluate((node,ms)=>new Promise(resolve=>{
       const start = scrollY;
-      const distance = node.getBoundingClientRect().top - 126;
+      const distance = node.getBoundingClientRect().top - 90;
       const t0 = performance.now();
       const tick = now=>{
         const t = Math.min(1,(now-t0)/ms);
@@ -48,7 +48,8 @@ try {
         [25,'[data-figure=india] button',[1,2]],
         [28,'#diagnosis [role=group] button',[4,7,11]],
       ]){
-        await page.getByLabel('Jump to a section').selectOption(String(topic));
+        if(topic===14)await page.locator('#frameworks [data-choice]').nth(1).click();
+        await page.locator(selector).first().evaluate(el=>el.closest('[data-framework],section').scrollIntoView({block:'start',behavior:'instant'}));
         await wait(1250);
         if([8,19,25,28].includes(topic)){
           await page.locator(selector).nth(0).evaluate(el=>el.scrollIntoView({block:'center',behavior:'smooth'}));

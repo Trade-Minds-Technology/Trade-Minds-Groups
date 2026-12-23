@@ -116,7 +116,7 @@
 .recordList button span:first-child,.areaChoices button span{width:34px;height:34px;font-size:.85em;}
 .recordList button span:last-child{font-weight:700;color:var(--indigo);}
 .recordList button[aria-pressed=true],.areaChoices button[aria-pressed=true]{background:#ebefff;}
-.panel{position:sticky;top:calc(var(--header) + 74px);align-self:start;padding:1.3em;border-radius:22px;border:1px solid #d9e4fd;background:linear-gradient(145deg,#f2eeff,#edfaff);}
+.panel{position:sticky;top:calc(var(--header) + 18px);align-self:start;padding:1.3em;border-radius:22px;border:1px solid #d9e4fd;background:linear-gradient(145deg,#f2eeff,#edfaff);}
 .map{text-align:center;color:var(--indigo);border:1px solid #dee3ff;background:radial-gradient(circle at 42% 33%, #e6f2ff, #fff 75%);border-radius:24px;padding:1em;}
 .map p{font-size:.97em;margin:.65em auto 0;max-width:42ch;min-height:4.4em;line-height:1.47;}
 .mapNav{display:grid;align-items:center;gap:.3em;grid-template-columns:44px 1fr 44px;}

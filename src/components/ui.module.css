@@ -97,6 +97,7 @@ p + .disclosure { margin-top: 1.4em; }
 @media (max-width: 860px) {
   .scene { width: min(100%,500px); justify-self: center; margin: 0 0 20px; }
   .bandRow::after { display: none; }
+  .founding { translate: -14% -5%; }
   .window { border-radius: 1.35em 1.35em 4.5em 1.35em; }
   /* flat colours on phones: gradient strokes here delay the first view */
   .figure::before { border-radius: 1.35em 1.35em 4.5em 1.35em; background: #7d5cff; }
@@ -109,4 +110,4 @@ p + .disclosure { margin-top: 1.4em; }
   .scene:is([data-scene="reviewing"],[data-scene="contact"],[data-scene="resources"]) .window img { aspect-ratio: 1.96; }
 }
 @media (forced-colors: active) { .copy h1 em { -webkit-text-fill-color: currentColor; } }
-
+@media (max-width: 360px) { .founding { translate: -14% -18%; } }

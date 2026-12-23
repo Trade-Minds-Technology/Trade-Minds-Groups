@@ -7,43 +7,8 @@ import { Assessment } from './Assessment';
 import { HealthCheck } from './HealthCheck';
 import { Checklist, Cost, Funnel } from './Tools';
 import { SaveReport } from './Resources';
-import { sections } from '@/content/design-index';
 import { Icon } from './Icon';
 import { Spark } from './Spark';
-
-export function TourIndex() {
-  const [compact, setCompact] = useState(false);
-  useEffect(() => {
-    const expand = (event:MouseEvent) => {
-      const link=event.target instanceof Element && event.target.closest<HTMLAnchorElement>('a[href^="/#"]');
-      if (!link || !compact || event.ctrlKey || event.metaKey || event.shiftKey) return;
-      const target=document.getElementById(link.hash.slice(1));
-      if(!target || target.getClientRects().length) return;
-      setCompact(false);
-      requestAnimationFrame(()=>target.scrollIntoView());
-    };
-    document.addEventListener('click',expand,true);
-    const update = () => {
-      const target = document.getElementById(location.hash.slice(1));
-      if (target && !target.getClientRects().length) {
-        setCompact(false);
-        requestAnimationFrame(() => target.scrollIntoView());
-      }
-    };
-    window.addEventListener('hashchange', update);
-    return () => {window.removeEventListener('hashchange', update);document.removeEventListener('click',expand,true);};
-  }, [compact]);
-  return <nav aria-label="Homepage sections" className="tour-index wrap" data-compact={compact}>
-    <details><summary>Explore all 20 sections</summary>
-      <ol>{sections.map(([id,title],i)=><li key={id}><a href={'#'+id} onClick={e=>{
-        e.currentTarget.closest('details')!.open=false;
-        setCompact(false);
-        requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView());
-      }}><span>{String(i+1).padStart(2,'0')}</span>{title}</a></li>)}</ol>
-    </details>
-    <label><input type="checkbox" checked={compact} onChange={e=>setCompact(e.target.checked)}/>Short view</label>
-  </nav>;
-}
 
 const records=[
   ['Website','Capture the enquiry','A visitor selects an industry, describes the requirement and chooses how to be contacted.','Source and permission','Check the enquiry details'],

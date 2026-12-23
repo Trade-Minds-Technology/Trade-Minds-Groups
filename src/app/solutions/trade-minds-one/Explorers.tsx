@@ -6,7 +6,6 @@ import { Icon } from '@/components/Icon';
 import { frameworks, delivery, roles, deliverables, transformation } from '@/content/one-catalogue';
 import india from '@/content/one-outline.json';
 import { icons, names, number, order } from './Networks';
-import { useExpanded } from './Inline';
 import g from './graphics.module.css';
 import s from './one.module.css';
 import ui from '@/components/ui.module.css';
@@ -52,7 +51,6 @@ export function BusinessReality(){
 export function ClientFit(){
   const [active,select]=useState(0);
   const [client,pick]=useState(0);
-  const expanded=useExpanded();
   return <>
     <div data-figure="promise">
       <div role="group" aria-label="One connected system" className={g.path} onKeyDown={stepKeys}>
@@ -65,7 +63,7 @@ export function ClientFit(){
       <div role="group" aria-label="Business type" className={g.switch} onKeyDown={stepKeys}>
         {['Established SMEs','Entrepreneurs & startups'].map((label,i)=><button key={label} type="button" aria-pressed={client===i} onClick={()=>pick(i)}>{label}</button>)}
       </div>
-      {segments.map((list,i)=><div key={i} hidden={!expanded&&client!==i} className={g.segment} data-current={client===i}>
+      {segments.map((list,i)=><div key={i} hidden={client!==i} className={g.segment} data-current={client===i}>
         <h3>{i?'Selected entrepreneurs and startups':'Primary client segment'}</h3>
         <ul>{list.map((line,j)=><li key={line} style={order(j)}><Icon name={['coin','record','trend','key'][j]}/>{line}</li>)}</ul>
       </div>)}

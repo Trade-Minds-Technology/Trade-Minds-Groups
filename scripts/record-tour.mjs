@@ -46,9 +46,8 @@ const record=async (name,phone=false)=>{
       await visit('/contact');await glide('#enquiry');
     }else if(phone){
       await visit('/');
-      await glide('.tour-index',1300);
-      await press('.tour-index summary');
-      await press('.tour-index a[href="#divisions"]');await wait(500);
+      await glide('[data-hero-marquee]',1300);
+      await glide('#divisions');await wait(500);
       await press('#divisions [aria-label="Choose a division"] button',1);
       await press('#divisions [aria-label="Choose a division"] button',2);
       await glide('#one');await press('#one [data-step] button',2);

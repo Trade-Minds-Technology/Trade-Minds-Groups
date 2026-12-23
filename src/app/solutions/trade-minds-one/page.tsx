@@ -8,14 +8,13 @@ import { symptoms, inaction, providerComparison, coverage, providers, frameworks
   firstQuarter, fullYear, transformation, questions } from '@/content/one-catalogue';
 import { gate } from '@/lib/gate';
 import { mode } from '@/lib/site';
-import { OriginalDocument } from './Catalogue';
-import { DirectPage, ExpandSections } from './Inline';
+import { DirectPage } from './Inline';
 import { AcademyContact, CaseStory, Experience } from './Academy';
 import { FiveCapacities, Network } from './Networks';
 import { BusinessReality, ClientFit, Transformation, Delivery, Responsibilities } from './Explorers';
 import { Journey } from './Journey';
 import d from './direct.module.css';
-import { CapacityExplorer, CostExample, AssessmentWheel, JumpMenu } from './Interactions';
+import { CapacityExplorer, CostExample, AssessmentWheel } from './Interactions';
 import shared from '@/components/pages.module.css';
 import s from './one.module.css';
 
@@ -23,9 +22,6 @@ export const metadata: Metadata = {
   title: 'Trade Minds ONE · Profit Acceleration System',
   description: 'From stuck to scalable. Explore the five capacities, growth assessment, first 90 days and 12-month implementation journey for Indian SMEs and MSMEs.',
 };
-
-const contents = [['business-health','Business fit'],['cost','Cost'],['comparison','Comparison'],['capacities','Five capacities'],
-  ['method','Method'],['roadmap','Roadmap'],['transformation','Results'],['responsibilities','Delivery'],['diagnosis','Assessment'],['faq','FAQ']];
 
 function Comparison({labels,rows}:{labels:string[];rows:string[][]}) {
   return <div className={s.table}><table>
@@ -61,7 +57,6 @@ function Hero() {
           <p>One coach. One strategy. Five capacities. One implementation rhythm.</p>
           <p>Designed for established Indian SMEs and MSMEs, and selected growth-minded entrepreneurs and startups.</p>
           <div className="actions"><Cta href="/assessment">Start your growth assessment</Cta>
-            <OriginalDocument/>
           </div>
         </div>
         <div className={s.scene} data-scene="one">
@@ -85,13 +80,6 @@ export default function One() {
   const review = mode==='review';
   return <DirectPage review={review} className={s.page}>
     <Hero/>
-    <nav className={shared.toc+' '+d.nav} aria-label="On this page">
-      <div className="wrap">
-        <JumpMenu review={review}/>
-        <ul>{contents.map(([id,label])=><li key={id}><a href={'#'+id}>{label}</a></li>)}</ul>
-        <ExpandSections/>
-      </div>
-    </nav>
 
     <Section id="business-health" label="The business reality" title={<>Hard work builds your business. <em>Systems help it scale.</em></>}
       intro="Winning in business is a game of skill, systems and strategy. The next stage requires marketing, sales, team, processes and technology to work together.">
@@ -191,7 +179,6 @@ export default function One() {
         </div>
         <div><h3>Your next step</h3><p>Apply for the Trade Minds ONE Business Growth Assessment to identify your present growth stage, critical bottlenecks, missing capacities and the right first implementation priority.</p>
           <ol className={s.steps}>{['Complete the initial business questionnaire.','Attend the owner-level diagnosis discussion.','Review the findings and priority roadmap.','Choose the right starting point for implementation.'].map((item)=><li key={item}>{item}</li>)}</ol>
-          <OriginalDocument/>
         </div>
       </div>
       <AcademyContact/>

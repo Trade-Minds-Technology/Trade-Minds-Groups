@@ -26,6 +26,18 @@
 #experience .figures > :nth-child(2) { background: radial-gradient(circle at 90% 100%, #01a2e8, transparent 62%), linear-gradient(140deg, #8a2bff, #5b0bd0); color: #fff; }
 #experience .figures > :nth-child(3) { background: linear-gradient(150deg, #e2f6ff, #a9e1ff); }
 #experience .figures > :nth-child(4) { background: radial-gradient(circle at 100% 0, #37429c, transparent 60%), var(--midnight); color: #fff; }
+#experience .mh .label { font-size: clamp(11px,.76vw,13px); text-transform: uppercase; letter-spacing: .13em; margin-bottom: 1.65em; }
+#experience .mh .label::before { height: 1px; width: 21px; }
+#experience .number-accent { position: relative; }
+#experience .number-accent svg { position: absolute; width: .72em; top: .04em; left: calc(100% + .15em); }
+@media(min-width:761px) {
+  #experience.chapter { padding-top: calc(var(--spacing) + 8px); }
+  #experience .mh h2 { font-size:clamp(36px,3.43vw,64px); }
+  #experience .mh > div { padding-right: 3em; }
+}
+@media(max-width:760px) {
+  #experience .number-accent svg { top: -.25em; width: .56em; left: 100%; }
+}
 #experience strong { font-size: clamp(52px, 5.4vw, 98px); font-weight: 580; line-height: .95; letter-spacing: -.07em; }
 #experience .figures span { margin-top: .5em; font-weight: 560; }
 #experience .art { margin-top: auto; }
@@ -307,3 +319,4 @@
 }
 @media (prefers-reduced-motion: reduce) { #method li, #outcomes article, #stories article, #insights .resource-grid a, .tool-tabs :is(button, a) { transition: none; } }
 @media (forced-colors: active) { .tool-tabs button[aria-pressed="true"], #systems .tour-buttons button[aria-pressed="true"] { outline: 2px solid Highlight; } }
+@media (max-width: 760px) { #experience .hub { width: min(37%, 58px); } }

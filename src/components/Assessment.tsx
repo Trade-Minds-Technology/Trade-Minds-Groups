@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
+import { regions } from '@/content/regions';
 import { assessment } from '@/content/tools';
 import { SaveReport } from './Resources';
 import s from './forms.module.css';
@@ -87,7 +88,7 @@ function Flow({ live }: { live: boolean }) {
       <div ref={head} tabIndex={-1}><p className="label">{step === 0 ? 'Before you start (optional)' : `Area ${step} of ${total}`}</p></div>
       {step === 0 ? (
         <div className={s.grid}>
-          {[['region', 'Where do you operate?', ['India', 'Gulf', 'Europe', 'Americas', 'Asia-Pacific', 'Africa']], ['industry', 'Industry', ['Real estate', 'Trading and distribution', 'Textiles and apparel', 'Manufacturing', 'Services', 'Other']], ['size', 'Team size', ['1–10', '11–50', '51–200', 'Over 200']], ['goal', 'Main objective', ['More customers', 'Better profit', 'A stronger team', 'Less owner dependency', 'Better systems']]].map(([key, label, options]) => (
+          {[['region', 'Where do you operate?', regions], ['industry', 'Industry', ['Real estate', 'Trading and distribution', 'Textiles and apparel', 'Manufacturing', 'Services', 'Other']], ['size', 'Team size', ['1–10', '11–50', '51–200', 'Over 200']], ['goal', 'Main objective', ['More customers', 'Better profit', 'A stronger team', 'Less owner dependency', 'Better systems']]].map(([key, label, options]) => (
             <label key={key as string} className={s.field}>{label as string}
               <select value={context[key as string] ?? ''} onChange={(e) => setDraft((d) => ({ ...d, context: { ...d.context, [key as string]: e.target.value } }))}>
                 <option value="">Prefer not to say</option>{(options as string[]).map((o) => <option key={o}>{o}</option>)}

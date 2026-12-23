@@ -93,3 +93,12 @@ Checked on a separate production build of the last commit plus the loader, becau
 - All 12 loader tests passed. Unit tests, ESLint and TypeScript passed.
 - Phone Lighthouse on Home: 91, 91, 92, with layout shift 0. The supplied loader, before it was changed, scored 62 to 70.
 - Longest pause between frames on Home at phone size, in a browser that had visited before: 43 ms, against 133 ms before. On a first visit the opening picture holds while the page is drawn, and the longest pause after the movement starts is about 70 ms, against 970 ms.
+
+## Section designs restored, 23 December 2026
+
+The section designs from before the design-skill trial were brought back. Two overlaps were fixed: the badge over the company name on the founder page at phone widths, and the drawing over the text in the "Connected programme" tile around 480 px. Checked on a separate production build made at 13:45. Changes to the scrolling strip under the hero after that time are not covered.
+
+- Playwright: 158 passed and 1 failed in Chromium, Firefox and WebKit. The failure is the pause check of the new scrolling strip in WebKit. On its own it passed 3 times out of 5: the strip moves about 7 px more after pause is pressed.
+- Unit tests, ESLint, TypeScript, the review build and the public build passed.
+- Horizontal overflow: 0 px on 17 pages at 12 widths from 320 to 1920 px.
+- Phone Lighthouse, performance: Home 94, 94, 90, 94. About 97, 96. Brand Build 95, 94, after one reading of 81 while the computer was busy. Layout shift 0.
