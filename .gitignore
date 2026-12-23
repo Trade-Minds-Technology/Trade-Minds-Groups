@@ -20,7 +20,7 @@ derived/photos/tn-textiles-900.webp
 
 # Generated docs media, screenshots, videos & run logs
 docs/
-derived/
+derived/originals/
 
 # TypeScript & Next.js generated files
 *.tsbuildinfo
