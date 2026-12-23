@@ -26,7 +26,7 @@ export function Footer() {
             </nav>
           ))}
         </div>
-        <p className={s.colophon}>{mode === 'review' ? 'Private preview · Photographs are illustrative stock. Business contact details are not yet published.' : 'Business contact details will be published once confirmed.'}</p>
+        <p className={s.colophon}>{mode === 'review' ? 'Private preview · Business contact details are not yet published.' : 'Business contact details will be published once confirmed.'}</p>
       </div>
     </footer>
   );

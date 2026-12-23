@@ -1,0 +1,249 @@
+{
+  "mentoring": {
+    "prefix": "tmg-6044845",
+    "alt": "Strategy documents on a meeting room table.",
+    "widths": [
+      480,
+      900
+    ],
+    "heights": [
+      725,
+      1359
+    ],
+    "source": "https://www.pexels.com/photo/empty-modern-conference-room-6044845/"
+  },
+  "interview": {
+    "prefix": "tmg-36755512",
+    "alt": "A row of chairs at a recruitment table.",
+    "widths": [
+      480,
+      900
+    ],
+    "heights": [
+      320,
+      600
+    ],
+    "source": "https://www.pexels.com/photo/modern-office-conference-room-with-empty-chairs-36755512/"
+  },
+  "owner": {
+    "prefix": "tmg-8761299",
+    "alt": "A training room with a presentation screen and desks.",
+    "widths": [
+      480,
+      900
+    ],
+    "heights": [
+      321,
+      601
+    ],
+    "source": "https://www.pexels.com/photo/white-projector-screen-on-white-wall-8761299/"
+  },
+  "textiles": {
+    "prefix": "tmg-6461401",
+    "alt": "Stacks of folded fabric in a range of colours.",
+    "widths": [
+      480,
+      900
+    ],
+    "heights": [
+      320,
+      600
+    ],
+    "source": "https://www.pexels.com/photo/folded-clothes-in-close-up-shot-6461401/"
+  },
+  "desk": {
+    "prefix": "tmg-8532928",
+    "alt": "A weekly planner beside a laptop and coffee.",
+    "widths": [
+      480,
+      900
+    ],
+    "heights": [
+      320,
+      600
+    ],
+    "source": "https://www.pexels.com/photo/an-open-notebook-planner-on-white-surface-8532928/"
+  },
+  "planning": {
+    "prefix": "tmg-7688430",
+    "alt": "Marketing strategy notes and brand materials.",
+    "widths": [
+      480,
+      900
+    ],
+    "heights": [
+      360,
+      675
+    ],
+    "source": "https://www.pexels.com/photo/paper-cards-about-marketing-on-desk-7688430/"
+  },
+  "reviewing": {
+    "prefix": "tmg-669619",
+    "alt": "A laptop and printed business charts.",
+    "widths": [
+      480,
+      900
+    ],
+    "heights": [
+      318,
+      596
+    ],
+    "source": "https://www.pexels.com/photo/document-on-top-of-stationery-669619/"
+  },
+  "evidence": {
+    "prefix": "tmg-7054368",
+    "alt": "A chart comparing sales with total costs.",
+    "widths": [
+      480,
+      900
+    ],
+    "heights": [
+      270,
+      507
+    ],
+    "source": "https://www.pexels.com/photo/a-close-up-shot-of-a-graph-on-a-paper-7054368/"
+  },
+  "hands": {
+    "prefix": "tmg-30345420",
+    "alt": "A brand colour palette beside a keyboard.",
+    "widths": [
+      480,
+      900
+    ],
+    "heights": [
+      320,
+      600
+    ],
+    "source": "https://www.pexels.com/photo/elegant-composition-of-pantone-cards-and-keyboard-30345420/"
+  },
+  "strategy": {
+    "prefix": "tmg-7377671",
+    "alt": "A meeting table overlooking the city.",
+    "widths": [
+      480,
+      900
+    ],
+    "heights": [
+      320,
+      600
+    ],
+    "source": "https://www.pexels.com/photo/glass-office-table-with-city-view-7377671/"
+  },
+  "hero": {
+    "prefix": "tmg-7078661",
+    "alt": "Looking up between blue glass office towers.",
+    "widths": [
+      480,
+      768,
+      1080,
+      1440
+    ],
+    "heights": [
+      320,
+      512,
+      720,
+      960
+    ],
+    "source": "https://www.pexels.com/photo/modern-skyscrapers-against-blue-sky-7078661/"
+  },
+  "contact": {
+    "prefix": "tmg-260689",
+    "alt": "A glass-walled meeting room ready for a business consultation.",
+    "widths": [
+      480,
+      900
+    ],
+    "heights": [
+      321,
+      601
+    ],
+    "source": "https://www.pexels.com/photo/rectangular-white-table-with-rolling-chairs-inside-room-260689/"
+  },
+  "one": {
+    "prefix": "tmg-7511753",
+    "alt": "A boardroom with glass walls and a presentation screen.",
+    "widths": [
+      480,
+      900,
+      1280
+    ],
+    "heights": [
+      320,
+      601,
+      854
+    ],
+    "source": "https://www.pexels.com/photo/spacious-conference-room-with-glass-doors-7511753/"
+  },
+  "group": {
+    "prefix": "inner-group",
+    "alt": "A Chennai Metro train travelling past high-rise buildings.",
+    "widths": [
+      480,
+      900
+    ],
+    "heights": [
+      672,
+      1260
+    ]
+  },
+  "realestate": {
+    "prefix": "tn-realestate",
+    "alt": "Apartment buildings across the Chennai skyline.",
+    "widths": [
+      480,
+      900
+    ],
+    "heights": [
+      320,
+      600
+    ]
+  },
+  "trading": {
+    "prefix": "work-logistics",
+    "alt": "Freight containers and handling equipment at a cargo terminal.",
+    "widths": [
+      480,
+      900
+    ],
+    "heights": [
+      320,
+      601
+    ]
+  },
+  "analytics": {
+    "prefix": "analytics",
+    "alt": "A laptop displaying a graph in a technology workspace.",
+    "widths": [
+      480,
+      900
+    ],
+    "heights": [
+      320,
+      600
+    ]
+  },
+  "resources": {
+    "prefix": "inner-resources",
+    "alt": "A calculator, pen and printed example chart on a desk.",
+    "widths": [
+      480,
+      900
+    ],
+    "heights": [
+      320,
+      600
+    ]
+  },
+  "operations": {
+    "prefix": "inner-operations",
+    "alt": "Workstations in a modern open office.",
+    "widths": [
+      480,
+      900
+    ],
+    "heights": [
+      343,
+      643
+    ]
+  }
+}

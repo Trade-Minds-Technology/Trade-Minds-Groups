@@ -31,7 +31,6 @@ export function InnerHero({ image }: { image?: PhotoName }) {
     </svg>
     {file ? <figure className={s.figure}>
       <div className={s.window}><img src={file.large.src} srcSet={file.srcSet} sizes="(max-width: 860px) 85vw, 42vw" width={file.large.width} height={file.large.height} alt={file.alt} fetchPriority="high" /></div>
-      <figcaption>Illustrative stock photograph</figcaption>
     </figure> : <div className={s.founding}><img src="/brand/trade-minds.webp" alt="" width={180} height={161} /><strong>Trade Minds Groups</strong></div>}
     <a href={`#${anchor}`} className={s.badge}><small>{topic}</small><strong>{link}<Icon name="arrow" size={18} /></strong></a>
   </div>;

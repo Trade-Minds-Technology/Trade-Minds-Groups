@@ -6,6 +6,8 @@ import { usePathname } from 'next/navigation';
 export function Motion() {
   const path = usePathname();
   const previous = useRef(path);
+  // The page can be used now, so the startup loader need not wait for every photograph.
+  useEffect(() => { dispatchEvent(new Event('tmg:ready')); }, []);
   useEffect(() => {
     const scene = document.querySelector<HTMLElement>('[data-inner-hero] [data-scene]');
     if (!scene) return;

@@ -27,6 +27,7 @@ These genuine stock photographs are for private review. They are served locally.
 | analytics | ThisIsEngineering | [Pexels 3861957](https://www.pexels.com/photo/graph-on-laptop-screen-3861957/) | 900×600 | Technologies; Home client transformation approach | Private concept only |
 | Handwritten note (public/art/note.svg) | Caveat Project Authors | Outlines of the Caveat font used in Sample 05, SIL Open Font License 1.1 | SVG | Home hero | Licence permits use |
 | Handwritten captions (public/art/familiar.svg, idea.svg, unsure.svg) | Caveat Project Authors | Outlines of the same Caveat font, SIL Open Font License 1.1 | SVG | Home reality, founder and questions sections | Licence permits use |
+| Startup loader (public/startup-loader.js) | Trade Minds Groups | Supplied Trade-Minds-Groups-Loader; redrawn from the same paths, progress line removed on request | Script-drawn | First load of every page | Supplied |
 
 ## Still needed
 

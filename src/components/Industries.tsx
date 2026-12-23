@@ -24,7 +24,6 @@ export function Industries({ items }: { items: Industry[] }) {
         return <img key={item.image} data-shot={index === current ? 'on' : 'off'} src={image.large.src} srcSet={image.srcSet} sizes="(max-width: 680px) 90vw, 88vw"
           width={image.large.width} height={image.large.height} alt={index === current ? image.alt : ''} loading="lazy" decoding="async" />;
       })}
-      <figcaption>Illustrative photograph</figcaption>
     </figure>
     <div className={s.panel}>
       <div role="group" aria-label="Choose an industry" className={s.choices}

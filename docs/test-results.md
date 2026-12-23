@@ -84,3 +84,12 @@ Privacy, terms, cookies and the private review desk are additional utility pages
 ## Review limits
 
 The score and case claims remain subject to approval. Public mode presents the holding page. Validation used synthetic enquiries and controlled CRM responses. Physical devices, Safari itself, screen readers, external hosting performance, real lead routing and live analytics remain untested. See the [approval list](approvals.md) and [photo register](asset-register.md).
+
+## Startup loader, 23 December 2026
+
+Checked on a separate production build of the last commit plus the loader, because the Trade Minds ONE page was being edited at the time.
+
+- Playwright: 144 passed and 3 failed in Chromium, Firefox and WebKit. The 3 failures are one check, sideways overflow at 320 px on Trade Minds ONE in the committed version. It is the same with the loader switched off, and the working copy measured 0.
+- All 12 loader tests passed. Unit tests, ESLint and TypeScript passed.
+- Phone Lighthouse on Home: 91, 91, 92, with layout shift 0. The supplied loader, before it was changed, scored 62 to 70.
+- Longest pause between frames on Home at phone size, in a browser that had visited before: 43 ms, against 133 ms before. On a first visit the opening picture holds while the page is drawn, and the longest pause after the movement starts is about 70 ms, against 970 ms.

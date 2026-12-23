@@ -18,13 +18,8 @@ derived/photos/tn-textiles-480.webp
 derived/photos/tn-textiles-900.webp
 
 # Generated docs media, screenshots, videos & run logs
-docs/design-05-after/
-docs/design-05-comparison/
-docs/design-05-full/
-docs/results/
-docs/screenshots/
-docs/verification/
-docs/video/
+docs/
+derived/
 
 # TypeScript & Next.js generated files
 *.tsbuildinfo

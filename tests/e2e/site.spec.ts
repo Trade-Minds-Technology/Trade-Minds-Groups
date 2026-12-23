@@ -16,6 +16,7 @@ for (const path of [...ROUTES, ...UTILITY]) {
     expect(res?.headers()['x-robots-tag']).toContain('noindex');
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page).toHaveTitle(/Trade Minds/);
+    await expect(page.locator('body')).not.toContainText(/illustrative (?:stock )?photographs?|photographs are illustrative stock/i);
     for (const width of WIDTHS) {
       await page.setViewportSize({ width, height: 844 });
       // WebKit and Firefox settle layout a moment after a resize
@@ -50,6 +51,12 @@ test('every rendered link resolves and every fragment exists', async ({ page }) 
   const toolIds = ['cost', 'funnel', 'marketing', 'automation', 'owner-dependency', 'main'];
   for (const href of targets) {
     const [path, hash] = href.split('#');
+    if (path === '/api/one-catalogue/trademindone.pdf') {
+      const pdf = await page.request.get(path);
+      expect(pdf.status()).toBe(200);
+      expect(pdf.headers()['content-type']).toBe('application/pdf');
+      continue;
+    }
     const res = await page.goto(path);
     if (res && ![200, 304].includes(res.status())) { bad.push(`${href} ${res.status()}`); continue; }
     if (hash && !(path.startsWith('/insights') && toolIds.includes(hash)) && !(await page.locator(`[id="${hash}"]`).count())) bad.push(`${href} missing anchor`);
@@ -240,7 +247,7 @@ test('division fan: all five selectable by keyboard; phone rows open one at a ti
 
 test('public mode keeps unapproved pages, assets and forms private', async ({ page, request }) => {
   const host = 'http://127.0.0.1:3006';
-  for (const path of [...ROUTES.slice(1), ...UTILITY, '/systems/uniform', '/divisions/unknown', '/photos/hero.webp', '/photos/tn-hero-1440.webp']) {
+  for (const path of [...ROUTES.slice(1), ...UTILITY, '/systems/uniform', '/divisions/unknown', '/photos/hero.webp', '/photos/tn-hero-1440.webp','/photos/tmg-7078661-1440.webp']) {
     expect((await request.get(host + path)).status(), path).toBe(404);
   }
   expect((await request.post(host + '/api/enquiries', {data:{}})).status()).toBe(404);
@@ -257,7 +264,7 @@ test('industry selector keeps textiles as an enquiry', async ({page}) => {
   await expect(page.locator('#industry-summary a')).toHaveAttribute('href','/systems/trading-distribution');
   await page.getByRole('button', {name:'Textiles and apparel'}).click();
   await expect(page.locator('#industry-summary a')).toHaveAttribute('href','/contact?service=technologies');
-  await expect(page.locator('#industries img[data-shot="on"]')).toHaveAttribute('src','/photos/textiles.webp');
+  await expect(page.locator('#industries img[data-shot="on"]')).toHaveAttribute('src','/photos/tmg-6461401-900.webp');
   await expect(page.locator('#industries img[data-shot="on"]')).toHaveCSS('opacity','1');
 });
 
@@ -278,7 +285,13 @@ test('switching service clears hidden fields from the downloaded brief',async ({
 test('claims: unverified figures and private case never appear on visitor pages', async ({ request }) => {
   for (const path of ROUTES) {
     const html = await (await request.get(path)).text();
-    expect(html, path).not.toMatch(/15,000|150\+|100\+|20\+ years|35[- ]employee|35 employees/i);
+    const privateData=/15,000|150\+|100\+|20\+ years|35[- ]employee|35 employees|81221 76424/i;
+    if(path==='/solutions/trade-minds-one'){
+      expect(html).toContain('Private review · Academy case study');
+      expect(html).toContain('The figures await verification');
+      const visitor=await request.get('http://127.0.0.1:3006'+path);
+      expect(await visitor.text()).not.toMatch(privateData);
+    } else expect(html, path).not.toMatch(privateData);
   }
 });
 
@@ -341,7 +354,7 @@ test('home matches Sample 05: division controls, roadmap card and hero layout', 
   // tablets keep the two-column hero
   await page.setViewportSize({ width: 768, height: 1024 });
   await page.goto('/');
-  const title = (await page.locator('h1').boundingBox())!, picture = (await page.locator('#home img[src*="hero"]').boundingBox())!;
+  const title = (await page.locator('h1').boundingBox())!, picture = (await page.locator('#home img[fetchpriority="high"]').boundingBox())!;
   expect(picture.y).toBeLessThan(title.y + title.height);
   expect(picture.x).toBeGreaterThan(title.x);
 });
@@ -386,6 +399,7 @@ test('five capacity orbit, phase preview, and phone gestures', async ({ browser,
   await fan.scrollIntoViewIfNeeded();
   await expect(fan.locator('[data-position="0"] strong')).toHaveText('Sales Growth Mentoring');
   if (browserName === 'chromium') {
+    await expect(page.locator('#tmg-splash')).toBeHidden();
     // Send actual touch input through Chromium so the browser can distinguish a swipe from a link activation.
     const session = await context.newCDPSession(page);
     const rect = (await fan.locator('[data-position="0"]').boundingBox())!;
@@ -605,4 +619,126 @@ test('form controls share the site design: fields, dropdown list, ticks and arro
   await page.getByRole('button', { name: 'Start the 12 questions' }).click();
   await page.getByRole('radio', { name: 'Mostly' }).check();
   await expect(page.getByRole('radio', { name: 'Mostly' })).toHaveCSS('border-top-color', violet);
+});
+
+
+const oneUrl = '/solutions/trade-minds-one';
+
+test('ONE direct content and all diagrams work without a reader and the download is private',async({page,request})=>{
+  const errors=watch(page);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto(oneUrl);
+  const menu=page.getByLabel('Jump to a section');
+  await expect(menu.locator('option:not([disabled])')).toHaveCount(31);
+  await expect(page.locator('main iframe,main embed,main dialog,main img[src^="/api/one-catalogue"]')).toHaveCount(0);
+  await page.getByRole('button',{name:'Expand all'}).click();
+  await expect(page.locator('main details:not([open])')).toHaveCount(0);
+  await expect(page.locator('[data-framework]:visible')).toHaveCount(5);
+  const figures=page.locator('main [data-figure]:visible');
+  const expected='signals promise segments profit vendors pentagon flows rhythm marketing sales hiring automation outcomes journey year change leadership india ownership outputs assessment'.split(' ');
+  expect(await figures.evaluateAll(els=>els.map(el=>el.getAttribute('data-figure')))).toEqual(expected);
+  await expect(figures.locator('img, image, canvas, object, iframe')).toHaveCount(0);
+  await expect(figures.filter({has:page.locator('button[aria-pressed]')})).toHaveCount(expected.length);
+  await expect(page.locator('[data-art-page]:visible')).toHaveCount(3);
+  await expect(page.locator('#story')).toContainText('35 employees');
+  await expect(page.locator('#experience')).toContainText('15,000+');
+  await expect(page.locator('#academy address')).toContainText('Coimbatore');
+  await page.getByRole('button',{name:'Collapse all'}).click();
+  await expect(page.locator('main details[open]')).toHaveCount(0);
+  await menu.selectOption('10');
+  const figure=page.locator('[data-figure="pentagon"]');
+  await expect(figure).toBeInViewport();
+  await expect(figure.locator('[data-step] > svg')).toHaveCount(1);
+  const blades=figure.locator('[data-step] button');
+  await blades.nth(1).click();
+  await expect(figure.locator('h3')).toContainText(/marketing/i);
+  await expect(page.locator('#capacity-detail')).toContainText('Market Authority Ladder');
+  await blades.nth(1).press('ArrowRight');
+  await expect(blades.nth(2)).toBeFocused();
+  await expect(blades.nth(2)).toHaveAttribute('aria-pressed','true');
+  await expect(page.locator('#capacity-detail')).toContainText('Predictable Sales Conversion');
+  const downloading=page.waitForEvent('download');
+  await page.getByRole('link',{name:/Download original PDF/}).first().click();
+  const pdf=await downloading;
+  expect(pdf.suggestedFilename()).toBe('trademindone.pdf');
+  expect(await pdf.failure()).toBeNull();
+  for(const file of ['one-catalogue/trademindone.pdf','one-figures/plant.webp','one-figures/website.webp','one-figures/leadership.webp']){
+    expect((await request.get('http://127.0.0.1:3006/api/'+file)).status()).toBe(404);
+  }
+  for(const file of ['one-catalogue/1.webp','one-catalogue/cover.webp','one-figures/coach.webp','one-figures/pentagon.webp','one-figures/assessment.webp']){
+    expect((await request.get('/api/'+file)).status()).toBe(404);
+  }
+  expect(errors).toEqual([]);
+});
+
+test('ONE business fit, example, comparison, frameworks, timeline and diagnostic wheel', async({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto(oneUrl);
+  await page.getByText(/Check 15 challenges/).click();
+  const boxes=page.locator('#business-health input[type=checkbox]');
+  await expect(boxes).toHaveCount(15);
+  for(let i=0;i<5;i++) await boxes.nth(i).check();
+  await expect(page.locator('#business-health [role=status]')).toContainText('Five or more');
+  await expect(page.getByTestId('one-difference')).toHaveText('₹27.36 lakh');
+  await expect(page.getByRole('table',{name:'Profit in ₹ lakh'}).locator('tbody tr').last().locator('td')).toHaveText(['60.00','87.36','27.36']);
+  await page.locator('#cost input').nth(1).press('Home');
+  await expect(page.getByTestId('one-difference')).toHaveText('₹0.00 lakh');
+  await page.getByRole('button',{name:'Reset example'}).click();
+  await expect(page.getByTestId('one-difference')).toHaveText('₹27.36 lakh');
+  await expect(page.locator('#comparison table').first().locator('tbody tr')).toHaveCount(12);
+  await expect(page.locator('#comparison table').last().locator('tbody td')).toHaveCount(50);
+  await page.locator('#capacities [data-step] button').nth(1).click();
+  await expect(page.locator('#capacity-detail')).toContainText('Market Authority Ladder');
+  const buttons=page.locator('#frameworks [role=group] button');
+  for(const [i,n] of [8,6,5,6,6].entries()){
+    await buttons.nth(i).click();
+    await expect(buttons.nth(i)).toHaveAttribute('aria-pressed','true');
+    await expect(page.locator('#capacity-detail dt')).toHaveCount(n);
+    await expect(page.locator('#capacities [data-step] button').nth(i)).toHaveAttribute('aria-pressed','true');
+  }
+  await expect(page.locator('#method li')).toHaveCount(10);
+  await expect(page.locator('#roadmap ol > li')).toHaveCount(9);
+  await expect(page.locator('#responsibilities dt')).toHaveCount(21);
+  await expect(page.locator('#transformation table tbody tr')).toHaveCount(6);
+  const wheel=page.locator('#diagnosis [role=group] button');
+  await expect(wheel).toHaveCount(12);
+  await wheel.last().click();
+  await expect(page.locator('#diagnosis [aria-live]').first()).toContainText('Cash flow');
+  await expect(page.locator('#faq details')).toHaveCount(10);
+});
+
+test('ONE compact navigation, all open panels and mobile topic selection', async({page})=>{
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.setViewportSize({width:390,height:844});
+  await page.goto(oneUrl);
+  await page.waitForFunction(()=>document.querySelector('[data-scene]')?.getAttribute('style')?.includes('--angle'),null,{timeout:12000});
+  await page.locator('#capacities').evaluate(el=>el.scrollIntoView({behavior:'instant'}));
+  // Check the full staggered entrance of all five SVG sectors.
+  const widest=await page.evaluate(()=>new Promise<number>(resolve=>{
+    const start=performance.now();
+    let widest=0;
+    const sample=()=>{
+      widest=Math.max(widest,document.documentElement.scrollWidth-innerWidth);
+      if(performance.now()-start<1400) requestAnimationFrame(sample);
+      else resolve(widest);
+    };
+    sample();
+  }));
+  expect(widest).toBe(0);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.getByLabel('Jump to a section').selectOption('20');
+  await expect(page.locator('#roadmap')).toBeInViewport();
+  await page.getByRole('button',{name:'Expand all'}).click();
+  for(const width of [320,390,768,1024,1440]){
+    await page.setViewportSize({width,height:844});
+    await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(0);
+  }
+  await page.setViewportSize({width:390,height:844});
+  const menu=page.getByLabel('Jump to a section');
+  await menu.selectOption('14');
+  await expect(page.locator('[data-framework="2"]')).toBeInViewport();
+  await menu.selectOption('24');
+  await expect(page.locator('#experience')).toBeInViewport();
+  await menu.selectOption('31');
+  await expect(page.locator('#academy')).toBeInViewport();
 });

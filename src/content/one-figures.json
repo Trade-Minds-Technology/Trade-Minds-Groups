@@ -1,0 +1,20 @@
+{
+  "academy": {
+    "page": 31,
+    "width": 1176,
+    "height": 631,
+    "kind": "identity"
+  },
+  "website": {
+    "page": 31,
+    "width": 455,
+    "height": 456,
+    "kind": "identity"
+  },
+  "plant": {
+    "page": 23,
+    "width": 873,
+    "height": 1062,
+    "kind": "photo"
+  }
+}

@@ -1,11 +1,12 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import s from './Roadmap.module.css';
+import { stepKeys } from './stepKeys';
 
 interface Phase { when: string; name: string; detail: string; output?: string }
 
 /** The active milestone follows the scroll position; any milestone can also be chosen by hand. */
-export function Roadmap({ phases, label }: { phases: Phase[]; label: string }) {
+export function Roadmap({ phases, label, chart=false }: { phases: Phase[]; label: string; chart?: boolean }) {
   const [active, setActive] = useState(0);
   const refs = useRef<(HTMLLIElement | null)[]>([]);
   const manual = useRef(0);
@@ -34,6 +35,12 @@ export function Roadmap({ phases, label }: { phases: Phase[]; label: string }) {
     };
   }, []);
   return (
+    <>
+    {chart&&<div className={s.year}>
+      <div aria-label="Twelve-month phases" role="group" onKeyDown={stepKeys}>{phases.map((phase,i)=><button key={phase.name} style={{flex:[1,2,3,3,2,1][i]}} aria-pressed={active===i}
+        type="button" aria-label={'Focus on '+phase.name} onClick={()=>{manual.current=Date.now()+3000;setActive(i);}}>{i+1}</button>)}</div>
+      <span aria-live="polite">{phases[active].when} · {phases[active].name}<small key={active}>{phases[active].detail}</small></span>
+    </div>}
     <ol className={s.list} aria-label={label}>
       {phases.map((p, i) => (
         <li key={p.when} ref={(el) => { refs.current[i] = el; }} className={i === active ? s.on : undefined}>
@@ -42,6 +49,6 @@ export function Roadmap({ phases, label }: { phases: Phase[]; label: string }) {
           </button>
         </li>
       ))}
-    </ol>
+    </ol></>
   );
 }

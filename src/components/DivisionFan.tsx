@@ -127,7 +127,6 @@ export function DivisionFan({ cards, label, title }: { cards: Card[]; label: str
           {cards.map((c, i) => <button key={c.slug} type="button" aria-pressed={i === active} onClick={() => setActive(i)}>{c.name}</button>)}
         </div>
         <p className="sr" role="status">{current.name}, {active + 1} of {cards.length}</p>
-        <p className={s.credit}>Illustrative stock photographs</p>
       </div>
       <ul id="division-list" className={`wrap ${s.rows}`}>
         {cards.map((c, i) => {

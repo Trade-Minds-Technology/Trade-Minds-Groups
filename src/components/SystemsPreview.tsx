@@ -14,7 +14,6 @@ export function SystemsPreview({ items, children }: { items: Item[]; children: R
       {items.length > 0 && (
         <figure data-reveal="showcase" className={s.image}>
           {items.map((x, i) => <img key={x.slug} className={i === active ? s.on : undefined} src={x.photo.src} srcSet={x.photo.srcSet} sizes="(max-width: 760px) 90vw, 46vw" width={x.photo.width} height={x.photo.height} alt={i === active ? x.photo.alt : ''} loading="lazy" decoding="async" />)}
-          <figcaption>Illustrative photograph</figcaption>
         </figure>
       )}
       <div>

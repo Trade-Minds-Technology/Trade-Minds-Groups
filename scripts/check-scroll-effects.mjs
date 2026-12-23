@@ -1,7 +1,7 @@
 // Capture the requested header states and check the scroll sequence in a production build.
 import { chromium } from '@playwright/test';
 import { strict as assert } from 'node:assert';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 
 const base = process.env.BASE_URL || 'http://127.0.0.1:3005';
 const dir = 'docs/verification';
@@ -62,13 +62,15 @@ try {
         image.loading = 'eager';
         await image.decode();
         if (!image.naturalWidth) throw Error(image.src);
-        return new URL(image.currentSrc).pathname.replace(/-\d+\.webp$/, '');
+        // Group the responsive sizes of each subject.
+        return new URL(image.currentSrc).pathname.replace(/(?:-(?:sm|\d+))?\.webp$/, '');
       })));
       if (route !== '/') await page.locator('[data-scene] a').evaluate(a => { if (!document.getElementById(a.hash.slice(1))) throw Error(a.href); });
       if (route !== '/founder-story') assert.ok(names.length > 0,route);
       names.forEach(name => photos.add(name));
     }
-    assert.equal(photos.size,16);
+    const library=JSON.parse(readFileSync('src/content/photo-library.json','utf8'));
+    assert.deepEqual(photos,new Set(Object.values(library).map(photo=>'/photos/'+photo.prefix)));
     assert.deepEqual(errors, []);
     checks.push({width, before, scrolled, back, fractions, revealed, photos:[...photos], errors});
     console.log(width, fractions, photos.size + ' photos loaded');

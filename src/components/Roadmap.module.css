@@ -8,3 +8,13 @@
 .list small { font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; color: var(--link); }
 .list strong { font-size: 1.1rem; }
 .list span { color: var(--body); font-size: .94rem; }
+
+.year { margin:1em 0; }
+.year>div { display:flex; gap:4px; }
+.year button {min-width:44px;min-height:46px;border:none;background:#edf2ff;border-radius:10px;font-weight:700;color:var(--deep);}
+.year button[aria-pressed=true] {background:var(--headline);color:white;box-shadow:0 5px 14px #6236ee48;}
+.year span {display:block;padding-top:.75em;color:var(--indigo);font-size:.92em;font-weight:650;}
+.year small{display:block;min-height:3.1em;font-size:1em;line-height:1.45;padding-top:.24em;color:var(--body);font-weight:440;}
+@media(prefers-reduced-motion:no-preference){.year small{animation:appear .4s var(--ease);} .year button{transition:translate .3s var(--ease),box-shadow .3s;} .year button[aria-pressed=true]{translate:0 -4px;}}
+@keyframes appear{from{opacity:.35;translate:0 5px;}}
+@media (max-width:400px),(min-width:761px) and (max-width:950px){.year>div{display:grid;grid-template-columns:repeat(3,1fr);}}

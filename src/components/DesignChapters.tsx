@@ -40,7 +40,7 @@ export function Belief() {
           <img src="/art/world.webp" loading="lazy" decoding="async" width="1440" height="600" alt="World map showing India" />
           <figure className="pin"><Photo name="realestate" sizes="140px" /></figure>
           <span><i></i>India</span>
-          <small>Where our story began<em>Illustrative photograph</em></small>
+          <small>Where our story began</small>
         </div>
       </div>
     </section>
@@ -79,7 +79,6 @@ export function Reality() {
         <figure className="owner-shot">
           <Photo name="desk" sizes="(max-width: 760px) 90vw, 43vw" />
           <span className="scribble" aria-hidden="true"><img src="/art/familiar.svg" alt="" width={540} height={124} loading="lazy" /><svg viewBox="0 0 70 51" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path pathLength="1" d="M9 4Q13 40 65 42M52 32l14 10-16 6" /></svg></span>
-          <figcaption>Illustrative photograph</figcaption>
         </figure>
         <div><span className="label">Business reality</span><h2>Hard work builds your business. <em>Systems help it scale.</em></h2><p>Even with good products, loyal customers and a skilled team, these problems can keep coming back.</p>
           <ul className="symptoms tinted">{signs.map(([icon, text]) => <li key={text}><span className="ico"><Icon name={icon} /></span>{text}</li>)}</ul>
@@ -143,7 +142,7 @@ export function Stories() {
           <article><div className="shot"><Photo name="planning" sizes="(max-width: 760px) 90vw, 28vw" /><b><Icon name="layers" />Intervention</b></div><h3>A process everyone could use</h3><p>Map the gaps, assign leads, set up a shared CRM and train the team to review it together.</p></article>
           <article><div className="shot"><Photo name="analytics" sizes="(max-width: 760px) 90vw, 28vw" /><b><Icon name="trend" />What to measure</b></div><h3>A clearer pipeline</h3><p>Check whether each lead has an owner, a next action and a review date. Compare overdue follow-ups over time.</p></article>
         </div>
-        <div className="foot"><Link className="text-link" href="/case-studies">How we review case studies<Icon name="arrow" /></Link><small>Illustrative stock photographs</small></div>
+        <div className="foot"><Link className="text-link" href="/case-studies">How we review case studies<Icon name="arrow" /></Link></div>
       </div>
     </section>
   );
@@ -158,7 +157,7 @@ export function Founder() {
           <ol>{beginnings.map(([question, name]) => <li key={name}><i aria-hidden="true"><Icon name={divisions.find(d => d.name === name)!.icon} /></i><span>{question}</span><b>{name}</b></li>)}</ol>
           <Link className="text-link" href="/founder-story">Read our founder story<Icon name="arrow" /></Link>
         </div>
-        <figure className="book"><Photo name="strategy" sizes="(max-width: 760px) 90vw, 43vw" /><figcaption><img src="/art/idea.svg" alt="One idea, five divisions." width={778} height={124} loading="lazy" /><small>Illustrative photograph</small></figcaption></figure>
+        <figure className="book"><Photo name="strategy" sizes="(max-width: 760px) 90vw, 43vw" /><figcaption><img src="/art/idea.svg" alt="One idea, five divisions." width={778} height={124} loading="lazy" /></figcaption></figure>
       </div>
     </section>
   );

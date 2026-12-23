@@ -5,7 +5,6 @@
 .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; scale: 1.09; transition: opacity .62s, scale 1.12s var(--ease); }
 .photo img[src*="tn-realestate"] { object-position: 50% 74%; }
 .photo img[data-shot="on"] { opacity: 1; scale: 1; }
-.photo figcaption { position: absolute; z-index: 1; top: 1.5em; left: 1.7em; padding: .4em 1.05em; border-radius: 50px; background: #0b1030d9; color: #fff; font-size: 12px; line-height: 1.5; }
 .panel { display: grid; grid-template-columns: minmax(0, 40fr) minmax(0, 52fr); align-items: end; justify-content: space-between; gap: 2vw; }
 .choices { grid-column: 2; grid-row: 1; display: flex; gap: .7em; }
 .choices button { position: relative; display: flex; flex: 1; flex-direction: column; align-items: start; gap: .6em; padding: .55em .55em .75em; border: 1px solid #ffffff5c; border-radius: 1.15em; background: #0b1030a6; backdrop-filter: blur(12px); color: #fff; font-size: clamp(14px, 1.06vw, 19px); font-weight: 600; line-height: 1.25; text-align: left; transition: background .35s, color .35s, translate .4s var(--ease); }

@@ -65,7 +65,7 @@ export default function Home() {
           </div>
           <div className={s.visual}>
             <div className={s.photo}><Photo name="hero" sizes="(max-width: 680px) 100vw, 67vw" priority /></div>
-            {/* The orbit fades behind the speaker. */}
+            {/* The orbit follows the outer edge of the photograph. */}
             <div className={s.orbit} aria-hidden="true">
               <svg className={s.trails} viewBox="0 0 800 650" fill="none">
                 <defs><linearGradient id="orbit" x1="0" x2=".95" y1="1" y2="0"><stop stopColor="#7912ff" /><stop offset=".42" stopColor="#8474ff" /><stop offset="1" stopColor="#01a2e8" /></linearGradient></defs>
@@ -82,7 +82,6 @@ export default function Home() {
               </Link>
             )}
             <span className={s.script} aria-hidden="true"><img src="/art/note.svg" alt="" width={722} height={388} /><svg viewBox="0 0 70 51" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path pathLength="1" d="M9 4Q13 40 65 42M52 32l14 10-16 6" /></svg></span>
-            <span className={s.caption}>Illustrative stock photograph</span>
           </div>
         </div>
         <ul className={`wrap ${s.portals}`}>

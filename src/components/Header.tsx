@@ -75,7 +75,7 @@ export function Header({ menu }: { menu: Menu[] }) {
   return (
     <header className={s.header} ref={root}>
       <div className={`wrap ${s.bar}`}>
-        <Link href="/" className={s.brand} onClick={close}>
+        <Link href="/" className={s.brand} onClick={close} data-tmg-brand="">
           <img src="/brand/trade-minds.webp" alt="" width={180} height={161} />
           <span>Trade Minds <b>Groups</b></span>
         </Link>

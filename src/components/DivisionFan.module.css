@@ -52,7 +52,6 @@
 .picks button { padding: .84em 1.3em; border: 0; border-radius: 50px; background: none; color: var(--body); font-size: clamp(13px, 1vw, 18px); font-weight: 540; line-height: 1.5; white-space: nowrap; transition: background .35s, color .35s; }
 .picks button:hover { color: var(--indigo); }
 .picks button[aria-pressed="true"] { background: var(--ink); color: #fff; }
-.credit { position: absolute; right: var(--pad); bottom: 1.3em; margin: 0; color: var(--muted); font-size: 12px; }
 .rows, .mode { display: none; }
 @media (min-width: 1800px) { .deck { height: 566px; } }
 @media (hover: none) {
@@ -61,7 +60,7 @@
 }
 @media (prefers-reduced-motion: no-preference) { .detail > div, .panel:not([hidden]) { animation: swap .36s var(--ease); } }
 @keyframes swap { from { opacity: 0; translate: 0 8px; } }
-@media (max-width: 1180px) { .deck { height: 38.5vw; } .card { width: 26%; } .credit { display: none; } }
+@media (max-width: 1180px) { .deck { height: 38.5vw; } .card { width: 26%; } }
 @media (max-width: 900px) {
   .heading h2 { font-size: clamp(29px, 4.1vw, 36px); }
   .tools { gap: .7em; }
