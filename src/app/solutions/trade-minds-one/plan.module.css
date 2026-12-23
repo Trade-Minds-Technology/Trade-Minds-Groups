@@ -1,0 +1,14 @@
+.fit { display:grid; gap:clamp(14px,1.8vw,32px); grid-template-columns:repeat(2,minmax(0,1fr)); margin-bottom:1.6em }
+.fit > div { padding:clamp(22px,2.3vw,42px); border-radius:var(--round); background:linear-gradient(118deg,#f4efff,#edf7ff) }
+.fit > div:last-child { background:linear-gradient(124deg,#eff8ff,#f5faff) }
+.fit h3 { font-size:clamp(22px,1.7vw,31px); margin-bottom:.45em; line-height:1.18; letter-spacing:-.04em }
+.fit a { margin-top:.7em; min-height:44px }
+.frameworks { padding-block:clamp(22px,2.2vw,40px) }
+.frameworks section { padding:1em 0 }
+.frameworks section > div { width:100% }
+.support { margin-top:clamp(24px,3vw,52px) }
+.support :global(#method-summary), .differences :global(.compare) { padding:1.3rem 0; background:none }
+.support :global(#method-summary .wrap), .differences :global(.compare .wrap) { width:100%; max-width:none }
+.support :global(#method-summary h2), .differences :global(.compare h2) { font-size:clamp(24px,2.4vw,42px) }
+.support :global(#method-summary ol) { list-style:none }
+@media (max-width:660px) { .fit { grid-template-columns:1fr } }

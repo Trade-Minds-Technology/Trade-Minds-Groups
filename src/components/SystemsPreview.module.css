@@ -1,3 +1,6 @@
+.demo { display:flex; justify-content:flex-end }
+.demo a:hover { text-decoration:underline }
+.rows a small+small { margin-top:.4em; color:#465476; line-height:1.5 }
 .layout { display: grid; grid-template-columns: 46fr 52fr; align-items: center; gap: 5vw; }
 .image { position: relative; isolation: isolate; overflow: hidden; margin: 0; aspect-ratio: 2.6; border-radius: 2em 2em 7em 2em; background: var(--lilac); }
 .image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; scale: 1.09; transition: opacity .62s, scale 1.12s var(--ease); }
@@ -18,3 +21,9 @@
   .image { aspect-ratio: 2.18; border-radius: 22px 22px 64px 22px; }
   .rows li:first-child a { padding-top: .4em; }
 }
+/* on the catalogue page each card holds both of its links */
+.rows li .demo a { justify-content: flex-start; min-height: 44px; padding: .4em .7em; border: 0; color: var(--indigo); font-size: max(.9em, 14px); font-weight: 620; }
+:global(#systems) .rows li:has(.demo) { border: 1px solid #fff; border-radius: 1.1em; background: #ffffffc7; }
+:global(#systems) .rows li:has(.demo):hover { background: #fff; box-shadow: 0 16px 30px -20px #23307a80; }
+:global(#systems) .rows li:has(.demo) > a { padding-bottom: .5em; border-color: transparent; background: none; box-shadow: none; }
+:global(#systems) .rows li > .demo { justify-content: flex-start; padding: 0 .7em .45em; }

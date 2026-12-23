@@ -1,7 +1,5 @@
-import './design05.css';
-import './home-showcase.css';
-import { Experience, Belief, Outcomes, Reality, Connection, Method, Stories, Founder, Resources, Compare, Questions } from '@/components/DesignChapters';
-import { Workflow, Journey, HomeTools, Profit } from '@/components/DesignInteractions';
+import { FirstQuarter, ToolLinks } from '@/components/HomeHighlights';
+import { Experience, Belief, Reality, Stories, Questions } from '@/components/DesignChapters';
 import { Industries } from '@/components/Industries';
 import { DesignMotion } from '@/components/DesignMotion';
 import Link from 'next/link';
@@ -10,7 +8,6 @@ import { DivisionFan } from '@/components/DivisionFan';
 import { HeroMarquee } from '@/components/HeroMarquee';
 import { HeroMotion } from '@/components/HeroMotion';
 import { OnePreview } from '@/components/OnePreview';
-import { SystemsPreview } from '@/components/SystemsPreview';
 import { Icon } from '@/components/Icon';
 import { Waves } from '@/components/Waves';
 import { divisions } from '@/content/divisions';
@@ -42,7 +39,7 @@ export default function Home() {
     return { slug: d.slug, name: d.name, tagline: route(d.id)!.tagline!, need: d.need, outcome: d.outcome, icon: d.icon, photo: { ...large, srcSet } };
   });
   const named = systems.filter((x) => route(x.id));
-  const onePortal = { href: '/solutions/trade-minds-one', title: 'Trade Minds ONE', text: 'One coach, five divisions, one plan.', icon: 'nodes' };
+  const onePortal = { href: '/solutions/trade-minds-one', title: 'Trade Minds ONE', text: 'One coach for your whole growth plan.', icon: 'nodes' };
   const one = canLink(onePortal.href);
   const highlights = cards.map(({ name, icon, slug }) => ({ name, icon, href: `/divisions/${slug}` }));
   if (one) highlights.push({ name: onePortal.title, icon: onePortal.icon, href: onePortal.href });
@@ -61,13 +58,13 @@ export default function Home() {
           <div className={s.lead}>
             <p className="label">Business growth &amp; transformation</p>
             <h1 id="home-title"><span>Build a Better</span> <span>Business. <em>Grow</em></span> <em className={s.last}>Without Boundaries.<svg className={s.underline} viewBox="0 0 340 14" aria-hidden="true" fill="none"><path d="M3 10Q144 -2 337 8" pathLength="1" stroke="currentColor" strokeWidth="4" strokeLinecap="round" /></svg></em></h1>
-            <p className={s.copy}>One connected ecosystem of strategy, marketing, talent, skills and technology for ambitious businesses worldwide.</p>
+            <p className={s.copy}>We help business owners win customers, build capable teams and improve day-to-day operations. Choose one specialist team or bring all five together with Trade Minds ONE.</p>
             <div className={s.actions}>
-              <Cta href="/assessment">Start your growth journey</Cta>
-              <Link className={s.walk} href="/#divisions">Explore our solutions<Icon name="drop" /></Link>
+              <Cta href="/solutions/trade-minds-one">Discover Trade Minds ONE</Cta>
+              <Link className={s.walk} href="/#divisions">See all divisions<Icon name="drop" /></Link>
             </div>
           </div>
-          <div className={s.visual}>
+          <div className={s.visual} data-hero-stage="">
             <div className={s.photo}><Photo name="hero" sizes="(max-width: 680px) 100vw, 67vw" priority /></div>
             {/* The orbit follows the outer edge of the photograph. */}
             <div className={s.orbit} aria-hidden="true">
@@ -85,45 +82,25 @@ export default function Home() {
                 <span className="sr">: {ninety.map((p) => `${p.when.toLowerCase()} ${p.name.toLowerCase()}`).join(', ')}</span>
               </Link>
             )}
-            <span className={s.script} aria-hidden="true"><img src="/art/note.svg" alt="" width={722} height={388} /><svg viewBox="0 0 70 51" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path pathLength="1" d="M9 4Q13 40 65 42M52 32l14 10-16 6" /></svg></span>
+            <span className={s.script} aria-hidden="true"><img src="/art/note.svg" alt="" width={734} height={388} /><svg viewBox="0 0 70 51" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path pathLength="1" d="M9 4Q13 40 65 42M52 32l14 10-16 6" /></svg></span>
           </div>
         </div>
-        <ul className={`wrap ${s.portals}`}>
+        <ul className={`wrap ${s.portals}`} data-hero-orbs="">
           {portals.map((p, i) => <li key={p.href} data-reveal="shortcut"><Link href={p.href}><Orb icon={p.icon} id={`orb-${i}`} /><span className={s.words}><strong>{p.title}</strong><small>{p.text}</small></span><i className={s.go}><Icon name="diagonal" /></i></Link></li>)}
         </ul>
       </section>
 
       <HeroMarquee items={highlights} />
       <Experience />
-      <Belief />
-      <Outcomes />
       <Reality />
-      <Connection />
+      {one && <section data-section="08" id="one" className={`dark ${s.capacity}`} aria-labelledby="one-title"><OnePreview /></section>}
       <section data-section="07" id="divisions" className={s.fan} aria-labelledby="divisions-title">
         <DivisionFan cards={cards} label="Five specialist divisions" title={<h2 id="divisions-title">Where do you want <em>to grow?</em></h2>} />
       </section>
 
-      {one && <section data-section="08" id="one" className={`dark ${s.capacity}`} aria-labelledby="one-title"><OnePreview /></section>}
-
-      {named.length > 0 || canLink('/solutions/business-management-systems') ? (
-        <section data-section="09" id="systems" className={s.systems} aria-labelledby="systems-title">
-          <div className="wrap">
-            <div className={s.heading} data-reveal>
-              <div><p className="label">Technology</p><h2 id="systems-title">Business management <em>systems.</em></h2></div>
-              <p>Connect your website, CMS and CRM. Follow one enquiry from marketing through sales, support and fulfilment.</p>
-            </div>
-            <div className="tour-systems"><Workflow />
-            <SystemsPreview items={named.map((x) => ({ slug: x.slug, name: x.slug === 'real-estate' ? 'Real estate' : 'Trading & distribution', line: x.outcome, photo: { src: photo(x.photo).large.src, srcSet: photo(x.photo).srcSet, alt: photo(x.photo).alt, width: photo(x.photo).large.width, height: photo(x.photo).large.height } }))}>
-              <Cta href="/solutions/business-management-systems">Explore systems</Cta>
-              <Cta href="/contact?service=technologies" variant="text">Book a demo</Cta>
-            </SystemsPreview></div>
-          </div>
-        </section>
-      ) : null}
-
       <section id="industries" data-design="05" data-section="10" className="chapter home-industries">
         <div className="wrap">
-          <div className="mh"><div><p className="label">Industries we serve</p><h2>Find your <em>industry solution.</em></h2></div><Link className="text-link" href="/solutions/business-management-systems#industries">Find your industry solution <Icon name="arrow"/></Link></div>
+          <div className="mh"><div><p className="label">Industries we serve</p><h2>Find your <em>industry solution.</em></h2></div><Link className="text-link" href="/solutions/business-management-systems#systems">Explore business systems <Icon name="arrow"/></Link></div>
           <Industries items={[
             { image: 'realestate', name:'Real estate', title:'From enquiry to booking', detail:'Give each buyer an owner, schedule a site visit and track the next decision. Review enquiries by source and follow-up date.', path: named.some(x=>x.id===12)?'/systems/real-estate':undefined },
             { image: 'trading', name:'Trading & distribution', title:'From order to dispatch', detail:'Connect sales commitments with warehouse handovers. Check who confirms availability, releases stock and updates the buyer.', path:named.some(x=>x.id===13)?'/systems/trading-distribution':undefined },
@@ -131,22 +108,18 @@ export default function Home() {
           ]}/>
         </div>
       </section>
-      <Method />
+      <FirstQuarter />
       <Stories />
-      <Founder />
-      <Resources />
-      <Profit />
-      <Compare />
-      <Journey />
-      <HomeTools />
+      <Belief />
+      <ToolLinks />
       <Questions />
       <section data-section="20" id="contact" className={s.band} aria-labelledby="next-title">
         <Waves className={s.waves} />
         <div className={`wrap ${s.bandRow}`}>
           <div id="next-step" className={s.bandCopy} data-reveal>
             <p className="label">Your next step</p>
-            <h2 id="next-title">Your next stage of growth <em>begins with clarity.</em></h2>
-            <p>Start with diagnosis, choose the right priorities and build the capabilities to sustain growth.</p>
+            <h2 id="next-title">What would you like <em>to improve first?</em></h2>
+            <p>Answer 12 questions about your business or talk through a specific challenge with our team.</p>
             <div className={s.bandActions}>
               <Cta href="/assessment" variant="white"><span>Start your <span className={s.extra}>business growth </span>assessment</span></Cta>
               <Cta href="/contact" variant="text">Contact us</Cta>

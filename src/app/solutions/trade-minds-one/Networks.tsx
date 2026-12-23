@@ -14,7 +14,7 @@ export const order=(i:number)=>({'--i':i} as CSSProperties);
 
 const polar=(angle:number,r:number)=>[250+r*Math.cos(angle*Math.PI/180),250+r*Math.sin(angle*Math.PI/180)].map(n=>Number(n.toFixed(2)));
 const position=(i:number,r:number,angle=-90)=>{const [x,y]=polar(angle+i*72,r);return {...order(i),left:x/5+'%',top:y/5+'%'};};
-const colors=[['#b573ff','#7019ed'],['#9358ff','#4023c7'],['#668aff','#3636d6'],['#38ccff','#055cb9'],['#28e5f7','#1480d8']];
+const colors=[['#a55ef5','#7019ed'],['#9358ff','#4023c7'],['#5b7af0','#3636d6'],['#1b86cf','#0552a8'],['#0689bd','#0a5cb8']];
 
 export function FiveCapacities(){
   const {selected,setSelected}=useCapacity();
@@ -23,9 +23,9 @@ export function FiveCapacities(){
     <div id="capacities" className={'wrap '+g.principle} data-figure="pentagon">
       <div className={g.head}>
         <p className="label">The five-capacity principle</p>
-        <h2>The Trade Minds ONE <em>Profit Acceleration System.</em></h2>
+        <h2>How the five parts <em>work together.</em></h2>
       </div>
-      <p className={g.intro}>Trade Minds ONE diagnoses why an established business is stuck and builds the missing capabilities required for predictable growth. Weakness in one capacity affects the whole system.</p>
+      <p className={g.intro}>If a campaign brings in leads but nobody follows up, sales stall. Select a part of the system to see what your team can change.</p>
       <div className={g.fold}>
         <div className={g.pentagon} data-step={selected} role="group" aria-label="Five capacities of Trade Minds ONE" onKeyDown={stepKeys}>
           <svg viewBox="0 0 500 500" fill="none" aria-hidden="true">

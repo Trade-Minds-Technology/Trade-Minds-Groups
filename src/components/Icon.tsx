@@ -1,5 +1,7 @@
 // Interface icons drawn to match the original Sample 05 set: 24px grid, 1.65 stroke, round ends.
 const paths: Record<string, string> = {
+  phone: 'M6 3H4a2 2 0 0 0-2 2c.8 9 8 16 17 17a2 2 0 0 0 2-2v-3l-5-2-2 2a17 17 0 0 1-7-7l2-2-2-5z',
+  pin: 'M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0zm-5 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
   arrow: 'M3 12h18m-7-7 7 7-7 7', diagonal: 'M5 19 19 5M6 5h13v13', drop: 'M12 3v18m-7-7 7 7 7-7', down: 'M6 9l6 6 6-6',
   menu: 'M3 8h18M3 16h18', close: 'M5 5l14 14M19 5 5 19', check: 'M5 12.5l4.5 4.5L19 7',
   target: 'M21.2 10.5A9.5 9.5 0 1 1 13.5 2.8M17 11a5 5 0 1 1-4-4M12 12l6-6m-1 1V4l3-3v3h3l-3 3z',

@@ -1,7 +1,7 @@
 export const legal: Record<'privacy' | 'terms' | 'cookies', { title: string; lede: string; sections: [string, string][] }> = {
   privacy: { title: 'Privacy', lede: 'Draft for review. The approved privacy notice will replace this page before launch.', sections: [
     ['What the preview collects', 'Nothing is stored about visitors. Tool inputs and self-review answers stay in your browser.'],
-    ['Enquiry forms', 'Form details are checked on the server. Without a connected CRM they are not stored or passed on, and you are told so.'],
+    ['Enquiry forms', 'The call planner creates a brief in your browser. When online enquiries are enabled, a separate submission sends your details to the server for validation and delivery.'],
     ['Marketing', 'Marketing consent is optional, separate from your enquiry and unticked by default.'],
     ['Still to be approved', 'Controller identity, contact address, retention periods, lawful bases and your rights.'],
   ] },

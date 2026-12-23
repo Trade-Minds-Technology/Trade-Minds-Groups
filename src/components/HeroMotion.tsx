@@ -9,9 +9,11 @@ export function HeroMotion() {
   useEffect(() => {
     const hero = document.getElementById('home');
     const band = document.getElementById('next-step');
+    // set on the two moving parts only, so the rest of the section is not restyled on every frame
+    const stage = hero?.querySelector<HTMLElement>('[data-hero-stage]'), orbs = hero?.querySelector<HTMLElement>('[data-hero-orbs]');
     const fine = matchMedia('(pointer: fine) and (min-width: 950px)');
     const still = matchMedia('(prefers-reduced-motion: reduce)');
-    if (!hero || !band) return;
+    if (!hero || !band || !stage || !orbs) return;
     let targetX = 0, targetY = 0, x = 0, y = 0, frame = 0;
     const off = () => still.matches || !fine.matches;
     const draw = () => {
@@ -22,13 +24,13 @@ export function HeroMotion() {
       y += (targetY - y) * .095;
       if (head.bottom >= 0) {
         const travel = clamp(-head.top / head.height);
-        const set = (name: string, value: string) => hero.style.setProperty(name, value);
+        const set = (name: string, value: string) => stage.style.setProperty(name, value);
         set('--px', `${x.toFixed(2)}px`);
         set('--py', `${y.toFixed(2)}px`);
         set('--lift', `${(-travel * 17).toFixed(1)}px`);
         set('--grow', (1 + travel * .047).toFixed(4));
         set('--sweep', `${(-travel * 16).toFixed(1)}deg`);
-        set('--spin', `${(travel * 63).toFixed(1)}deg`);
+        orbs.style.setProperty('--spin', `${(travel * 63).toFixed(1)}deg`);
         set('--note', `${(-44 * clamp(scrollY / head.height)).toFixed(1)}px`);
       }
       if (foot.top < innerHeight && foot.bottom > 0) band.style.setProperty('--art', `${((clamp((innerHeight - foot.top) / (innerHeight + foot.height)) - .5) * 44).toFixed(1)}deg`);
@@ -42,7 +44,7 @@ export function HeroMotion() {
       request();
     };
     const leave = () => { targetX = 0; targetY = 0; request(); };
-    const change = () => { hero.removeAttribute('style'); band.removeAttribute('style'); request(); };
+    const change = () => { stage.removeAttribute('style'); orbs.removeAttribute('style'); band.removeAttribute('style'); request(); };
     addEventListener('pointermove', move, { passive: true });
     addEventListener('scroll', request, { passive: true });
     addEventListener('resize', request);

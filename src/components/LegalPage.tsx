@@ -7,8 +7,8 @@ export function LegalPage({ title, lede, sections }: { title: string; lede: stri
   if (onHold) notFound();
   return (
     <>
-      <PageHero crumbs={[[title]]} label="Utility" title={title} lede={lede} />
-      <div className={`wrap section ${s.prose}`}>{sections.map(([h, t]) => <section key={h}><h2>{h}</h2><p>{t}</p></section>)}</div>
+      <PageHero crumbs={[[title]]} label="Website policies" title={title} lede={lede} />
+      <div className={`wrap section ${s.prose}`}>{sections.map(([h, t]) => <section key={h} data-reveal="policy"><h2>{h}</h2><p>{t}</p></section>)}</div>
     </>
   );
 }

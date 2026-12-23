@@ -1,4 +1,6 @@
 'use client';
+import '@/app/design05.css';
+import '@/app/home-showcase.css';
 import { useEffect } from 'react';
 
 // One entrance per section: Design 05's timings, plus the icon pops, drawn strokes and side slides from the reference video.
@@ -9,17 +11,18 @@ const extras: Record<string, Entrance[]> = {
   '03':[['.pin',[{opacity:0,scale:.2},{opacity:1,scale:1.12,offset:.6},{opacity:1,scale:1}],0]],
   '04':[['.out-grid .ico',pop,85]],
   '05':[['.scribble',[{opacity:0,rotate:'-16deg',translate:'0 12px'},{opacity:1,rotate:'0deg',translate:'0 0'}],0]],
-  '10':[['[role="group"] button',[{opacity:0,translate:'34px 0'},{opacity:1,translate:'0 0'}],110]],
+  '10':[['[role="group"] button',[{opacity:0,translate:'min(34px, 3vw) 0'},{opacity:1,translate:'0 0'}],110]],
   '12':[['.shot b',[{opacity:0,scale:.6},{opacity:1,scale:1}],170]],
   '13':[['.founder li',[{opacity:0,translate:'-30px 0'},{opacity:1,translate:'0 0'}],95]],
-  '14':[['.resource-grid .ico',pop,80]],
+  '14':[['.resource-grid .ico',pop,80],['[data-shortcut]',[{opacity:0,translate:'0 13px'},{opacity:1,translate:'0 0'}],65]],
+  '17':[['[data-milestone]',[{opacity:.2,translate:'-14px 0'},{opacity:1,translate:'0 0'}],125]],
   '19':[['.ask',[{opacity:.3,scale:.95},{opacity:1,scale:1}],0]],
 };
 const motions: Record<string, Entrance> = {
   '02':['.figures div',[{opacity:.42,transform:'translateX(-20px)'},{opacity:1,transform:'none'}],105],
   '03':['.atlas img',[{opacity:.1,clipPath:'inset(0 28% 0 72%)'},{opacity:1,clipPath:'inset(0)'}],0],
   '04':['.out-grid article',[{opacity:.2,transform:'perspective(700px) rotateX(-18deg) translateY(38px)'},{opacity:1,transform:'none'}],85],
-  '05':['.symptoms li',[{opacity:.2,transform:'translateX(32px)'},{opacity:1,transform:'none'}],90],
+  '05':['.symptoms li',[{opacity:.2,transform:'translateX(min(32px, 3vw))'},{opacity:1,transform:'none'}],90],
   '06':['.network > svg > path',[{strokeDasharray:'1',strokeDashoffset:'1'},{strokeDasharray:'1',strokeDashoffset:'0'}],68],
   '08':['[data-step] button',[{opacity:.25,scale:.65},{opacity:1,scale:1}],125],
   '09':['.workflow-demo',[{transform:'perspective(1350px) rotateY(22deg) rotateX(8deg) scale(.94)'},{transform:'none'}],0],
@@ -27,11 +30,10 @@ const motions: Record<string, Entrance> = {
   '11':['.method li',[{opacity:.1,clipPath:'inset(100% 0 0 0 round 24px)'},{opacity:1,clipPath:'inset(0 round 24px)'}],105],
   '12':['.case-strip article',[{opacity:.5,transform:'translateX(-42px) rotate(-4deg)'},{opacity:1,transform:'none'}],170],
   '13':['.book img',[{scale:1.17,filter:'saturate(.15)'},{scale:1,filter:'saturate(1)'}],0],
-  '14':['.resource-grid a',[{opacity:.2,clipPath:'inset(0 92% 0 0 round 22px)'},{opacity:1,clipPath:'inset(0 round 22px)'}],80],
-  '15':['li i',[{scale:'0 1'},{scale:'1 1'}],165],
+  // Reveal the text inside each card so the link always keeps its full tap area.
+  '14':['.resource-grid a > div',[{opacity:.2,clipPath:'inset(0 92% 0 0 round 22px)'},{opacity:1,clipPath:'inset(0 round 22px)'}],80],
   '16':['.matrix tbody td:last-child',[{backgroundColor:'#d7ceff',translate:'-12px 0'},{backgroundColor:'#f2eeff',translate:'0 0'}],115],
   '17':['.year li',[{opacity:.2,translate:'0 15px'},{opacity:1,translate:'0 0'}],102],
-  '18':['.tool-tabs > *',[{opacity:.35,transform:'rotateY(45deg) scale(.91)'},{opacity:1,transform:'none'}],96],
   '19':['.faq summary svg',[{rotate:'-135deg',opacity:.15},{rotate:'0deg',opacity:1}],105],
   '20':['[data-reveal="logo"]',[{scale:.3,opacity:0},{scale:1,opacity:1}],145]
  };
@@ -56,7 +58,7 @@ export function DesignMotion() {
     },{rootMargin:'0px 0px -5% 0px'});
     const drawn = new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.top<0){e.target.classList.remove('undrawn');drawn.unobserve(e.target);}}),{rootMargin:'0px 0px -8% 0px'});
     const live = new IntersectionObserver(entries=>entries.forEach(e=>e.target.toggleAttribute('data-live',e.isIntersecting)));
-    for(const section of document.querySelectorAll<HTMLElement>('main > [data-section]')) {
+    for(const section of document.querySelectorAll<HTMLElement>('main [data-section]')) {
       const config=motions[section.dataset.section!];
       if(!config) continue;
       for(const [selector,frames,gap] of [config,...(extras[section.dataset.section!]||[])]) section.querySelectorAll(selector).forEach((el,i)=>{
@@ -90,8 +92,11 @@ export function DesignMotion() {
     addEventListener('scroll',draw,{passive:true});
     addEventListener('resize',draw);
     reduced.addEventListener('change',toggle);
+    const resize = new ResizeObserver(draw);
+    for (const section of document.querySelectorAll("[data-section]")) resize.observe(section);
     draw();
     return ()=>{
+      resize.disconnect();
       cancelAnimationFrame(frame);cancel();observer.disconnect();drawn.disconnect();live.disconnect();
       document.querySelectorAll('.undrawn').forEach(el=>el.classList.remove('undrawn'));
       removeEventListener('scroll',draw);removeEventListener('resize',draw);reduced.removeEventListener('change',toggle);

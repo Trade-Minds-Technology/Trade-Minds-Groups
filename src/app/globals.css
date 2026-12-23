@@ -16,9 +16,13 @@
 @media (max-width: 680px) { :root { --pad: 5.4vw; --space: 44px; --header: 66px; } }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header) + 10px); }
-body { display: flex; flex-direction: column; min-height: 100dvh; margin: 0; font-family: var(--font), Arial, sans-serif; color: var(--navy); background: #fff; font-size: clamp(16px, 1.12vw, 19px); line-height: 1.55; letter-spacing: -.015em; -webkit-font-smoothing: antialiased; }
+/* DM Sans here has no rupee sign: size the system one to the digits beside it */
+@font-face { font-family: "TM Rupee"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"); font-weight: 600 1000; unicode-range: U+20B9; size-adjust: 96%; }
+@font-face { font-family: "TM Rupee"; src: local("Arial"), local("ArialMT"), local("Roboto"); font-weight: 100 599; unicode-range: U+20B9; size-adjust: 96%; }
+body { display: flex; flex-direction: column; min-height: 100dvh; margin: 0; font-family: "TM Rupee", var(--font), Arial, sans-serif; color: var(--navy); background: #fff; font-size: clamp(16px, 1.12vw, 19px); line-height: 1.55; letter-spacing: -.015em; -webkit-font-smoothing: antialiased; }
 img, svg { display: block; max-width: 100%; }
 img { height: auto; }
+picture { display: contents; }
 h1, h2, h3, h4 { margin: 0 0 .55em; font-weight: 575; letter-spacing: -.058em; line-height: 1.07; text-wrap: balance; }
 h1 { font-size: clamp(32px, 4.35vw, 74px); font-weight: 570; letter-spacing: -.064em; line-height: 1.03; }
 h2 { font-size: clamp(36px, 3.5vw, 64px); max-width: 17em; }
@@ -26,7 +30,7 @@ h2 em { color: var(--indigo); font-style: normal; }
 h3 { font-size: clamp(19px, 1.55vw, 29px); font-weight: 590; letter-spacing: -.035em; line-height: 1.2; }
 h4 { font-size: 1rem; letter-spacing: -.01em; }
 strong { letter-spacing: -.02em; }
-p { margin: 0 0 1em; max-width: 68ch; color: var(--body); line-height: 1.6; text-wrap: pretty; }
+p { margin: 0 0 1em; max-width: 52ch; color: var(--body); line-height: 1.6; text-wrap: pretty; }
 p:last-child { margin-bottom: 0; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 a { color: var(--link); text-underline-offset: 4px; }
@@ -36,6 +40,17 @@ button, a, summary { -webkit-tap-highlight-color: transparent; touch-action: man
 button:disabled { cursor: not-allowed; }
 :focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; }
 ::selection { background: var(--lilac); color: var(--ink); }
+/* Scrollbars in the brand colours. Touch screens and high-contrast mode keep their own. */
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  ::-webkit-scrollbar { width: 12px; height: 12px; }
+  ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+  :is(html, body)::-webkit-scrollbar-track { background: var(--lilac); }
+  ::-webkit-scrollbar-thumb { min-height: 52px; border: 3px solid transparent; border-radius: 12px; background: linear-gradient(var(--violet), var(--sky)) padding-box; }
+  ::-webkit-scrollbar-thumb:horizontal { background-image: var(--gradient); }
+  ::-webkit-scrollbar-thumb:hover { border-width: 2px; }
+  ::-webkit-scrollbar-thumb:active { border-width: 2px; background: var(--indigo) padding-box; }
+}
+@supports not selector(::-webkit-scrollbar) { html { scrollbar-color: var(--violet) var(--lilac); } }
 [hidden] { display: none !important; }
 .wrap { width: min(100% - 2 * var(--pad), var(--max)); margin-inline: auto; }
 .section { padding-block: var(--space); }
@@ -45,14 +60,16 @@ button:disabled { cursor: not-allowed; }
 .skip:focus { top: 12px; }
 main { flex: 1 0 auto; width: 100%; }
 main:focus { outline: none; }
-.label { display: flex; align-items: center; gap: .78em; margin: 0 0 1.32em; max-width: none; font-size: clamp(11px, .84vw, 15px); line-height: 1.5; font-weight: 710; letter-spacing: .13em; text-wrap: wrap; text-transform: uppercase; color: var(--deep); }
+.label { display: flex; align-items: center; gap: .78em; margin: 0 0 1.32em; max-width: none; font-size: clamp(12px, .84vw, 15px); line-height: 1.5; font-weight: 710; letter-spacing: .13em; text-wrap: wrap; text-transform: uppercase; color: var(--deep); }
 .label::before { content: ""; width: 2.3em; height: 3px; border-radius: 4px; background: var(--gradient); flex: none; }
 .lede { font-size: clamp(16px, 1.3vw, 23px); line-height: 1.56; max-width: 34em; color: #404966; }
-.grad { color: transparent; background: var(--headline); -webkit-background-clip: text; background-clip: text; }
+.grad { padding-right: .08em; margin-right: -.08em; color: transparent; background: var(--headline); -webkit-background-clip: text; background-clip: text; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1em 2em; margin-top: 1.95em; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 1.2em; min-height: 44px; padding: 1.05em 1.8em; border-radius: 60px; border: 0; background: var(--violet); color: #fff; font-size: clamp(13px, 1.02vw, 18px); font-weight: 610; line-height: 1.25; letter-spacing: -.012em; text-decoration: none; text-align: center; box-shadow: 0 11px 26px -8px #7912ff5e; transition: background .3s, translate .4s var(--ease), box-shadow .4s; }
 .btn:hover { background: var(--indigo); translate: 0 -3px; }
 .btn:active { translate: 0; scale: .975; }
+/* the browser's own tap flash is off, so links and rows answer a press here */
+:is(a, button, summary):not(.btn):active { opacity: .7; }
 .btn svg { width: 1.25em; height: 1.25em; flex: none; transition: translate .42s var(--ease); }
 .btn:hover svg { translate: 4px 0; }
 .btn.quiet { background: #fff; color: var(--navy); box-shadow: inset 0 0 0 1px #c3cbe6; }
@@ -60,7 +77,7 @@ main:focus { outline: none; }
 .btn.navy { background: #101a42; box-shadow: none; }
 .btn.white { background: #fff; color: var(--ink); box-shadow: none; }
 .btn.white:hover { background: #e9f4ff; }
-.btn:disabled { background: #c9cbdc; color: #3f466b; box-shadow: none; translate: none; }
+.btn:is(:disabled, [aria-disabled="true"]) { background: #c9cbdc; color: #3f466b; box-shadow: none; translate: none; cursor: not-allowed; }
 .link { display: inline-flex; align-items: center; gap: .65em; min-height: 44px; font-size: clamp(14px, 1.06vw, 19px); font-weight: 640; letter-spacing: -.012em; text-decoration: none; }
 .link:hover { text-decoration: underline; }
 .link svg { width: 1.25em; height: 1.25em; flex: none; transition: translate .42s var(--ease); }
@@ -73,6 +90,13 @@ main:focus { outline: none; }
 .dark .label, .dark h2 em { color: var(--light); }
 .dark a:not(.btn) { color: var(--light); }
 .dark :focus-visible { outline-color: #fff; }
+/* Careers: the openings sit on the midnight panel used for the closing tools card */
+.dark.openings { position: relative; isolation: isolate; overflow: hidden; padding: clamp(24px, 3vw, 56px); border-radius: clamp(24px, 2.4vw, 44px); background: radial-gradient(circle at 96% 100%, #6a2fd8, transparent 62%), var(--midnight); box-shadow: 0 30px 60px -40px #0b1030; }
+@media (min-width: 900px) {
+  #opportunities > .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 4vw; }
+  #opportunities > .wrap > :first-child { margin: 0; }
+  .dark.openings::before { content: ""; position: absolute; z-index: -1; right: -9%; bottom: -72%; width: 40%; aspect-ratio: 1; border-radius: 50%; background: repeating-radial-gradient(circle, transparent 0 1.5em, #ffffff1f 1.5em calc(1.5em + 1px)); }
+}
 @media (max-width: 680px) { .btn { font-size: 14px; } }
 @media (max-width: 760px) { h2 { font-size: clamp(30px, 7.85vw, 42px); } .label { margin-bottom: 1.1em; } }
 @media (prefers-reduced-motion: no-preference) {
@@ -88,7 +112,7 @@ main:focus { outline: none; }
   :is([data-reveal="footer"], [data-reveal="row"], [data-reveal="question"]):nth-child(2) { --delay: .075s; }
   :is([data-reveal="footer"], [data-reveal="question"]):nth-child(3) { --delay: .15s; }
   :is([data-reveal="footer"], [data-reveal="question"]):nth-child(n+4) { --delay: .225s; }
-  [data-reveal]:focus-within { transition-delay: 0s; }
+  [data-reveal]:is(:focus-visible,:has(:focus-visible)) { transition: none !important; }
   @media (max-width: 760px) {
     [data-reveal="row"].pre { translate: 0 12px; }
     [data-reveal="shortcut"] { transition-delay: 0s; }
@@ -113,3 +137,41 @@ main:focus { outline: none; }
   [data-chapter] .pre .label::before { transform: scaleX(.08); }
 }
 
+@media (prefers-reduced-motion:no-preference) {
+  [data-reveal="heading"] h2 { transition:transform .72s var(--ease); }
+  [data-reveal="heading"].pre h2 { transform:translateY(12px); }
+  [data-reveal="heading"] .lede { transition:opacity .52s .1s,transform .76s var(--ease) .08s; }
+  [data-reveal="heading"].pre .lede { opacity:0; transform:translateY(14px); }
+  [data-reveal="form"].pre { translate:0 12px; }
+  [data-reveal="office"].pre { translate:-16px 8px; }
+  [data-reveal="policy"].pre { translate:0 12px; }
+  [data-reveal="policy"] h2 { transition:transform .7s var(--ease); }
+  [data-reveal="policy"].pre h2 { transform:translateX(-12px); }
+}
+@media (min-width:760px) and (prefers-reduced-motion:no-preference) {
+  [data-reveal="step"]:nth-child(3n+2) { --delay:65ms; }
+  [data-reveal="step"]:nth-child(3n+3) { --delay:130ms; }
+}
+
+/* Keep the hit area fixed if a visitor taps a closing action during its entrance. */
+@media (prefers-reduced-motion:no-preference) {
+  :is([data-closing], #contact[data-section]) [data-reveal]:has(.btn).pre { translate:none; }
+  :is([data-closing], #contact[data-section]) [data-reveal] > :is(h2,p) { transition:transform .72s var(--ease); }
+  :is([data-closing], #contact[data-section]) [data-reveal].pre > :is(h2,p) { transform:translateY(22px); }
+}
+
+/* Question lists on the division and Trade Minds ONE pages carry the same lilac tile as Home. */
+#faq[data-chapter] > .wrap > :first-child { position: relative; isolation: isolate; overflow: hidden; max-width: none; margin: 0 0 14px; padding: clamp(24px, 2.7vw, 52px); border-radius: clamp(24px, 2.3vw, 42px); background: radial-gradient(ellipse 80% 60% at 100% 100%, #b7e6ff, transparent 75%), linear-gradient(140deg, #f3ecff, #dfd0ff); }
+#faq[data-chapter] > .wrap > :first-child h2 { margin: 0; }
+#faq[data-chapter] > .wrap > details:last-child { margin-bottom: 0; }
+@media (min-width: 900px) {
+  #faq[data-chapter] > .wrap { display: grid; grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); column-gap: 1.35vw; }
+  #faq[data-chapter] > .wrap > :first-child { grid-row: 1 / span 40; margin: 0; }
+  #faq[data-chapter] > .wrap > details { grid-column: 2; }
+  #faq[data-chapter] > .wrap > :first-child::before { content: "?" / ""; position: absolute; z-index: -1; right: .1em; bottom: -.1em; color: #ffffff8c; font-size: clamp(110px, 10.5vw, 190px); font-weight: 700; line-height: 1; }
+  #faq[data-chapter] > .wrap:has(> details:nth-of-type(6)) > :first-child::before { right: .04em; bottom: -.08em; font-size: clamp(240px, 27vw, 480px); }
+}
+/* The self-review sits on the tinted field from Home's systems section. */
+#assessment { position: relative; isolation: isolate; }
+#assessment::before { content: ""; position: absolute; z-index: -1; inset-block: clamp(16px, 2vw, 32px); inset-inline: calc((min(100vw - 24px, 1262px) - 100%) / -2); border-radius: clamp(24px, 2.6vw, 48px); background: radial-gradient(ellipse 60% 90% at 0 100%, #cdb9ff, transparent 72%), radial-gradient(ellipse 60% 90% at 75% 0, #c3ecff, transparent 75%), #eef2ff; }
+#assessment > * { box-shadow: 0 0 0 7px #ffffff80, 0 40px 70px -34px #23307a80; }

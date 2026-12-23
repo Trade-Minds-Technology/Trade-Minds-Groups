@@ -8,9 +8,9 @@
 .step a { display: inline-flex; align-items: center; gap: .4em; min-height: 28px; font-weight: 600; text-decoration: none; }
 .step a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .step svg { width: 1em; height: 1em; }
-.plan { display: flex; align-items: center; gap: .4em; margin: -.5em 0 1em; }
-.plan button { min-height: 44px; padding: .45em .85em; border-radius: 99px; border: 1px solid #a0acf67a; color: #fff; background: transparent; font-size: max(.89em, 13px); }
-.plan button:hover, .plan button[aria-pressed="true"] { background: #364486; }
+
+
+
 .wheel { position: relative; isolation: isolate; width: min(100%, 31vw, 540px); aspect-ratio: 1; margin: auto; }
 .wheel::before { content: ""; position: absolute; z-index: -2; inset: -9%; border-radius: 50%; background: radial-gradient(circle, #8a3cff8f, #3f63f03d 42%, transparent 68%); }
 .wheel::after { content: ""; position: absolute; z-index: -1; inset: 14%; border-radius: 50%; background: repeating-conic-gradient(from -.4deg, #b9a4ff70 0 .8deg, transparent .8deg 72deg); mask: radial-gradient(closest-side, transparent 42%, #000 43%); }
@@ -48,17 +48,47 @@
 @media (max-width: 980px) { .grid { gap: 4vw; grid-template-columns: 1fr 1fr; } }
 @media (max-width: 760px) {
   .grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .intro { font-size: 15px; }
+  .intro { font-size: 16px; }
   .card { min-height: 0; margin: .8em 0; padding: .65em 1.1em .8em; }
   .card p { font-size: 14.5px; }
   .step { flex-wrap: wrap; gap: 0 1em; }
   .wheel { width: min(100%, 310px); }
-  .wheel button { font-size: clamp(11.5px, 3vw, 13px); width: 31%; }
+  .wheel button { font-size: clamp(12px, 3vw, 13px); width: 31%; }
   .core strong { font-size: 14px; }
-  .plan { justify-content: space-between; margin: 0 0 .8em; }
-  .plan button { flex: 1; padding-inline: .4em; }
+
+
   .step a { min-height: 38px; }
 }
 @media (forced-colors: active) { .wheel button[aria-pressed="true"] { outline: 2px solid Highlight; } }
 /* keep the glow inside the page margin */
 @media (max-width: 760px) { .wheel::before { inset: -4%; } }
+
+/* The programme view keeps the home orbit, with the five connections drawn through it. */
+.wheel[data-detailed] { width:min(100%,480px); container-type:inline-size; color:white; }
+.wheel[data-detailed]::before { inset:-8%; background:radial-gradient(circle,#702cfe77, #3475ef22 52%, transparent 70%); }
+.wheel[data-detailed]::after { display:none; }
+.links { position:absolute; inset:0; z-index:-1; width:100%; height:100%; pointer-events:none; }
+.wheel[data-detailed] .core {
+  inset:32%; gap:.32em; border:1px solid #a991ff; background:radial-gradient(circle at 30% 0%,#986aff,#6222ef 50%,#2535ac);
+  box-shadow:0 0 0 7px #9eabff22,0 0 0 15px #9ba2ff17,0 20px 44px #03065f88;
+}
+.wheel[data-detailed] .core strong { font-size:clamp(23px,8.4cqw,44px); font-weight:710; letter-spacing:-.065em; }
+.core small { font-size:clamp(10px,2.7cqw,14px); line-height:1.1; font-weight:570; }
+.wheel[data-detailed] button {
+  width:30%; height:21%; min-height:58px; padding:.5em .25em; font-size:clamp(12px,3.5cqw,17px);
+  font-weight:620; align-content:center; text-wrap:balance; line-height:1.13; gap:.33em;
+  color:#f6f8ff; border-color:#8fa7ff6b; background:linear-gradient(145deg,#304182,#19255e); cursor:pointer;
+  box-shadow:0 8px 19px #04093655,inset 0 1px #ffffff17;
+}
+.wheel[data-detailed] button svg { color:#a9dcff; }
+.wheel[data-detailed] button[aria-pressed=true] { background:#fff; color:#281362; border-color:white; box-shadow:0 0 0 5px #96b4ff31,0 10px 44px #251d92; }
+.wheel[data-detailed] button[aria-pressed=true] svg { color:var(--indigo); }
+.wheel[data-detailed] button:focus-visible { outline:3px solid #7cecff; outline-offset:5px; }
+@media (hover:hover) { .wheel[data-detailed] button:hover { border-color:white; } }
+@media (prefers-reduced-motion:no-preference) {
+  .pulse { stroke-dasharray:.08 1; animation:signal .86s var(--ease) both; }
+  @keyframes signal { from {stroke-dashoffset:0} to {stroke-dashoffset:-1} }
+  .wheel[data-detailed] button:not([aria-pressed=true]):hover { scale:1.035; }
+}
+@media (max-width:760px) { .wheel[data-detailed] { width:min(100%,342px); } }
+@container (max-width:320px) { .core small { display:none; } }

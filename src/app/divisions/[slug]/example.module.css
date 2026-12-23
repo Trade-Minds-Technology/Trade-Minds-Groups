@@ -1,0 +1,62 @@
+.layout { display:grid; align-items:center; grid-template-columns:1fr 1fr; gap:clamp(28px,6vw,104px); }
+.layout h3 { margin:1.15em 0 .3em; font-size:1.15em; }
+.layout > * { min-width:0; }
+.layout figure { margin:0; padding:clamp(20px,3vw,48px); border-radius:28px; }
+.layout figcaption { font-weight:650; color:#4d3f91; margin-bottom:1.55em; }
+.layout figure ol { padding:0; margin:0; list-style:none; }
+.layout figure p { margin-bottom:0; }
+.funnel,.automation { background:radial-gradient(ellipse at top right,#413b9b,transparent 70%),#10183f; color:white; }
+.layout :is(.funnel,.automation) figcaption { color:#9ee4ff; }
+.layout :is(.funnel,.automation) p { color:#e3eaff; margin-top:1.6em; font-size:.94em; }
+.funnel li { display:grid; grid-template-columns:5.6em 1fr 2em; gap:10px; align-items:center; margin:1em 0; font-size:clamp(15px,1.12vw,19px); }
+.funnel strong { text-align:right; }
+.funnel i { height:1.26em; border-radius:4px; background:linear-gradient(100deg,#9856ff,#31cef8); transform-origin:left; }
+.message { background:linear-gradient(140deg,#edf1ff,#f4edff); }
+.message span,.practice small { font-size:.83em; font-weight:650; color:#6221b2; }
+.message blockquote { margin:.35em 0 0; font-size:clamp(22px,2.05vw,38px); line-height:1.21; letter-spacing:-.034em; font-weight:620; }
+.layout .message p { margin:.15em 0 1.3em; color:#505d79; }
+.timeline { background:#f2f8ff; }
+.timeline li { position:relative; display:grid; gap:.22em; padding:0 0 1.6em 2em; }
+.timeline li:last-child { padding-bottom:0; }
+.timeline li:before { content:""; position:absolute; background:linear-gradient(#6622fc,#1599fa); height:14px; width:14px; top:.3em; border-radius:50%; box-shadow:0 0 0 5px #d7e5ff; }
+.timeline li:not(:last-child):after { content:""; position:absolute; width:2px; left:6px; top:1.3em; height:calc(100% - 1.2em); background:#c3d4ff; }
+.timeline span { color:#374463; }
+.practice { border:1px solid var(--line); box-shadow:0 22px 55px -32px #323a9355; }
+.layout .practice p { background:#f1f4ff; width:fit-content; max-width:88%; padding:14px 17px; border-radius:17px 17px 17px 3px; }
+.layout .practice p+p { margin:13px 0 24px auto; background:#5421c9; color:white; border-radius:17px 17px 3px 17px; }
+.practice strong { display:block; margin-top:5px; font-weight:580; }
+.automation ol { display:flex; justify-content:space-between; gap:12px; }
+.automation li { display:grid; flex:1; gap:8px; position:relative; align-content:start; }
+.automation li:not(:last-child):after { content:""; position:absolute; inset:24px -3px auto 58px; height:1px; background:linear-gradient(90deg,#a885ff,#7ce8ff); }
+.automation svg { width:48px; height:48px; padding:11px; color:#88ebff; border:1px solid #9c8cf1; border-radius:15px; }
+.automation li span { color:#cfdcff; font-size:.9em; }
+@media(max-width:820px){.layout { grid-template-columns:1fr; }}
+@media(max-width:470px){
+  .automation ol { flex-direction:column; }
+  .automation li { grid-template-columns:52px 1fr; gap:2px 12px; }
+  .automation svg { grid-row:span 2; }
+  .automation li:after { display:none; }
+}
+@media(prefers-reduced-motion:no-preference){
+  .funnel:not(:global(.pre)) i { animation:sales .85s var(--ease) both; }
+  @keyframes sales { from { scale:0 1 } }
+}
+
+@media(prefers-reduced-motion:no-preference) {
+  .funnel li:nth-child(2) i { animation-delay:.08s; }
+  .funnel li:nth-child(3) i { animation-delay:.16s; }
+  .funnel li:nth-child(4) i { animation-delay:.24s; }
+  .message blockquote { transition:clip-path .76s var(--ease) .12s; clip-path:inset(-3px); }
+  .message:global(.pre) blockquote { clip-path:inset(0 100% 0 0); }
+  .timeline li::before,.automation li svg { transition: transform .6s var(--ease) var(--start,0ms); }
+  .timeline li::after,.automation li::after { transition: transform .42s var(--ease) var(--start,0ms); transform-origin:top left; }
+  .layout figure li:nth-child(2) { --start:160ms; }
+  .layout figure li:nth-child(3) { --start:320ms; }
+  .timeline:global(.pre) li::before,.automation:global(.pre) svg { transform:scale(.28) rotate(-16deg); }
+  .timeline:global(.pre) li::after { transform:scaleY(0); }
+  .automation:global(.pre) li::after { transform:scaleX(0); }
+  .practice p { transition:opacity .46s, transform .65s var(--ease); }
+  .practice p+p { transition-delay:.24s; }
+  .practice:global(.pre) p { opacity:0; transform:translate(-12px,10px); }
+  .practice:global(.pre) p+p { transform:translate(12px,10px); }
+}

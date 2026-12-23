@@ -4,14 +4,14 @@ import { strict as assert } from 'node:assert';
 const base=process.env.BASE_URL || 'http://127.0.0.1:3015';
 const browser=await chromium.launch();
 const expected=[
-  ['#one-intro','profit acceleration system'],['#one-intro','one coach'],['#business-health','systems help it scale'],
+  ['#one-intro','profit acceleration system'],['#one-intro','one coach'],['#signals','systems help it scale'],
   ['#audience','₹50 crore'],['#symptoms','five or more'],['#cost','₹27.36 lakh'],['#inaction','the same delays'],
   ['#coordination','different vendors'],['#differences','12 differences'],['#principle','five-capacity principle'],
   ['#coverage','complete business diagnosis'],['#all-flows','five framework flows'],
   ...['Growth Diagnosis and Accountability','Market Authority Building','Predictable Sales Conversion','Right Team Performance','People, Process and Technology'].map((name,i)=>['[data-framework="'+(i+1)+'"]',name]),
   ['#connections','Business outcomes'],['#method','accelerate'],['#first-quarter','days 46'],['#full-year','months 7'],
   ['#transformation','marketing'],['#story','after six months'],['#experience','15,000+'],['#responsibilities','online, offline and onsite support'],
-  ['#ownership','project coordinator'],['#outputs','strategy'],['#diagnosis','diagnostic report'],['#faq','guarantee revenue'],
+  ['#ownership','project coordinator'],['#outputs','strategy'],['#diagnostic-report','diagnostic report'],['#faq','guarantee revenue'],
   ['#next','next step'],['#academy','Coimbatore']
 ];
 const figures=JSON.parse(readFileSync('src/content/one-figures.json','utf8'));
@@ -29,7 +29,7 @@ try{
     for(const [idx,[selector,phrase]] of expected.entries()){
       if(idx>=12&&idx<=16)await page.locator('#frameworks [data-choice]').nth(idx-12).click();
       await page.locator(selector).evaluate(el=>{
-        if(el instanceof HTMLDetailsElement)el.open=true;
+        for(let at=el;at;at=at.parentElement) if(at instanceof HTMLDetailsElement)at.open=true;
         el.scrollIntoView({block:'start',behavior:'instant'});
       });
       await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
@@ -43,7 +43,7 @@ try{
     }
     await page.locator('main details').evaluateAll(list=>list.forEach(el=>el.open=true));
     const live=page.locator('main [data-figure]');
-    assert.deepEqual(await live.evaluateAll(els=>els.map(el=>el.dataset.figure)),diagrams);
+    assert.deepEqual(await live.evaluateAll(els=>els.map(el=>el.dataset.figure).sort()),[...diagrams].sort());
     assert.equal(await live.locator('img, image, iframe, object, canvas').count(),0);
     const figuresVisible=await page.locator('[data-art-page]').evaluateAll(async list=>Promise.all(list.map(async img=>{
       img.loading='eager';

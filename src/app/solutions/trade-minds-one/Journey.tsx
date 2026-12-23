@@ -69,21 +69,21 @@ export function AssessmentWheel(){
         </svg>
         {areas.map((area,i)=>{
           const [x,y]=at(i*30,190);
-          return <button key={area} type="button" aria-label={area} aria-pressed={current===i} onClick={()=>choose(i)}
+          return <button key={area} type="button" aria-label={number(i)+' '+area} aria-pressed={current===i} onClick={()=>choose(i)}
             style={{left:x/5+'%',top:y/5+'%',...order(i)} as CSSProperties}>{number(i)}</button>;
         })}
         <div aria-live="polite"><div key={current} className={g.enter}><small>Area {number(current)} / 12</small><strong>{areas[current]}</strong></div></div>
       </div>
       <div className={g.assessBody}>
-        <p className="label">Diagnosis comes first</p><h2>The Trade Minds ONE <em>Business Growth Assessment.</em></h2>
-        <p>Wrong diagnosis leads to wrong decisions, wasted money and more stress. Select an area on the wheel to preview its question.</p>
+        <p className="label">Diagnosis comes first</p><h2>Assess your <em>business health.</em></h2>
+        <p>Select an area to preview a question from the Business Growth Assessment.</p>
         <div className={g.quote} aria-live="polite"><span className={g.enter} key={current}>{assessment.areas[current][1]}</span></div>
-        <p>The full diagnostic report covers business health, strengths, weak areas, root causes, priority actions and growth direction. The online self-review provides guidance while the scoring rubric awaits approval.</p>
+        <p>The free self-review highlights areas to investigate. A full diagnosis with our team goes deeper.</p>
         <Link className="btn" href="/assessment">Start the 12 questions <Icon name="arrow"/></Link>
       </div>
     </div>
     <details className={ui.disclosure}>
-      <summary>All twelve assessment areas <Icon name="down" size={20}/></summary>
+      <summary><span className={ui.lead}><i><Icon name="grid" size={20}/></i><span>All twelve assessment areas</span></span><Icon name="down" size={20}/></summary>
       <div className={g.areaChoices} onKeyDown={stepKeys}>
         {[0,6].map(start=><div key={start}>
           <h3>Areas {start+1}–{start+6}</h3>

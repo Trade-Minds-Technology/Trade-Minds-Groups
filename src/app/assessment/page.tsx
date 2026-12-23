@@ -10,7 +10,7 @@ export default function AssessmentPage() {
   return (
     <>
       <PageHero image="reviewing" crumbs={[['Solutions'], ['Growth assessment']]} label="Business Growth Assessment" title="Discover what is holding your business back." lede="Twelve areas, one question each. About three minutes. Your answers stay in this browser tab." />
-      <div id="assessment" className="wrap section" style={{ maxWidth: 820 }} data-reveal><Assessment /></div>
+      <div id="assessment" className="wrap section" style={{ maxWidth: 820 }} data-reveal="form"><Assessment /></div>
     </>
   );
 }

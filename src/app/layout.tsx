@@ -6,11 +6,14 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { Motion } from '@/components/Motion';
 import { onHold } from '@/lib/site';
+import { office } from '@/content/company';
 import { headerNavigation } from '@/lib/navigation';
 
 const dm = localFont({ src: '../../assets/fonts/dm-sans.woff2', variable: '--font', display: 'swap', weight: '100 1000' });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(office.url),
+  alternates: { canonical: './' },
   title: { default: 'Trade Minds Groups · Business growth and transformation', template: '%s · Trade Minds Groups' },
   description: 'Strategy, marketing, hiring, training and business systems coordinated for small and medium-sized businesses.',
   icons: { icon: '/brand/mark.webp' },

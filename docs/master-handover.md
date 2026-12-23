@@ -4,21 +4,12 @@ This is a local review build. Open [the website](http://127.0.0.1:3015/), [the 4
 
 ## Reviewing the design
 
-The homepage shows the twenty sections from the supplied `design/home-review/05.html` in their original order. The control beneath the three shortcuts opens a section list. Short view keeps the introduction, divisions, ONE, business systems and contact. Full view is the default on a new visit. The standalone pages keep their own URLs, headings and calls to action.
+See the [section audit](../SECTION-AUDIT.md) and [earlier document audit](../CLIENT-AUDIT.md). The homepage shows 12 sections directly. The other eight topics open on the detailed pages. See the [current gallery](approved-home/index.html). The [20 architecture topics](http://127.0.0.1:3015/review#topics) are distributed across relevant pages. The site has 17 named destinations and four private product drafts. The main navigation includes the five divisions, Trade Minds ONE, Industries, Company and Careers, with a separate contact action.
 
-| Review area | What to open | What to check |
-|---|---|---|
-| Identity and credibility | [Belief](http://127.0.0.1:3015/#belief) and [private proof](http://127.0.0.1:3015/review#drafts) | Supplied logo, blue header fading to white, founder wording, original geographical map and evidence for draft figures |
-| Business problems | [Outcomes](http://127.0.0.1:3015/#outcomes) and [connection diagram](http://127.0.0.1:3015/#connection) | Six outcomes, five symptoms and how responsibility changes with one strategy |
-| Divisions | [Five cards](http://127.0.0.1:3015/#divisions) | Use the arrows or a swipe. Follow a card, choose a framework step and review the service-specific enquiry |
-| Trade Minds ONE | [Capacity wheel](http://127.0.0.1:3015/#one) and [roadmap](http://127.0.0.1:3015/#roadmap) | Five capacities, first 90 days, all year phases, ten-step method and comparison |
-| Technology | [Workflow](http://127.0.0.1:3015/#systems) and [industry selector](http://127.0.0.1:3015/#industries) | Website, CMS, CRM, reporting, two proposed products and textiles as a conversation |
-| Tools | [Cost](http://127.0.0.1:3015/#cost), [self-checks](http://127.0.0.1:3015/#tools) and [worksheets](http://127.0.0.1:3015/insights#worksheets) | Change assumptions and currencies. Check the table and download a text summary without supplying an email |
-| Commitment | [FAQ](http://127.0.0.1:3015/#faq) and [contact](http://127.0.0.1:3015/contact) | Scope, expectations, permission and the unsent enquiry brief |
-
-The 20 homepage sections and 20 content records are separate inventories. There are sixteen named routes and four private draft product records. The [topic list](http://127.0.0.1:3015/review#topics) links each homepage section to a more detailed destination.
-
-The requested updated header, review photos, brand mark, day-labelled diagram and interactive assessment account for visible differences from the sample. Local photographs are illustrative. The site uses programme counts while company figures await verification. No founder image, customer evidence, software screenshot or business performance result has been fabricated.
+1. Open [Home](http://127.0.0.1:3015/) and try a division in the moving strip. Each division includes its service scope and a relevant discussion prompt.
+2. Open [Trade Minds ONE](http://127.0.0.1:3015/solutions/trade-minds-one). Check client fit, switch capacities, choose a framework, review the [90-day plan](http://127.0.0.1:3015/solutions/trade-minds-one#roadmap) and open the full year.
+3. Try [business systems](http://127.0.0.1:3015/solutions/business-management-systems#workflow-example), [tools](http://127.0.0.1:3015/insights) or the [self-review](http://127.0.0.1:3015/assessment).
+4. Check the [office and call planner](http://127.0.0.1:3015/contact). A browser-only brief is available with no connected CRM. [Careers](http://127.0.0.1:3015/careers) explains five types of work and gives a number to check openings.
 
 ## Content workflow · PDF pages 39–41
 
@@ -33,7 +24,7 @@ The current content store is file based. A production CMS still needs named acco
 
 ## Enquiry mapping · PDF pages 37 and 40
 
-The browser sends a JSON POST to `/api/enquiries`. The server requires name, company, country, service, email and affirmative privacy consent. A phone number is required for a call. Marketing permission is separate. Each queue receives only its own service fields alongside common fields.
+Without a CRM, the browser prepares the brief locally. With a CRM endpoint or a test fixture, the browser sends a JSON POST to `/api/enquiries`. The server requires name, company, country, service, email and affirmative privacy consent. A phone number is required for a call. Marketing permission is separate. Each queue receives only its own service fields alongside common fields.
 
 | Service | Queue | Additional fields |
 |---|---|---|
@@ -50,9 +41,9 @@ The HTTP adapter expects a successful response with a nonempty string `id`. A fa
 
 ## Before any external release
 
-- Obtain the [outstanding sign-offs](approvals.md). Confirm product and case permissions, corporate contact channels, domain, legal identity and consent wording.
+- Obtain the [outstanding sign-offs](approvals.md). Confirm product and case permissions, email, hosting, legal identity and consent wording.
 - Select hosting, CMS, CRM, notification and analytics providers. Assign the release owner, content owner, platform administrator and lead-routing owners. Transfer credentials through the chosen secure handover channel.
-- Confirm the final public domain before producing canonical URLs, social previews, production redirects, search metadata and the approved sitemap. Check for private records in rendered HTML and assets.
+- Canonical URLs use https://trademindsgroups.com/. Verify hosting, social previews, redirects, search metadata and the approved sitemap before release. Check for private records in rendered HTML and assets.
 - Exercise the delivery and recovery flows against an approved staging tenant with test records. Check suppression, failed handovers, retry, owner notification and booking status. Test physical devices and screen readers.
 - Before deployment, retain a known working build, content export, media manifest and configuration references. Restore a copy in an isolated environment. Check the route inventory and a test enquiry before accepting the recovery plan.
 - Test domain and TLS settings, monitoring and the rollback procedure. On release failure, restore the previous verified build and compatible content version, pause outbound handovers and reconcile queued requests before enabling delivery again.

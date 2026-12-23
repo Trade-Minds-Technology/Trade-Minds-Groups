@@ -5,7 +5,9 @@ export interface Failure { ok: false; errors: Record<string, string> }
 const LIMITS = { amount: 1e12, years: 10, rate: 100, count: 1e7 };
 
 function read(errors: Record<string, string>, key: string, raw: string | number, label: string, max: number, whole = false): number {
-  const n = typeof raw === 'number' ? raw : raw.trim() === '' ? NaN : Number(raw);
+  // accept amounts the way they are written here: 25,00,000 or ₹25,00,000
+  const text = typeof raw === 'number' ? '' : raw.replace(/[\s,₹]/g, '');
+  const n = typeof raw === 'number' ? raw : text === '' ? NaN : Number(text);
   if (!Number.isFinite(n)) errors[key] = `Enter ${label} as a number.`;
   else if (n < 0) errors[key] = `${label[0].toUpperCase() + label.slice(1)} cannot be negative.`;
   else if (n > max) errors[key] = `${label[0].toUpperCase() + label.slice(1)} must be ${max.toLocaleString('en-GB')} or less.`;

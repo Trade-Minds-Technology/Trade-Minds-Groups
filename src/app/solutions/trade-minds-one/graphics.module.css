@@ -19,7 +19,7 @@
 .pentagon>svg,.constellation>svg,.dial>svg{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible;}
 .pentagon>svg{filter:drop-shadow(0 20px 24px #06092f60)}
 .blade,.dial path{cursor:pointer;transform-origin:250px 250px;}
-.blade[data-on=true]{filter:drop-shadow(0 0 9px #8ebaffab) brightness(1.11);}
+.blade[data-on=true]{filter:drop-shadow(0 0 9px #8ebaffab) brightness(1.04);}
 .pointer{transform-origin:center;pointer-events:none}
 .pentagon button,.core,.constellation button,.one,.dial button,.dial>div{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;translate:-50% -50%;text-align:center;line-height:1.1;}
 .pentagon button {width:24%;min-width:64px;min-height:50px;height:17%;gap:.35em;font-size:clamp(12px,3.25cqw,19px);font-weight:670;color:#fff;border:0;border-radius:16px;background:transparent;padding:0;text-shadow:0 1px 5px #10154c;}
@@ -69,7 +69,7 @@
 .profit button{border:none;border-radius:11px;padding:.55em .18em;background:none;color:var(--muted);font-size:.86em;font-weight:620;}
 .profit button[aria-pressed=true]{background:#eeedff;color:var(--indigo);}
 .profit button>span{display:flex;align-items:flex-end;gap:6%;justify-content:center;height:clamp(112px,11vw,176px);margin:0 0 .45em;background:repeating-linear-gradient(to top,#d7dff4 0 1px,transparent 1px 25%)}
-.profit i{width:30%;max-width:34px;background:linear-gradient(#51c8ff,#459de8);border-radius:6px 6px 1px 1px;}
+.profit i{width:30%;max-width:34px;background:linear-gradient(#0f8ed6,#0b7fc4);border-radius:6px 6px 1px 1px;}
 .profit i+i{background:linear-gradient(#871dff,#384adb);}
 .selectedRow{background:#f2f3ff;}
 .gain{margin:.8em 0;padding:.55em .8em;font-size:.92em;font-weight:600;}
@@ -166,7 +166,7 @@
 .dial button{width:17%;height:17%;min-width:44px;min-height:44px;border:0;border-radius:50%;background:none;font-size:clamp(14px,4.55cqw,23px);color:white;font-weight:640;letter-spacing:-.03em;}
 .dial button[aria-pressed=true]{text-decoration:underline;text-underline-offset:.2em;}
 .dial>div{top:50%;left:50%;width:49%;height:49%;border-radius:50%;background:#fff;box-shadow:0 10px 20px #36389b26;line-height:1.2;padding:3%;pointer-events:none;}
-.dial small{display:block;color:var(--indigo);font-size:clamp(11px,3.6cqw,16px);font-weight:640;}
+.dial small{display:block;color:var(--indigo);font-size:clamp(12px,3.6cqw,16px);font-weight:640;}
 .dial strong{display:block;font-size:clamp(13px,4.5cqw,23px);letter-spacing:-.034em;margin-top:.3em;}
 .areaChoices{display:grid;grid-template-columns:1fr 1fr;gap:2em;}
 .areaChoices>div{align-content:start;}
@@ -177,8 +177,9 @@
 @media (hover:hover) {
  .switch button:hover,.filters button:hover,.path button:hover span,.process button:hover,.journey button:not(:disabled):hover,.teamMap button:hover,.stack button:hover,.flows button:hover,.profit button:hover {translate:0 -2px;box-shadow:0 6px 18px #35359429;}
  .constellation button:hover {translate:-50% -54%;}
- .pentagon button:hover,.dial button:hover{background:#fff2;}
- .blade:hover{filter:brightness(1.16);}
+ .pentagon button:hover{background:#0b143722;}
+ .dial button:hover{background:#fff2;}
+ .blade:hover{filter:brightness(1.05);}
  .recordList button:hover,.signals button:hover,.areaChoices button:hover,.rows button:hover{color:var(--indigo);background:#f0f4ff;}
 }
 @media(max-width:1050px){
@@ -237,9 +238,9 @@
 }
 @media(max-width:380px){
  .process .pillars,.process .chain{grid-template-columns:1fr;}
- .constellation button{padding:.25em 0;min-width:59px;font-size:11px;}
- .core,.network[data-figure=vendors] .constellation button{font-size:11px;}
- .pentagon button{font-size:11.5px;}
+ .constellation button{padding:.25em 0;min-width:59px;font-size:12px;}
+ .core,.network[data-figure=vendors] .constellation button{font-size:12px;}
+ .pentagon button{font-size:12px;}
  .journey li button{font-size:14px;gap:.28em;}
 }
 .enter{display:block;}
@@ -271,3 +272,21 @@
 @keyframes grow{from{scale:1 0}}
 @keyframes ring{from{scale:.32;opacity:0}}
 @keyframes travel{from{stroke-dashoffset:0}to{stroke-dashoffset:-.75}}
+
+
+/* The homepage's six-stage overview becomes ten selectable steps in the programme. */
+.journey ol { gap:.55em }
+.journey li button {
+  display:flex; width:100%; height:100%; border-radius:1em; gap:.55em; color:var(--navy); background:var(--stage,#efeaff); border:1px solid transparent;
+}
+.journey li:nth-child(n+3) { --stage:#e6deff }
+.journey li:nth-child(n+5) { --stage:#d9ccff }
+.journey li:nth-child(n+7) { --stage:#d2dfff }
+.journey li:nth-child(n+9) { --stage:#c3e7ff }
+.journey li button span { flex:none; color:var(--indigo); background:white }
+.journey li button:is(:hover,[aria-pressed=true]) { background:linear-gradient(122deg,#6812e7,#3635be); color:white }
+.journey li button:is(:hover,[aria-pressed=true]) span { color:var(--indigo); background:white }
+@media(max-width:540px){
+  .journey li button { flex-direction:column; align-items:flex-start; justify-content:center; padding:.65em; font-size:.9em; line-height:1.18 }
+  .journey li button span { width:30px; height:30px }
+}

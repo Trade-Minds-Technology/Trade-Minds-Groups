@@ -5,6 +5,7 @@ import { money, salesFunnel, stagnationCost } from '../../src/lib/tools.ts';
 import { createRepository, type RouteRecord } from '../../src/lib/repository.ts';
 import { fixture, httpCrm, once, unconfigured, validate, type Lead } from '../../src/lib/enquiry.ts';
 import { services } from '../../src/content/services.ts';
+import { serviceErrors } from '../../src/lib/serviceFields.ts';
 
 const routes = JSON.parse(readFileSync('content/site-map.json', 'utf8')).routes as RouteRecord[];
 
@@ -26,6 +27,22 @@ test('cost tool handles zero and rejects bad input', () => {
   }
 });
 
+test('amounts can be typed with Indian grouping and a rupee sign', () => {
+  for (const profit of ['25,00,000', '₹25,00,000', ' 2500000 ']) {
+    const r = stagnationCost({ profit, rate: 20, years: 3 });
+    assert.ok(r.ok && r.value.flat === 7_500_000, profit);
+  }
+  assert.equal(stagnationCost({ profit: '₹', rate: 20, years: 3 }).ok, false);
+});
+
+test('a website may be typed with or without https', () => {
+  const brand = services.find((x) => x.fields.some((f) => f.type === 'url'))!;
+  const name = brand.fields.find((f) => f.type === 'url')!.name;
+  const check = (value: string) => serviceErrors(brand, (key) => (key === name ? value : ''))[name];
+  for (const site of ['example.com', 'www.example.com', 'https://example.com/shop', 'example.com:8080']) assert.equal(check(site), undefined, site);
+  for (const wrong of ['abc', 'me@example.com', 'ftp://example.com', 'two words']) assert.ok(check(wrong), wrong);
+});
+
 test('sales funnel: 200 enquiries at 50% and 20% gives 20 customers', () => {
   const r = salesFunnel({ enquiries: 200, qualification: 50, conversion: 20 });
   assert.ok(r.ok);
@@ -43,8 +60,8 @@ test('sales funnel: 200 enquiries at 50% and 20% gives 20 customers', () => {
 test('repository: unnamed products never exist; public mode hides gated records', () => {
   const review = createRepository(routes, 'review');
   const pub = createRepository(routes, 'public');
-  assert.equal(routes.length, 20);
-  assert.equal(review.routes.length, 16);
+  assert.equal(routes.length, 21);
+  assert.equal(review.routes.length, 17);
   assert.equal(pub.routes.length, 0);
   assert.ok(review.canLink('/systems/real-estate'));
   for (const hidden of ['/systems/real-estate', '/systems/trading-distribution', '/case-studies']) assert.equal(pub.canLink(hidden), false, hidden);

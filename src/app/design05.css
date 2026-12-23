@@ -1,5 +1,5 @@
-/* Chapter layouts from the local Design 05 master. Scoped to the full home tour. */
-:where(main:has(> [data-design="05"])) {
+/* Chapter layouts from the local Design 05 master. Used by the homepage and its corresponding inner pages. */
+:where(main:has([data-design="05"])) {
   --edge:var(--line); --icewash:#f5f7ff; --paper:#fff; --cloud:#cdd7fa; --blue:#314689; --cyan:#01a2e8; --ice:#f3f5ff; --spacing:clamp(68px,6.35vw,118px);
 .chapter{position:relative;padding:var(--spacing) 0}
 .chapter h2{max-width:17em}
@@ -128,6 +128,7 @@
 .chapter .text-link:hover { text-decoration:underline; }
 .chapter .network svg { margin-inline:auto; }
 .chapter.connection .text-link,.chapter.belief :is(.label,.text-link,h2 em) { color:var(--light); }
+.chapter:is(.belief,.connection) :focus-visible,.profit .wrap > [aria-live] :focus-visible { outline-color:#fff; }
 .chapter.belief .voice p { color:white; }
 .chapter .atlas img { width:100%; height:auto; }
 .chapter .atlas span { text-shadow:0 2px 4px #090e28; }
@@ -142,7 +143,7 @@
 .workflow-demo { background:linear-gradient(142deg,#fff,#f2f6ff); overflow:hidden; --panel-space:clamp(20px,2.45vw,45px); }
 .workflow-demo>div:first-child { display:flex; flex-wrap:wrap; align-items:center; gap:.55em; margin:calc(0px - var(--panel-space)) calc(0px - var(--panel-space)) 1.35em; padding:1.1em var(--panel-space); background:var(--midnight); color:white; }
 .workflow-demo>div:first-child svg { width:1.6em; color:var(--light); }
-.workflow-demo>div small { margin-left:auto; color:#cdd7fa; }
+.workflow-demo>div small { margin-left:auto; color:#cdd7fa; font-size:max(.8em,12px); }
 .tour-buttons { display:flex; flex-wrap:wrap; gap:8px; }
 .tour-buttons span { display:contents; }
 .tour-buttons :is(button,a) { padding:.72em 1.05em; display:inline-flex; align-items:center; justify-content:center; min-height:44px; background:white; border:1px solid #cbd4ee; border-radius:6em; color:var(--deep); text-decoration:none; font-weight:600; font-size:max(.88em,14px); line-height:1.2; }
@@ -154,14 +155,16 @@
 .workflow-demo dt { color:var(--indigo); font-weight:650; }
 .tour-journey { background:radial-gradient(ellipse at 75% 44%,#252464,#10173c 66%); overflow:hidden; }
 .tour-grid { padding-block:var(--spacing); }
-.tour-phases { margin:2em 0 1.55em; border-top:1px solid #ffffff30; }
-.tour-phases>div { border-bottom:1px solid #ffffff30; }
+.tour-phases { padding:0;list-style:none; margin:2em 0 1.55em; border-top:1px solid #ffffff30; }
+.tour-phases>li { border-bottom:1px solid #ffffff30; }
 .tour-phases button { width:100%; display:grid; grid-template-columns:28% 1fr auto; align-items:center; gap:.5em; background:none; border:0; padding:1.1em 0; text-align:left; font-size:clamp(16px,1.35vw,24px); line-height:1.28; }
 .tour-phases button span { font-size:.82em; color:#d4dfff; letter-spacing:0; }
+@media (hover: hover) { .tour-phases button:hover { color:var(--light); } }
 .tour-phases button b { font-size:1.35em; font-weight:400; }
 .tour-phases [aria-expanded=true] b { rotate:45deg; color:var(--light); }
 .tour-phases [aria-expanded=true] span,.tour-journey .link { color:var(--light); }
-.tour-phases p { padding:0 1em 1.5em 28%; }
+/* half of the button's own gap, so the answer starts under its title */
+.tour-phases p { padding:0 1em 1.5em calc(28% + clamp(8px,.675vw,12px)); }
 .phase-art { position:relative; translate:0 var(--tilt,0); }
 .phase-art svg { overflow:visible; }
 .phase-art .slab { opacity:.76; }
@@ -181,7 +184,7 @@
 .profit .wrap>[aria-live] [data-testid] { color:var(--light); overflow-wrap:anywhere; }
 .profit li i { transform-origin:left; }
 @media(prefers-reduced-motion:no-preference) {
-  .workflow-demo article,.tour-workspace,.tour-phases>div>div,.questions details[open] p { animation:tour-in .48s var(--ease); }
+  .workflow-demo article,.tour-workspace,.tour-phases>li>div,.questions details[open] p { animation:tour-in .48s var(--ease); }
   .phase-art g,.tour-phases button b,.questions summary svg { transition:all .55s var(--ease); }
 }
 @keyframes tour-in { from { opacity:.1; transform:translateY(10px); } }
@@ -237,7 +240,7 @@
 .phase-art text { paint-order:stroke; stroke:#12193e; stroke-width:5px; stroke-linejoin:round; font-size:17px; }
 .phase-art .milestone { opacity:1; }
 @media (max-width:680px) {
-  :where(main:has(> [data-design="05"])) { --spacing:56px; }
+  :where(main:has([data-design="05"])) { --spacing:56px; }
   .chapter .matrix :is(th,td) { padding:.96em .78em; font-size:15px; line-height:1.42; }
   .chapter .mh { margin-bottom:1.35em; }
   .tour-journey .tour-grid { gap:1em; padding-block:var(--spacing) 1.4em; }
@@ -248,3 +251,7 @@
   .profit .wrap { gap:1em; }
   .profit .wrap > [aria-live] { padding:1.4em; }
 }
+
+/* Direct homepage sections share a tighter rhythm than the full detail pages. */
+main:has(> #home) > [data-section] { --spacing: clamp(40px, 4.1vw, 76px); }
+main:has(> #home) > .chapter.method { padding-top: var(--spacing); }

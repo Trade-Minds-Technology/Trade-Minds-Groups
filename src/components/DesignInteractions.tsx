@@ -1,14 +1,7 @@
 'use client';
 
-import { Fragment, useEffect, useState } from 'react';
-import Link from 'next/link';
-import { ninety, year, challenges } from '@/content/one';
-import { Assessment } from './Assessment';
-import { HealthCheck } from './HealthCheck';
-import { Checklist, Cost, Funnel } from './Tools';
-import { SaveReport } from './Resources';
+import { useState } from 'react';
 import { Icon } from './Icon';
-import { Spark } from './Spark';
 
 const records=[
   ['Website','Capture the enquiry','A visitor selects an industry, describes the requirement and chooses how to be contacted.','Source and permission','Check the enquiry details'],
@@ -37,20 +30,21 @@ export function Workflow() {
   </div>;
 }
 
-export function Journey() {
+type Phase = { when:string; name:string; detail:string; output?:string };
+export function Journey({phases}:{phases:Phase[]}) {
   const [phase,choose]=useState(0);
   return <section className="tour-journey dark" data-design="05" data-section="17" id="roadmap">
     <div className="wrap">
       <div className="tour-grid">
         <div><p className="label">Trade Minds ONE</p><h2>Your first <em>90 days.</em></h2>
           <p>Start with the numbers. Agree on the priorities. Then put the first changes into practice with your team.</p>
-          <div className="tour-phases">{ninety.map((p,i)=><div key={p.when}>
+          <ol className="tour-phases" id="first-quarter" aria-label="First 90 days">{phases.map((p,i)=><li key={p.when}>
             <h3><button type="button" aria-expanded={i===phase} aria-disabled={i===phase} aria-controls={'days-'+i} onClick={()=>choose(i)}>
               <span>{p.when}</span>{i===1?'Strategy and preparation':p.name}<b aria-hidden="true">+</b>
             </button></h3>
-            <div id={'days-'+i} hidden={i!==phase}><p>{p.detail}</p></div>
-          </div>)}</div>
-          <Link className="link" href="/solutions/trade-minds-one#roadmap">Explore the implementation roadmap <Icon name="arrow"/></Link>
+            <div id={'days-'+i} hidden={i!==phase}><p>{p.detail}{p.output && <><br/><strong>What you receive</strong><br/>{p.output}</>}</p></div>
+          </li>)}</ol>
+          <a href="#full-year" className="link">See all twelve months <Icon name="drop"/></a>
         </div>
         <div className="phase-art" data-phase={phase} aria-hidden="true">
           <svg viewBox="0 0 500 460" fill="none">
@@ -77,59 +71,9 @@ export function Journey() {
               </g>;
             })}
           </svg>
-          <div key={phase}><small>Phase 0{phase+1}</small><strong>{ninety[phase].name}</strong></div>
+          <div key={phase}><small>Phase 0{phase+1}</small><strong>{phases[phase].name}</strong></div>
         </div>
       </div>
-      <div className="year"><h3>The 12-month journey</h3><ol>{[ninety[0],...year].map(x=><li key={x.when}><b>{x.when}</b><span>{x.name}</span></li>)}</ol>
-        <small>Indicative sequence. Timing and outputs depend on diagnosis and scope.</small>
-      </div>
-    </div>
-  </section>;
-}
-
-const toolbox = [
-  ['growth','Business growth','compass'],['funnel','Sales funnel','target'],['automation','System readiness','chip'],['health','Business health','trend'],['marketing','Marketing','megaphone'],['owner','Owner dependency','people'],
-];
-export function HomeTools() {
-  const [tool,select]=useState('growth');
-  const [seen,visit]=useState(['growth']);
-  useEffect(()=>{
-    const choose=(e:MouseEvent)=>{
-      const id=e.target instanceof Element && e.target.closest<HTMLElement>('a[data-tool]')?.dataset.tool;
-      if(!id || !toolbox.some(([key])=>key===id)) return;
-      select(id); visit(old=>old.includes(id)?old:[...old,id]);
-    };
-    document.addEventListener('click',choose);
-    return ()=>document.removeEventListener('click',choose);
-  },[]);
-  return <section id="tools" data-design="05" data-section="18" className="chapter tour-tools"><div className="wrap">
-    <div className="mh"><div><p className="label">Free growth tools</p><h2>What’s holding your <em>business back?</em><Spark/></h2></div>
-    <p>Try a tool and see the results here. No email or marketing consent needed.</p></div>
-    <div className="tool-tabs" role="group" aria-label="Free growth tools">
-      {toolbox.map(([id,title,icon],i)=><Fragment key={id}>
-        {i===3 && <small>More self-checks</small>}
-        <button type="button" className={i<3?'main':undefined} aria-pressed={tool===id}
-          onClick={()=>{select(id);visit(old=>old.includes(id)?old:[...old,id]);}}><Icon name={icon}/>{title}</button>
-        {i===0 && <a className="main" href="#cost"><Icon name="pie"/>Cost of staying stuck</a>}
-      </Fragment>)}
-    </div>
-    {toolbox.map(([id,title])=>seen.includes(id) && <div data-tool-panel="" className="tour-workspace" key={id} hidden={tool!==id}>
-      <h3>{title}</h3>
-      {id==='growth'?<Assessment/>:id==='health'?<HealthCheck groups={challenges}/>:id==='funnel'?<Funnel/>:<Checklist id={id==='owner'?'owner-dependency':id==='marketing'?'marketing':'automation'}/>}
-      {id!=='growth' && <div className="actions"><SaveReport title={title}/>
-        <Link className="link" href={'/contact?service='+({marketing:'brand-build',automation:'technologies',funnel:'sales-growth-mentoring',owner:'sales-growth-mentoring'}[id]||'trade-minds-one')+(id==='health'?'':'&tool='+(id==='owner'?'owner-dependency':id))}>Discuss next steps <Icon name="arrow"/></Link>
-      </div>}
-    </div>)}
-    <Link className="link" href="/insights#worksheets">Download planning worksheets <Icon name="arrow"/></Link>
-  </div></section>;
-}
-
-export function Profit() {
-  return <section className="chapter profit" id="cost" data-design="05" data-section="15">
-    <div className="wrap" data-tool-panel="">
-      <div><p className="label">The cost of staying stuck</p><h2>What could standing still <em>cost you?</em></h2></div>
-      <Cost/>
-      <div className="actions"><Link href="/contact?service=trade-minds-one&tool=cost" className="link">Discuss my growth plan <Icon name="arrow"/></Link><SaveReport title="Profit scenario"/></div>
     </div>
   </section>;
 }

@@ -1,0 +1,26 @@
+.approach { display:grid; grid-template-columns:1fr 1fr; gap:6%; align-items:center; }
+.approach h2 { margin-bottom:.48em; }
+.approach a { min-height:44px; }
+.handover {
+  margin:0; padding:clamp(20px,2.8vw,40px) 4%;
+  background:radial-gradient(ellipse at 70% 130%,#d7efff,transparent 70%),linear-gradient(140deg,#f6f3ff,#efeaff);
+  border:1px solid #e2dffa; border-radius:28px;
+}
+.handover figcaption { font-weight:650; color:#463d8c; text-align:center; margin-bottom:1.45em; }
+.handover ol { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); position:relative; }
+.handover ol::before { content:""; position:absolute; left:16.666%; right:16.666%; top:1.72em; height:2px; background:var(--gradient); transform-origin:left; }
+.handover li { display:grid; text-align:center; justify-items:center; align-content:start; position:relative; }
+.handover b { font-size:clamp(16px,1.32vw,22px); margin-bottom:.12em; }
+.handover span { color:var(--body); font-size:clamp(13px,1.08vw,17px); }
+.handover svg { background:#fff; color:var(--indigo); border-radius:50%; padding:.94em; width:3.45em; height:3.45em; box-shadow:0 9px 19px -10px #4a3cba70; margin-bottom:1em; }
+.handover li:last-child svg { color:#fff; background:linear-gradient(140deg,#7a12fd,#2265cc); }
+@media(prefers-reduced-motion:no-preference) {
+  .handover ol::before { transition:transform .95s var(--ease) .12s; }
+  .handover:global(.pre) ol::before { transform:scaleX(0); }
+  .handover svg { transition:transform .7s var(--ease); }
+  .handover li:nth-child(2) svg { transition-delay:.17s; }
+  .handover li:nth-child(3) svg { transition-delay:.34s; }
+  .handover:global(.pre) svg { transform:scale(.4) rotate(-18deg); }
+}
+@media(max-width:860px) { .approach { grid-template-columns:1fr; gap:20px; } }
+@media(max-width:465px) { .handover span { max-width:8ch; } }

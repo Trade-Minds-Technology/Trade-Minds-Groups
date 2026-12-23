@@ -1,8 +1,8 @@
-import { Industries } from '@/components/Industries';
+import { DesignMotion } from '@/components/DesignMotion';
+import { SystemsChapter } from '@/components/SystemsChapter';
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { Band, Cta, PageHero, Photo, Section, Disclosure } from '@/components/ui';
-import { systems } from '@/content/systems';
+import { Band, Cta, PageHero, Section, Disclosure } from '@/components/ui';
+import { systems, delivery, systemFaq } from '@/content/systems';
 import { gate } from '@/lib/gate';
 import { route } from '@/lib/site';
 import s from '@/components/pages.module.css';
@@ -14,22 +14,11 @@ export default function Catalogue() {
   const named = systems.filter((x) => route(x.id));
   return (
     <>
+      <DesignMotion/>
       <PageHero image="operations" crumbs={[['Solutions'], ['Business Management Systems']]} label="Website · CMS · CRM" title="One connected system, shaped around your workflow." lede="We map how work moves through your business before recommending software.">
         <div className="actions"><Cta href="/contact?service=technologies">Request a guided demonstration</Cta></div>
       </PageHero>
-      <Section id="systems" label="Systems" title={named.length ? 'Compare the workflows.' : 'Tell us the workflow you need.'}>
-        {named.length > 0 && (
-          <ul className={s.cards}>
-            {named.map((x) => (
-              <li key={x.slug}>
-                <Photo name={x.photo} sizes="(max-width: 700px) 92vw, 560px" className={s.cardPhoto} />
-                <p className="label" style={{ marginTop: 18 }}>{x.industry}</p><h3><Link href={`/systems/${x.slug}`}>{x.name}</Link></h3><p>{x.outcome}</p>
-                <p className="note">{x.journey.map((j) => j.stage).join(' → ')}</p>
-                <div className="actions"><Cta href={`/systems/${x.slug}`} variant="text">View the workflow</Cta><Cta href={`/contact?service=technologies&product=${x.slug}`} variant="quiet">Request a demo</Cta></div>
-              </li>
-            ))}
-          </ul>
-        )}
+      <SystemsChapter>
         <p className="note" style={{ marginTop: 18 }}>Modules and availability are confirmed with you before any proposal.</p>
         {named.length > 1 && <Disclosure title="Compare solutions by workflow">
           <p>Use this comparison to prepare for a guided demonstration. Confirm each module with the product team before relying on it.</p>
@@ -39,13 +28,19 @@ export default function Catalogue() {
             </table>
           </div>
         </Disclosure>}
-      </Section>
-      <Section id="industries" label="Industries we serve" title={<>Find your <em>industry solution.</em></>} tint>
-        <Industries items={[
-          { image: 'realestate', name: 'Real estate and property', title: 'From enquiry to booking', detail: 'Follow an enquiry from the listing through a site visit to the booking handover.', path: named.find(x => x.id === 12) ? '/systems/real-estate' : undefined },
-          { image: 'trading', name: 'Trading and distribution', title: 'From enquiry to order handover', detail: 'Track the next step between a dealer enquiry, a quotation and an order handover.', path: named.find(x => x.id === 13) ? '/systems/trading-distribution' : undefined },
-          { image: 'textiles', name: 'Textiles and apparel', title: 'From sample to repeat order', detail: 'Tell us how you handle enquiries, samples and repeat orders. We will discuss the fit before proposing a system.' }
-        ]} />
+      </SystemsChapter>
+      <Section id="industries" label="Software planning" title="What to agree before a rollout." intro="Bring an example of your current workflow. We’ll check which modules fit your process before preparing a proposal." tint>
+        <div id="delivery" className={s.two}>
+          <div><h3>Implementation and pricing</h3>
+            <dl className={s.defs}>{delivery.map(([name,detail])=><div key={name}><dt>{name}</dt><dd>{detail}</dd></div>)}</dl>
+          </div>
+          <div><h3>Data and access</h3>
+            {systemFaq.map(([q,a])=><Disclosure key={q} title={q}><p>{a}</p></Disclosure>)}
+            <Disclosure title="Do you support textiles and apparel?"><p>Share how you manage sample approvals, orders and repeat buyers. We’ll check what fits before proposing a system.</p>
+              <Cta href="/contact?service=technologies" variant="text">Discuss a textile workflow</Cta>
+            </Disclosure>
+          </div>
+        </div>
       </Section>
       <Band title="Not sure what to automate?" text="Check the gaps in your workflow first."><Cta href="/insights#automation">Check automation readiness</Cta></Band>
     </>

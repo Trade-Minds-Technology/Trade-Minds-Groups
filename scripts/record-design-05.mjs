@@ -74,7 +74,7 @@ const phone = async () => {
   const page = await context.newPage();
   await page.goto(base + '/'); await pause(page, 2200);
   await page.evaluate(glide, [null, 290, 1000]); await pause(page, 400);
-  const touch = await page.evaluate(() => ({ heroStyle: document.getElementById('home').getAttribute('style'), photo: getComputedStyle(document.querySelector('#home img[src*="hero"]').parentElement).transform, overflow: document.documentElement.scrollWidth - innerWidth }));
+  const touch = await page.evaluate(() => ({ heroStyle: document.querySelector('[data-hero-stage]').getAttribute('style'), photo: getComputedStyle(document.querySelector('#home img[src*="hero"]').closest('div')).transform, overflow: document.documentElement.scrollWidth - innerWidth }));
   await page.evaluate(glide, ['#divisions', -60, 1200]); await pause(page, 400);
   for (const name of ['Brand Build', 'Recruit']) { await page.getByRole('button', { name, exact: true }).tap(); await pause(page, 900); }
   await page.evaluate(glide, ['#one', -60, 1100]); await pause(page, 300);
@@ -93,7 +93,7 @@ const values = async (url, site) => {
   await page.addInitScript(() => { window.frames_ = 0; const raf = window.requestAnimationFrame.bind(window); window.requestAnimationFrame = (f) => { window.frames_++; return raf(f); }; });
   await page.goto(url, { waitUntil: 'networkidle' }); await pause(page, 1800);
   const photo = site ? '#home img[src*="hero"]' : '.duo';
-  const state = () => page.evaluate(([sel, own]) => { const el = own ? document.querySelector(sel).parentElement : document.querySelector(sel); return { photo: getComputedStyle(el).transform, hero: document.getElementById('home').getAttribute('style') }; }, [photo, site]);
+  const state = () => page.evaluate(([sel, own]) => { const el = own ? document.querySelector(sel).closest('div') : document.querySelector(sel); return { photo: getComputedStyle(el).transform, hero: (document.querySelector('[data-hero-stage]') ?? document.getElementById('home')).getAttribute('style') }; }, [photo, site]);
   const start = await state();
   await page.mouse.move(1290, 175, { steps: 6 }); await pause(page, 1300);
   const pointer = await state();

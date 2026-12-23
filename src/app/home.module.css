@@ -1,7 +1,7 @@
 /* Home, ported from Sample 05. Sizes use the sample's own clamps so shared edges land on the same pixels. */
 .hero, .fan, .capacity, .systems, .band { font-size: clamp(14px, 1.12vw, 19px); }
 .hero { position: relative; z-index: 1; isolation: isolate; overflow-x: clip; background: linear-gradient(0deg, #fff 0%, #ffffff00 26%), radial-gradient(ellipse 39% 79% at 99% 42%, #b3eaff, transparent 90%), radial-gradient(ellipse 38% 65% at 67% 62%, #cec6ff 6%, transparent 100%), linear-gradient(115deg, #fff 12%, #f8faff 45%, #edeeff 74%, #e4f6ff); }
-.hero::before { content: ""; position: absolute; inset: 0 0 auto; height: clamp(95px, 14vw, 246px); background: radial-gradient(ellipse 32% 80% at 67% -6%, #7bb1e6bf, transparent), linear-gradient(112deg, #cce6ff, #e0f1ff 37%, #a0cefb); mask-image: linear-gradient(#000, transparent); pointer-events: none; }
+.hero::before { content: ""; position: absolute; inset: 0 0 auto; height: clamp(110px, 14vw, 246px); background: linear-gradient(112deg, #cce6ff, #e0f1ff 37%, #a0cefb); mask-image: linear-gradient(#000 0%, transparent 100%); -webkit-mask-image: linear-gradient(#000 0%, transparent 100%); pointer-events: none; }
 .first { position: relative; isolation: isolate; display: flex; align-items: center; min-height: clamp(515px, 43.2vw, 820px); }
 .lead { position: relative; z-index: 2; width: 58%; padding: 4.6vw 0 clamp(78px, 8vw, 150px); }
 .lead > :global(.label) { margin-bottom: 2em; }
@@ -30,14 +30,15 @@
 .trails { position: absolute; left: 4.17%; bottom: 6.25%; width: 93.33%; max-width: none; height: auto; overflow: visible; transform: translate3d(var(--px, 0px), var(--py, 0px), 0) rotate(var(--sweep, 0deg)); transform-origin: 54% 54%; mask-image: linear-gradient(125deg, transparent 11%, #000 35%); }
 .lines ellipse { stroke-dasharray: 1; }
 .script { position: absolute; z-index: 2; top: 3%; left: -3%; color: #394991; font-size: clamp(20px, 1.78vw, 32px); transform: rotate(-10deg); pointer-events: none; }
-.script img { width: 3.61em; height: auto; }
+.script img { width: 3.67em; height: auto; }
 .script svg { width: 2.3em; height: auto; margin: 0 0 0 .9em; transform: rotate(19deg); }
 .chip { position: absolute; z-index: 2; right: 12.5%; bottom: 15%; width: 24%; min-width: 168px; padding: 1.05em 1.2em 1.08em; border: 1px solid #fff; border-radius: 1.42em; background: linear-gradient(122deg, #fffffff2, #ebf5ffdb); backdrop-filter: blur(15px); box-shadow: 0 22px 42px #141b4521; color: var(--navy); font-size: clamp(12px, .94vw, 17px); font-weight: 510; line-height: 1.5; letter-spacing: -.01em; text-decoration: none; transform: translate3d(calc(var(--px, 0px) * -.65), calc(var(--py, 0px) * -.7 + var(--note, 0px)), 0); transition: scale .35s var(--ease); }
 .chip:hover { scale: 1.06; }
+.chip:focus-visible { box-shadow: 0 0 0 9px #fff; }
 .chipName { display: flex; align-items: center; justify-content: space-between; font-weight: 610; }
 .chipName svg { width: 1.02em; height: 1.02em; }
 .chip b { display: block; margin: .39em 0 .08em; color: var(--indigo); font-size: 2.05em; font-weight: 590; line-height: 1; letter-spacing: -.066em; }
-.chip small { display: block; color: #364267; font-size: .87em; }
+.chip small { display: block; color: #364267; font-size: max(.87em, 12px); }
 /* bar widths are the real phase lengths: 21, 24 and 45 days */
 .phases { display: flex; gap: 4%; margin-top: 1em; }
 .phases i { flex: 1 1 0; font-style: normal; transform-origin: left; }
@@ -55,7 +56,7 @@
 .words { z-index: 1; width: 67%; line-height: 1.5; }
 .words strong { font-size: clamp(19px, 1.54vw, 28px); font-weight: 610; line-height: 1.1; letter-spacing: -.038em; }
 .words small { display: block; max-width: 14em; margin-top: .52em; color: var(--body); font-size: clamp(14px, 1.06vw, 18px); line-height: 1.42; text-wrap: balance; }
-.portals li:nth-child(n + 2) small { color: #eceaff; }
+.portals li:nth-child(n + 2) small { color: #fff; }
 .go { position: absolute; z-index: 2; top: 1em; right: 1em; display: flex; align-items: center; justify-content: center; width: 1.84em; height: 1.84em; border: 1px solid #22327440; border-radius: 50%; background: #ffffffb3; transition: .3s; }
 .go svg { width: .94em; height: .94em; }
 .portals li:nth-child(n + 2) .go { border-color: #ffffff8c; background: #ffffff1f; }
@@ -159,25 +160,25 @@
   .words strong { font-size: 16px; }
   .words small { font-size: 13px; }
   .actions { gap: 1em; }
-  .script { top: 6%; left: 3%; }
+  .script { top: 3%; left: -5%; }
   .trails { bottom: 10%; }
 }
 @media (max-width: 900px) {
   .first { min-height: 0; }
   .lead { padding: 5.3vw 0 50px; }
   .lead h1 { font-size: 5.3vw; }
-  .lead > :global(.label) { font-size: 10px; }
+  .lead > :global(.label) { font-size: 12px; }
   .copy { width: 86%; font-size: 15px; line-height: 1.5; }
   .actions { flex-wrap: nowrap; gap: 1.1em; }
   .actions :global(.btn) { padding: 1em 1.3em; font-size: 13px; }
   .actions :global(.btn) svg { display: none; }
   .walk { gap: .5em; font-size: 13px; }
   .visual { left: 54%; }
-  .chip { right: 9%; bottom: 14%; width: 34%; min-width: 0; font-size: 11px; }
+  .chip { right: 9%; bottom: 14%; width: 36%; min-width: 0; font-size: 12px; }
   .chipName svg { display: none; }
   .phases u { display: none; }
   .phases i::before { height: 3.15em; }
-  .script { top: 2%; left: 3%; font-size: 19px; }
+  .script { top: 2.6%; left: -6.5%; font-size: 19px; }
   .portals a { min-height: 155px; padding: 1.25em 1em; justify-content: start; }
   .words { width: 90%; }
   .words strong { font-size: 16px; }
@@ -197,7 +198,7 @@
   .actions :global(.btn) { padding-inline: 1em; }
   .actions { gap: .8em; }
   .lead h1 { font-size: 5.2vw; }
-  .script { top: 1%; left: 3%; }
+  .script { top: 2.4%; left: -7%; }
   .go { display: none; }
   .words { width: 100%; }
   .words strong { font-size: 15.5px; }
@@ -206,9 +207,9 @@
   .hero { background: linear-gradient(0deg, #fff 0%, #ffffff00 27%), radial-gradient(ellipse 75% 45% at 99% 50%, #b8eeff, transparent 94%), radial-gradient(ellipse 78% 43% at 43% 49%, #ded7ff, transparent), linear-gradient(138deg, #fff 11%, #eef4ff 77%); }
   .first { display: block; }
   .lead { width: 100%; padding: 7.2vw 0 0; }
-  .lead > :global(.label) { margin-bottom: 1.65em; font-size: clamp(10px, 2.55vw, 12px); }
+  .lead > :global(.label) { margin-bottom: 1.4em; font-size: 12px; letter-spacing: .08em; }
   .lead h1 { font-size: clamp(32px, 10.02vw, 64px); line-height: 1.025; }
-  .copy { width: 100%; max-width: 33em; margin-top: 1em; font-size: clamp(15px, 3.85vw, 19px); line-height: 1.5; }
+  .copy { width: 100%; max-width: 33em; margin-top: 1em; font-size: clamp(16px, 3.85vw, 19px); line-height: 1.5; }
   .actions { gap: .9em; margin-top: 1.5em; }
   .actions :global(.btn) { min-height: 47px; padding: 1.08em 1.15em; font-size: clamp(12.75px, 3.38vw, 16px); text-align: left; }
   .walk { gap: .35em; font-size: clamp(12.75px, 3.38vw, 16px); }
@@ -219,10 +220,10 @@
   .orbit { display: none; }
   .script { top: -2%; left: -7%; font-size: clamp(16px, 4.4vw, 22px); }
   .script svg { width: 1.96em; }
-  .chip { right: 7%; bottom: 15%; width: 31%; padding: .88em .94em; border-radius: 14px; font-size: clamp(10px, 2.7vw, 14px); background: #f6f9fff5; backdrop-filter: none; }
-  .chipName { font-size: .93em; }
+  .chip { right: 7%; bottom: 15%; width: 38%; padding: .8em .85em; border-radius: 14px; font-size: clamp(12px, 2.7vw, 14px); background: #f6f9fff5; backdrop-filter: none; }
+  .chipName { font-size: 12px; }
   .chip b { font-size: 1.79em; }
-  .chip small { font-size: .91em; }
+  .chip small { font-size: 12px; }
   .phases i::before { height: 2.43em; }
   .portals { grid-template-columns: 1fr; gap: 10px; margin-top: -26px; }
   .portals a { flex-direction: row; align-items: center; justify-content: start; gap: 3%; min-height: 0; padding: 1.07em 1.14em; border-radius: 20px; }
@@ -239,7 +240,7 @@
   .bandCopy { width: 100%; }
   .band { padding-block: 35px 27px; }
   .band h2 { font-size: clamp(33px, 8.3vw, 48px); }
-  .band h2 + p { font-size: 15px; }
+  .band h2 + p { font-size: 16px; }
   .bandActions { gap: .35em 1em; margin-top: 1.1em; }
   .bandActions :global(.link) { font-size: 14px; }
   .bandActions .extra { display: none; }
@@ -249,7 +250,11 @@
 }
 @media (min-width: 475px) and (max-width: 680px) { .actions :global(.btn) svg { display: block; } .actions :global(.btn) { padding-inline: 1.6em; } .orb { width: 15%; } }
 @media (max-width: 400px) { .walk svg { display: none; } .actions { gap: .8em; } .actions :global(.btn) { padding-inline: 1em; } }
-@media (max-width: 374px) { .actions :global(.btn), .walk { font-size: 12px; } .chipName { font-size: 8.7px; } .chip { padding: .75em; } .go { width: 1.85em; height: 1.85em; } .words small { font-size: 13px; } }
-@media (max-width: 359px) { .actions :global(.btn), .walk { font-size: 11.8px; white-space: nowrap; } .actions { gap: .7em; } .actions :global(.btn) { padding-inline: .78em; } .chip { width: 28%; } .chip small { font-size: 8.4px; } }
+@media (max-width: 374px) { .actions :global(.btn), .walk { font-size: 12px; } .chip { padding: .75em; } .go { width: 1.85em; height: 1.85em; } .words small { font-size: 13px; } }
+@media (max-width: 359px) { .actions :global(.btn), .walk { font-size: 11.8px; white-space: nowrap; } .actions { gap: .7em; } .actions :global(.btn) { padding-inline: .78em; } }
 @media (prefers-reduced-motion: reduce) { .trails, .chip, .orb > svg, .bandLines { transform: none; } }
 @media (forced-colors: active) { .lead h1 .last { color: CanvasText; background: none; } }
+/* the closing waves run below the words, not through them */
+.waves { inset: auto 0 0; height: 44%; }
+@media (max-width: 1000px) { .waves { height: 38%; } }
+@media (max-width: 860px) { .waves { height: 7.2em; } }

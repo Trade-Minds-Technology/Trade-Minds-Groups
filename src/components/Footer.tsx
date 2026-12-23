@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { office, directions, officeAddress } from '@/content/company';
 import { navigation } from '@/lib/navigation';
 import { canLink, mode } from '@/lib/site';
 import s from './Footer.module.css';
@@ -6,8 +7,8 @@ import s from './Footer.module.css';
 export function Footer() {
   const menu = navigation();
   const group = (label: string) => menu.find((m) => m.label === label)?.children ?? [];
-  const explore = [...group('About'), ...group('Solutions'), { label: 'Success stories', href: '/case-studies' }, { label: 'Insights', href: '/insights' }];
-  const contact = [{ label: 'Contact', href: '/contact' }, { label: 'Privacy', href: '/privacy' }, { label: 'Terms', href: '/terms' }, { label: 'Cookie preferences', href: '/cookies' }, ...(mode === 'review' ? [{ label: 'Review status', href: '/review' }] : [])];
+  const explore = [...group('About'), ...group('Solutions'), { label: 'Measuring results', href: '/case-studies' }, { label: 'Insights', href: '/insights' }];
+  const contact = [{ label: 'Careers', href: '/careers' }, { label: 'Contact', href: '/contact' }, { label: 'Privacy', href: '/privacy' }, { label: 'Terms', href: '/terms' }, { label: 'Cookie preferences', href: '/cookies' }, ...(mode === 'review' ? [{ label: 'Review status', href: '/review' }] : [])];
   const utility = ['/privacy', '/terms', '/cookies', '/review'];
   const columns = [['Divisions', group('Our divisions')], ['Explore', explore], ['Contact & policies', contact]] as const;
   return (
@@ -16,7 +17,7 @@ export function Footer() {
         <div className={s.grid}>
           <div className={s.intro} data-reveal="footer">
             <Link href="/" className={s.brand}><img src="/brand/trade-minds.webp" alt="" width={180} height={161} loading="lazy" /><span>Trade Minds <b>Groups</b></span></Link>
-            <p>Indian roots. Global vision.<br />Growth without boundaries.</p>
+            <address className={s.address}><a href={office.tel}>{office.phone}</a><a href={directions} target="_blank" rel="noopener noreferrer">{officeAddress}</a></address>
             <a href="#main" className={s.top}>Back to top <span aria-hidden="true">↑</span></a>
           </div>
           {columns.map(([title, items]) => (
@@ -26,7 +27,7 @@ export function Footer() {
             </nav>
           ))}
         </div>
-        <p className={s.colophon}>{mode === 'review' ? 'Private preview · Business contact details are not yet published.' : 'Business contact details will be published once confirmed.'}</p>
+        <p className={s.colophon}>© {new Date().getFullYear()} {office.name} · <a href={office.url}>{office.domain}</a></p>
       </div>
     </footer>
   );

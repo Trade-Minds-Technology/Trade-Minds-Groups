@@ -1,4 +1,4 @@
-"""Extract the supplied logo, QR code, plant photo and native map outline.
+"""Extract the supplied plant photo and native map outline.
 
 Run with PyMuPDF from the application folder. Coordinates use the 307 x 433
 review proof. The page renders diagrams as HTML and inline SVG.
@@ -14,12 +14,7 @@ document = pdf.open(root.parents[1] / 'documents' / 'trademindone.pdf')
 assert len(document) == 31
 out = root / 'assets' / 'one-figures'
 out.mkdir(parents=True, exist_ok=True)
-# Only the original Academy logo, QR code and industrial photograph are raster media.
-# All explanatory graphics are live components in the ONE route.
-figures = [
-    ('academy', 31, (9,12,110,66)),
-    ('website', 31, (257,368,296,407)),
-]
+# The current company details replace the dated Academy logo and QR code.
 photos = {'plant':(23,869)}
 # Page 25 contains a vector clipping path, which defines the outline of India.
 # Keep the path for the interactive map. No page bitmap or geographic pins.
@@ -48,16 +43,10 @@ with TemporaryDirectory() as stage:
         pixmap.save(str(work / (key + '.png')))
         index[key] = dict(page=page, width=width, height=height, kind=kind)
 
-    for key, page, (l,t,r,b) in figures:
-        source = document[page-1]
-        x,y = source.rect.width/307,source.rect.height/433
-        clip = pdf.Rect(l*x,t*y,r*x,b*y)
-        scale = min(6,1320/clip.width)
-        save_image(key, page, source.get_pixmap(clip=clip, matrix=pdf.Matrix(scale,scale)), 'identity')
     for key, (page, ref) in photos.items():
         assert ref in {item[0] for item in document[page-1].get_images()}
         save_image(key, page, pdf.Pixmap(document,ref), 'photo')
-    # Encode the extracted assets for the web. Avoid resampling the QR code.
+    # Encode the extracted assets for the web.
     run(['node','--input-type=module','-e',"""
 import sharp from 'sharp';
 import {readdirSync} from 'node:fs';
@@ -65,7 +54,7 @@ import {join} from 'node:path';
 const [stage,out]=process.argv.slice(1);
 for (const file of readdirSync(stage)) {
   const image=sharp(join(stage,file));
-  const opts=file==='website.png'?{lossless:true}:{quality:92,smartSubsample:true};
+  const opts={quality:92,smartSubsample:true};
   await image.resize({width:1322,withoutEnlargement:true}).webp(opts).toFile(join(out,file.replace('.png','.webp')));
 }
 """, str(work), str(out)], cwd=root,check=True)

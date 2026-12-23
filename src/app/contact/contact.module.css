@@ -1,0 +1,17 @@
+.layout { display:grid; grid-template-columns:minmax(0, .82fr) minmax(0, 1.45fr); gap:clamp(30px,6vw,96px); align-items:start; padding-top:clamp(24px,3vw,54px) }
+.layout h2 { font-size:clamp(29px,3vw,51px); margin:.32em 0 .5em; line-height:1.1; letter-spacing:-.05em }
+.layout section > p:last-of-type { margin-bottom:1.5em; max-width:54ch }
+.details { padding:clamp(23px,2.5vw,42px); border-radius:30px; background:radial-gradient(ellipse at 104% 12%,#e2efff,transparent 66%),linear-gradient(130deg,#f5f2ff,#fafaff); border:1px solid var(--line) }
+.details address { line-height:1.65; max-width:33ch; font-style:normal; margin-bottom:1em }
+.details a { display:inline-flex; align-items:center; gap:.5em; min-height:42px; font-size:clamp(15px,1.06vw,19px); text-wrap:pretty }
+.details a svg { flex-shrink:0 }
+.links { display:grid; justify-items:start; margin:1.25em 0; padding:1em 0; border-block:1px solid #d8deef }
+.links a { text-decoration:none; font-weight:600; color:var(--navy) }
+.links a:hover { color:var(--indigo); text-decoration:underline }
+.careers h3 { font-size:1.2em }
+@media(max-width:840px) {
+  .layout { grid-template-columns:minmax(0,1fr) }
+  .details { padding:22px }
+  .details address { max-width:none }
+  .links { margin-block:.6em; padding-block:.55em }
+}

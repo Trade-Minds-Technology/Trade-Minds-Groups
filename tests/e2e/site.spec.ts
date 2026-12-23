@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const ROUTES = ['/', '/about', '/founder-story', '/solutions/trade-minds-one', '/assessment', '/divisions/sales-growth-mentoring', '/divisions/brand-build', '/divisions/recruit', '/divisions/skill-build', '/divisions/technologies', '/solutions/business-management-systems', '/systems/real-estate', '/systems/trading-distribution', '/case-studies', '/insights', '/contact'];
+const ROUTES = ['/', '/about', '/founder-story', '/solutions/trade-minds-one', '/assessment', '/divisions/sales-growth-mentoring', '/divisions/brand-build', '/divisions/recruit', '/divisions/skill-build', '/divisions/technologies', '/solutions/business-management-systems', '/systems/real-estate', '/systems/trading-distribution', '/case-studies', '/insights', '/contact', '/careers'];
 const UTILITY = ['/privacy', '/terms', '/cookies', '/review'];
 const WIDTHS = [320, 390, 768, 1024, 1440, 1920];
 
@@ -42,14 +42,35 @@ for (const path of [...ROUTES, ...UTILITY]) {
 }
 
 test('every rendered link resolves and every fragment exists', async ({ page }) => {
+  test.setTimeout(180_000);
   const targets = new Set<string>();
+  // A page can be the destination of many anchors. Check each exact URL once.
+  const visits = new Map<string, { status: number; ids: Set<string> }>();
+  async function inspect(path: string) {
+    const cached = visits.get(path);
+    if (cached) return cached;
+    const res = await page.goto(path, { waitUntil: 'domcontentloaded' });
+    const ids = new Set(await page.locator('[id]').evaluateAll(nodes => nodes.map(x => x.id)));
+    const record = { status: res?.status() ?? 0, ids };
+    visits.set(path,record);
+    return record;
+  }
   for (const path of [...ROUTES, ...UTILITY]) {
-    await page.goto(path);
+    await inspect(path);
     for (const href of await page.locator('a[href]').evaluateAll((a) => a.map((x) => x.getAttribute('href')!))) targets.add(href.startsWith('#') ? path + href : href);
   }
   const bad: string[] = [];
-  const toolIds = ['cost', 'funnel', 'marketing', 'automation', 'owner-dependency', 'main'];
+
   for (const href of targets) {
+    if (href.startsWith('tel:')) { expect(href).toBe('tel:+918122176424'); continue; }
+    if (href.startsWith('https:')) {
+      const url=new URL(href);
+      if (url.host==='www.google.com') {
+        expect(url.pathname).toBe('/maps/dir/');
+        expect(url.searchParams.get('destination')).toContain('641015');
+      } else expect(href).toEqual('https://trademindsgroups.com/');
+      continue;
+    }
     const [path, hash] = href.split('#');
     if (path === '/api/one-catalogue/trademindone.pdf') {
       const pdf = await page.request.get(path);
@@ -57,9 +78,9 @@ test('every rendered link resolves and every fragment exists', async ({ page }) 
       expect(pdf.headers()['content-type']).toBe('application/pdf');
       continue;
     }
-    const res = await page.goto(path);
-    if (res && ![200, 304].includes(res.status())) { bad.push(`${href} ${res.status()}`); continue; }
-    if (hash && !(path.startsWith('/insights') && toolIds.includes(hash)) && !(await page.locator(`[id="${hash}"]`).count())) bad.push(`${href} missing anchor`);
+    const result = await inspect(path);
+    if (![200, 304].includes(result.status)) { bad.push(href + ' ' + result.status); continue; }
+    if (hash && !result.ids.has(hash)) bad.push(href + ' missing anchor');
   }
   expect(bad).toEqual([]);
 });
@@ -68,7 +89,7 @@ test('header: keyboard menus, Escape, outside click, mobile', async ({ page }) =
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/about');
   const nav = page.getByRole('navigation', { name: 'Main' });
-  await expect(nav.locator(':scope > ul > li:visible > :is(a,button)')).toHaveText(['Home', 'Divisions', 'Trade Minds ONE', 'Industries', 'FAQ']);
+  await expect(nav.locator(':scope > ul > li:visible > :is(a,button)')).toHaveText(['Home', 'About', 'Divisions', 'Trade Minds ONE', 'Company']);
   const divisions = nav.getByRole('button', { name: 'Divisions', exact: true });
   await divisions.focus(); await page.keyboard.press('Enter');
   await expect(divisions).toHaveAttribute('aria-expanded', 'true');
@@ -98,10 +119,11 @@ test('header: keyboard menus, Escape, outside click, mobile', async ({ page }) =
   await expect(burger).toHaveAttribute('aria-expanded', 'false');
   await page.setViewportSize({ width: 1820, height: 930 });
   for (const [name, anchor] of [['Industries', 'industries'], ['FAQ', 'faq']]) {
+    await nav.getByRole('button',{name:'Company'}).click();
     await nav.getByRole('link', { name, exact: true }).click();
     await expect(page).toHaveURL(new RegExp('#' + anchor + '$'));
     await expect(page.locator('#' + anchor)).toBeInViewport();
-    await expect(nav.getByRole('link', { name, exact: true })).toHaveAttribute('aria-current', 'location');
+    await expect(nav.getByRole('button',{name:'Company'})).toHaveAttribute('aria-current', 'location');
   }
   await page.locator('header').getByRole('link', { name: 'Get in touch' }).click();
   await expect(page).toHaveURL(/\/contact$/);
@@ -111,21 +133,25 @@ test('demo 1: Home → Recruit → preselected hiring enquiry, nothing sent with
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   await page.getByRole('button', { name: /^Recruit/ }).click();
-  await page.getByRole('link', { name: 'Explore Recruit' }).click();
+  await page.getByRole('link', { name: 'Explore division: Recruit' }).click();
   await expect(page).toHaveURL(/divisions\/recruit/);
   await page.getByRole('link', { name: 'Submit Your Hiring Requirements' }).first().click();
   await expect(page.locator('select[name="service"]')).toHaveValue('recruit');
   await expect(page.getByLabel(/Role title/)).toBeVisible();
   await expect(page.getByLabel(/Sales team size/)).toHaveCount(0);
-  const send = page.getByRole('button', { name: 'Submit Your Hiring Requirements' });
+  const requests: string[] = [];
+  page.on('request', r=>{ if (r.url().includes('/api/enquiries')) requests.push(r.url()); });
+  const send = page.getByRole('button', { name: 'Prepare my brief' });
+  await expect(page.locator('input[name=email],input[name=name]')).toHaveCount(0);
   await send.click();
-  await expect(page.getByLabel('Your name')).toBeFocused();
-  await expect(page.getByText('Enter your name.')).toBeVisible();
-  await page.getByLabel('Your name').fill('Test Person'); await page.getByLabel('Company', { exact: true }).fill('Sample Co');
-  await page.getByLabel('Business email').fill('test@example.com'); await page.getByLabel('Country', { exact: true }).fill('India');
-  await page.getByLabel(/Use these details/).check();
-  await expect(page.getByLabel(/occasional growth resources/)).not.toBeChecked();
+  await expect(page.locator('[name=objective]')).toBeFocused();
+  await page.locator('[name=objective]').fill('Recruit a sales lead');
   await send.click();
+  await expect(page.locator('form pre')).toContainText('Recruit a sales lead');
+  const download=page.waitForEvent('download');
+  await page.getByRole('button',{name:'Download the brief'}).click();
+  expect((await download).suggestedFilename()).toBe('trade-minds-enquiry-brief.txt');
+  expect(requests).toEqual([]);
   await expect(page.getByRole('heading', { name: /has not been sent/ })).toBeVisible();
   await expect(page.getByTestId('reference')).toHaveCount(0);
 });
@@ -133,6 +159,10 @@ test('demo 1: Home → Recruit → preselected hiring enquiry, nothing sent with
 test('enquiry with a CRM fixture: reference after acceptance; failure keeps answers and retries once', async ({ page }) => {
   await page.goto('http://127.0.0.1:3007/contact?service=technologies&product=real-estate');
   await expect(page.locator('select[name="product"]')).toHaveValue('Real Estate Management System');
+  await page.getByRole('button', { name: 'Book a Business Management System Demo' }).click();
+  await expect(page.getByLabel('Your name')).toBeFocused();
+  await expect(page.getByText('Enter your name.')).toBeVisible();
+  await expect(page.getByLabel(/occasional growth resources/)).not.toBeChecked();
   await page.getByLabel('Your name').fill('Test Person'); await page.getByLabel('Company', { exact: true }).fill('Sample Co');
   await page.getByLabel('Business email').fill('test@example.com'); await page.getByLabel('Country', { exact: true }).fill('India');
   await page.getByLabel(/Use these details/).check();
@@ -166,17 +196,18 @@ test('demo 2: Home → ONE → roadmap', async ({ page }) => {
   await expect(page.locator('#one-intro')).toBeVisible();
   await page.locator('#roadmap').scrollIntoViewIfNeeded();
   await expect(page.locator('#roadmap')).toBeInViewport();
+  await page.locator('#full-year > summary').click();
   const phase = page.getByRole('button', { name: /Months 7–9/ });
   await phase.click();
   await expect(phase).toHaveAttribute('aria-current', 'step');
-  await page.locator('summary', { hasText: '15 challenges' }).click();
+  await page.locator('summary', { hasText: '15 common challenges' }).click();
   await page.getByLabel('Revenue has stopped growing').check();
   await expect(page.getByText('You ticked 1 of 15.')).toBeVisible();
 });
 
 test('demo 3: Home → assessment → guidance, with back, reload, reset and no private data in the URL', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('link', { name: 'Start Your Growth Journey' }).first().click();
+  await page.locator('#contact a[href="/assessment"]').click();
   await expect(page).toHaveURL(/\/assessment$/);
   await page.locator('#assessment').getByRole('combobox', {name:/Industry/}).selectOption('Services');
   await page.getByRole('button', { name: 'Start the 12 questions' }).click();
@@ -198,8 +229,45 @@ test('demo 3: Home → assessment → guidance, with back, reload, reset and no 
   await expect(page.getByRole('heading', { name: 'Your self-review' })).toBeVisible();
   await expect(page.locator('main')).not.toContainText(/\bscore:\s*\d|\d+\s*\/\s*100|\d+%/);
   expect(new URL(page.url()).search).toBe('');
+  // the first press asks, moving away keeps the answers, and only the second press clears them
   await page.getByRole('button', { name: 'Start again' }).click();
+  await expect(page.getByRole('heading', { name: 'Your self-review' })).toBeVisible();
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('button', { name: 'Clear my answers?' })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Start again' }).click();
+  await page.getByRole('button', { name: 'Clear my answers?' }).click();
   await expect(page.getByText('Before you start')).toBeVisible();
+});
+
+test('Back returns to the right page after a link inside a page was used', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/about');
+  await page.locator('[data-inner-hero] [data-scene] a[href^="#"]').click();
+  await expect(page).toHaveURL(/\/about#/);
+  await page.locator('footer').getByRole('link', { name: 'Careers' }).click();
+  await expect(page).toHaveURL(/\/careers$/);
+  await expect(page.locator('h1')).toContainText('Help businesses');
+  await page.goBack();
+  await expect(page).toHaveURL(/\/about#/);
+  await expect(page.locator('h1')).toContainText('Built to close the gap');
+});
+
+test('the self-review keeps each question on screen, and typed enquiry details survive a visit to another page', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 664 });
+  await page.goto('/assessment');
+  const start = page.getByRole('button', { name: 'Start the 12 questions' });
+  await start.scrollIntoViewIfNeeded();
+  await start.click();
+  await expect(page.getByText('Area 1 of 12')).toBeInViewport();
+  await page.goto('/contact?service=recruit');
+  await page.getByLabel(/Role title/).fill('Sales lead');
+  await page.locator('select[name="service"]').selectOption('brand-build');
+  await page.locator('select[name="service"]').selectOption('recruit');
+  await expect(page.getByLabel(/Role title/)).toHaveValue('Sales lead');
+  await page.locator('footer').getByRole('link', { name: 'Careers' }).click();
+  await expect(page).toHaveURL(/\/careers$/);
+  await page.goBack();
+  await expect(page.getByLabel(/Role title/)).toHaveValue('Sales lead');
 });
 
 test('tools: deep links open only the chosen tool and calculate correctly', async ({ page }) => {
@@ -211,7 +279,19 @@ test('tools: deep links open only the chosen tool and calculate correctly', asyn
   await expect(page.getByTestId('customers')).toHaveCount(0);
   await page.getByRole('button', { name: 'Reset to the example' }).click();
   await expect(page.getByTestId('customers')).toHaveText('20');
-  await page.getByRole('link', { name: /Cost of staying stuck/ }).click();
+  // an emptied field keeps the last answer and reports its error once the visitor leaves it
+  await page.getByLabel('Enquiries per month').fill('');
+  await expect(page.getByTestId('customers')).toHaveText('20');
+  await expect(page.locator('#tool [role="alert"]')).toHaveCount(0);
+  await page.getByLabel('Enquiries per month').blur();
+  await expect(page.locator('#tool [role="alert"]')).toHaveCount(1);
+  await page.getByLabel('Enquiries per month').fill('1,000');
+  await expect(page.getByTestId('customers')).toHaveText('100');
+  const costCard = page.getByRole('link', { name: /Cost of staying stuck/ });
+  await costCard.scrollIntoViewIfNeeded();
+  await expect(costCard).toBeInViewport();
+  await costCard.click();
+  await expect(page).toHaveURL(/#cost$/);
   await expect(page.getByTestId('gap')).toHaveText('₹27,36,000');
   for (const amount of ['₹24,00,000', '₹28,80,000', '₹34,56,000', '₹87,36,000', '₹60,00,000']) await expect(page.locator('#tool')).toContainText(amount);
   await page.getByLabel('Current annual profit').fill('0');
@@ -233,12 +313,12 @@ test('division fan: all five selectable by keyboard; phone rows open one at a ti
   await fan.getByRole('button', { name: /Sales Growth Mentoring/ }).focus();
   for (const name of ['Brand Build', 'Recruit', 'Skill Build', 'Technologies']) {
     await page.keyboard.press('ArrowRight');
-    await expect(page.getByRole('link', { name: `Explore ${name}` })).toBeVisible();
+    await expect(page.getByRole('link', { name: `Explore division: ${name}` })).toBeVisible();
     await expect(fan.getByRole('button', { name: new RegExp(name) })).toBeFocused();
   }
   await page.setViewportSize({ width: 390, height: 844 });
   await page.getByRole('button', { name: 'Skill Build', exact: true }).click();
-  await expect(page.getByRole('link', { name: /^Explore (Sales|Brand|Recruit|Skill|Technologies)/ })).toHaveCount(1);
+  await expect(page.getByRole('link', { name: /^Explore division: / })).toHaveCount(1);
   await page.getByRole('button', { name: 'Show divisions as a list' }).click();
   await expect(page.locator('#division-list [aria-expanded="true"]')).toHaveText('Skill Build');
   await page.locator('#division-list').getByRole('button', { name: 'Recruit' }).click();
@@ -261,10 +341,10 @@ test('public mode keeps unapproved pages, assets and forms private', async ({ pa
 });
 
 test('industry selector keeps textiles as an enquiry', async ({page}) => {
-  await page.goto('/solutions/business-management-systems');
-  await page.getByRole('button', {name:'Trading and distribution'}).click();
+  await page.goto('/#industries');
+  await page.locator('#industries').getByRole('button', {name:'Trading & distribution'}).click();
   await expect(page.locator('#industry-summary a')).toHaveAttribute('href','/systems/trading-distribution');
-  await page.getByRole('button', {name:'Textiles and apparel'}).click();
+  await page.getByRole('button', {name:'Textiles & apparel'}).click();
   await expect(page.locator('#industry-summary a')).toHaveAttribute('href','/contact?service=technologies');
   await expect(page.locator('#industries img[data-shot="on"]')).toHaveAttribute('src','/photos/tmg-6461401-900.webp');
   await expect(page.locator('#industries img[data-shot="on"]')).toHaveCSS('opacity','1');
@@ -274,11 +354,7 @@ test('switching service clears hidden fields from the downloaded brief',async ({
   await page.goto('/contact?service=recruit');
   await page.locator('[name=role]').fill('Old role to exclude');
   await page.locator('select[name=service]').selectOption('skill-build');
-  await page.getByLabel('Your name').fill('Test Person');
-  await page.getByLabel('Company', {exact:true}).fill('Sample Co');
-  await page.getByLabel('Business email').fill('test@example.com');
-  await page.getByLabel('Country',{exact:true}).fill('India');
-  await page.getByLabel(/Use these details/).check();
+  await page.locator('[name=objective]').fill('Train three new hires');
   await page.locator('button[type=submit]').click();
   await expect(page.locator('form pre')).toContainText('Skill Build');
   await expect(page.locator('form pre')).not.toContainText('Old role to exclude');
@@ -287,7 +363,7 @@ test('switching service clears hidden fields from the downloaded brief',async ({
 test('claims: unverified figures and private case never appear on visitor pages', async ({ request }) => {
   for (const path of ROUTES) {
     const html = await (await request.get(path)).text();
-    const privateData=/15,000|150\+|100\+|20\+ years|35[- ]employee|35 employees|81221 76424/i;
+    const privateData=/15,000|150\+|100\+|20\+ years|35[- ]employee|35 employees|trademindsacademy\.in/i;
     if(path==='/solutions/trade-minds-one'){
       expect(html).toContain('Private review · Academy case study');
       expect(html).toContain('The figures await verification');
@@ -306,7 +382,7 @@ test('reduced motion and no JavaScript keep content visible', async ({ browser }
   const context = await browser.newContext({ javaScriptEnabled: false });
   const plain = await context.newPage();
   await plain.goto('/divisions/brand-build');
-  await expect(plain.getByRole('heading', { name: 'What you receive and how it is measured.' })).toBeVisible();
+  await expect(plain.getByRole('heading', { name: 'Brand assets and lead quality.' })).toBeVisible();
   await context.close();
 });
 
@@ -323,10 +399,10 @@ test('200% zoom and touch: primary action visible, targets large enough', async 
     await expect.poll(() => phone.locator('button:visible, a.btn:visible, summary:visible, select:visible, input:visible:not([type=checkbox]):not([type=radio]):not([tabindex="-1"])').evaluateAll((all) => all.filter((e) => e.getBoundingClientRect().height < 24 || e.getBoundingClientRect().width < 24).map((e) => e.textContent)), { message: path }).toEqual([]);
   }
   await phone.goto('/');
-  const box = await phone.getByRole('link', { name: 'Start Your Growth Journey' }).first().boundingBox();
+  const box = await phone.getByRole('link', { name: 'Discover Trade Minds ONE' }).first().boundingBox();
   expect(box!.y + box!.height).toBeLessThan(844);
   await phone.getByRole('button', { name: 'Recruit', exact: true }).tap();
-  await expect(phone.getByRole('link', { name: 'Explore Recruit' })).toBeVisible();
+  await expect(phone.getByRole('link', { name: 'Explore division: Recruit' })).toBeVisible();
   await context.close();
 });
 
@@ -345,8 +421,8 @@ test('home matches Sample 05: division controls, roadmap card and hero layout', 
   await expect(front).toContainText('Technologies');
   // a visible side card comes to the front when clicked
   await page.evaluate(() => scrollTo({ top: document.getElementById('divisions')!.offsetTop - 60, behavior: 'instant' }));
-  const side = (await fan.locator('[data-position="1"]').boundingBox())!;
-  await page.mouse.click(side.x + side.width * 0.7, side.y + side.height * 0.6);
+  // Let Playwright confirm the visible side card is stable and receives the pointer.
+  await fan.locator('[data-position="1"]').click();
   await expect(front).toContainText('Sales Growth Mentoring');
   // headline scale and hero position are the sample's
   expect(Math.round(parseFloat(await page.locator('h1').evaluate((e) => getComputedStyle(e).fontSize)))).toBe(74);
@@ -363,7 +439,7 @@ test('home matches Sample 05: division controls, roadmap card and hero layout', 
 
 test('motion: the fan opens with scrolling then stays open; touch and reduced motion never drift', async ({ browser }) => {
   const spread = (page: Page) => page.locator('#divisions [data-position="0"]').evaluate((e) => (e.parentElement as HTMLElement).style.getPropertyValue('--spread'));
-  const drift = (page: Page) => page.locator('#home').evaluate((e) => (e as HTMLElement).style.getPropertyValue('--lift'));
+  const drift = (page: Page) => page.locator('[data-hero-stage]').evaluate((e) => (e as HTMLElement).style.getPropertyValue('--lift'));
   const toDivisions = (page: Page) => page.evaluate(() => scrollTo({ top: document.getElementById('divisions')!.offsetTop, behavior: 'instant' }));
   const desktop = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   await desktop.goto('/');
@@ -424,8 +500,8 @@ test('five capacity orbit, phase preview, and phone gestures', async ({ browser,
   await orbit.getByRole('button', { name: 'Marketing' }).focus();
   await page.keyboard.press('ArrowRight');
   await expect(page.locator('#one h3')).toHaveText('Convert with consistency');
-  await page.getByRole('button', { name: 'Implement', exact: true }).tap();
-  await expect(page.locator('#one a[href$="#roadmap"]')).toBeVisible();
+  await expect(page.locator('#one a[href$="#capacities"]')).toBeVisible();
+  await expect(page.locator('#roadmap [data-milestone]')).toHaveCount(3);
   await orbit.getByRole('button', { name: 'Team & HR' }).tap();
   await expect(page.locator('#one h3')).toHaveText('Give people clear roles');
   await context.close();
@@ -472,7 +548,7 @@ test('Divisions have distinct interactive models with keyboard selection', async
   expect(titles.size).toBe(5);
 });
 
-test('Private review covers 43 PDF pages, 20 topics, 16 routes and 4 draft slots', async ({ page }) => {
+test('Private review covers 43 PDF pages, 20 topics, 17 routes and 4 draft slots', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/review');
   const covered = new Set<number>();
@@ -482,8 +558,8 @@ test('Private review covers 43 PDF pages, 20 topics, 16 routes and 4 draft slots
   }
   expect([...covered].sort((a,b)=>a-b)).toEqual(Array.from({length:43},(_,i)=>i+1));
   await expect(page.locator('#topics h3 a')).toHaveCount(20);
-  await expect(page.locator('#routes tbody tr')).toHaveCount(20);
-  await expect(page.locator('#routes tbody a')).toHaveCount(16);
+  await expect(page.locator('#routes tbody tr')).toHaveCount(21);
+  await expect(page.locator('#routes tbody a')).toHaveCount(17);
   const draft=page.locator('#products');
   await expect(draft.getByRole('group').getByRole('button')).toHaveCount(4);
   await expect(draft.getByRole('textbox')).toHaveCount(14);
@@ -520,10 +596,12 @@ test('Design 05 sections, hero marquee and local navigation', async ({ page }) =
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
-  const chapters = page.locator('main > section[data-section]');
-  const ids = ['home','experience','belief','outcomes','reality','connection','divisions','one','systems','industries','method','stories','founder','insights','cost','compare','roadmap','tools','faq','contact'];
+  const chapters = page.locator('main section[data-section]');
+  const ids = ["home","experience","reality","one","divisions","industries","roadmap","stories","belief","insights","faq","contact"];
+  await expect(chapters).toHaveCount(12);
   expect(await chapters.evaluateAll(items=>items.map(el=>el.id))).toEqual(ids);
-  for (const id of ids) await expect(page.locator('#'+id)).toBeVisible();
+  await expect(page.locator('main [data-topics], main [role=tablist], main [role=tabpanel], main .tool-tabs')).toHaveCount(0);
+  await expect(page.locator('main [data-section]:visible')).toHaveCount(ids.length);
   await expect(page.locator('.tour-index, [aria-label="Homepage sections"]')).toHaveCount(0);
   const marquee=page.locator('#home + [data-hero-marquee]');
   await expect(marquee).toBeVisible();
@@ -532,59 +610,98 @@ test('Design 05 sections, hero marquee and local navigation', async ({ page }) =
   await expect(divisions.locator('li')).toHaveCount(6);
   await expect(divisions.locator('svg')).toHaveCount(6);
   await expect(marquee.getByRole('list',{name:'Services and regions'}).locator('li')).toHaveCount(12);
+  await page.getByRole('navigation',{name:'Main'}).getByRole('button',{name:'Company'}).click();
   await page.getByRole('navigation',{name:'Main'}).getByRole('link',{name:'FAQ'}).click();
   await expect(page.locator('#faq')).toBeInViewport();
   const faq = page.locator('#faq details');
   await expect(faq).toHaveCount(5);
   await faq.first().locator('summary').click();
   await expect(faq.first().locator('p')).toBeVisible();
+  await page.getByRole('navigation',{name:'Main'}).getByRole('button',{name:'Company'}).click();
   await page.getByRole('navigation',{name:'Main'}).getByRole('link',{name:'Industries'}).click();
   await expect(page.locator('#industries')).toBeInViewport();
 });
 
-test('Design 05 phone workflows, year plan and live tools', async ({page}) => {
+test('Phone paths to the industry workflow, full year and tools', async ({page}) => {
   await page.setViewportSize({width:390,height:844});
   await page.emulateMedia({ reducedMotion:'reduce' });
   await page.goto('/');
+  await page.locator('#industries button').last().click();
+  await expect(page.locator('#industry-summary')).toContainText('Discuss this industry');
+  await page.locator('#industries a[href*="business-management"]').click();
   const workflow=page.getByRole('group',{name:'Select a workflow'});
   const web=workflow.getByRole('button',{name:'Website'});
   await web.click();
   await web.press('ArrowLeft');
   await expect(workflow.getByRole('button',{name:'Reports'})).toHaveAttribute('aria-pressed','true');
-  await page.locator('#industries button').last().click();
-  await expect(page.locator('#industry-summary')).toContainText('Discuss this industry');
-  await expect(page.locator('#roadmap .year li')).toHaveCount(6);
-  await page.locator('#roadmap button').nth(2).click();
-  await expect(page.locator('#days-2')).toBeVisible();
-  const profit = page.locator('#cost');
-  await expect(profit.getByTestId('gap')).toContainText('27,36,000');
-  await profit.locator('input[name=profit]').fill('100000');
-  await expect(profit.getByTestId('gap')).toContainText('1,36,800');
-  await profit.locator('select').selectOption('SGD');
-  await profit.getByText('Reset to the example').click();
-  await expect(profit.getByTestId('gap')).toContainText('27,36,000');
-  const panel=page.locator('#tools [data-tool-panel]:visible');
-  for(const id of ['funnel','marketing','owner','automation','health','growth']){
-    await page.locator('a[data-tool="'+id+'"]').last().click();
-    await expect(page.locator('#tools')).toBeInViewport();
-    if(id==='growth') await expect(panel.getByRole('button',{name:'Start the 12 questions'})).toBeVisible();
-    else if(id==='funnel') await expect(panel.getByTestId('customers')).toBeVisible();
+  await page.goto('/solutions/trade-minds-one#full-year');
+  await expect(page.locator('#full-year ol li')).toHaveCount(6);
+  await page.locator('#full-year ol button').nth(2).click();
+  await expect(page.locator('#full-year ol button').nth(2)).toHaveAttribute('aria-current','step');
+  await page.goto('/');
+  await page.locator('#insights a[href$="#cost"]').click();
+  const scenario = page.locator('#cost');
+  await expect(scenario).toBeInViewport();
+  await expect(scenario.getByTestId('gap')).toContainText('27,36,000');
+  await scenario.locator('input[name=profit]').fill('100000');
+  await expect(scenario.getByTestId('gap')).toContainText('1,36,800');
+  await scenario.locator('select').selectOption('SGD');
+  await scenario.getByText('Reset to the example').click();
+  await expect(scenario.getByTestId('gap')).toContainText('27,36,000');
+  await page.goto('/#insights');
+  await page.locator('#insights a[href="/insights"]').click();
+  const profit=page.locator('#tool');
+  for(const id of ['funnel','marketing','owner-dependency','automation']){
+    await page.locator('a[href="#'+id+'"]').click();
+    await expect(profit).toBeInViewport();
+    if(id==='funnel') await expect(profit.getByTestId('customers')).toBeVisible();
     else {
-      await panel.getByRole('checkbox').first().check();
-      await expect(panel.getByRole('status')).toContainText('1 of');
+      await profit.getByRole('checkbox').first().check();
+      await expect(profit).toContainText('1 of');
     }
     expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(0);
   }
 });
 
+test('Contact information, team switching and Careers navigation',async({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  for (const width of [1440,390]){
+    await page.setViewportSize({width,height:844});
+    await page.goto('/contact');
+    await expect(page.locator('main address')).toContainText('No. 40, Periyar Nagar East, Masakalipalayam, Uppilipalayam Post, Coimbatore, Tamil Nadu 641015');
+    await expect(page.locator('main header a[href^="tel:"]')).toHaveAttribute('href','tel:+918122176424');
+    const maps = await page.locator('main a[href*="google.com/maps"]').getAttribute('href');
+    expect(new URL(maps!).searchParams.get('destination')).toEqual(await page.locator('main address').innerText());
+    await expect(page.locator('main a[href="https://trademindsgroups.com/"]')).toBeVisible();
+    if(width===390) await page.getByRole('button',{name:'Menu'}).click();
+    await page.getByRole('navigation',{name:'Main'}).getByRole('button',{name:'Company'}).click();
+    await page.getByRole('navigation',{name:'Main'}).getByRole('link',{name:'Careers'}).click();
+    await expect(page).toHaveURL(/\/careers$/);
+    await expect(page.locator('#opportunities a[href^="tel:"]')).toHaveAttribute('href','tel:+918122176424');
+    const choices=page.locator('#teams button');
+    const slugs=['sales-growth-mentoring','brand-build','recruit','skill-build','technologies'];
+    for(const [i,slug] of slugs.entries()){
+      await choices.nth(i).click();
+      await expect(choices.nth(i)).toHaveAttribute('aria-pressed','true');
+      await expect(page.locator('#team-details a')).toHaveAttribute('href','/divisions/'+slug);
+      await expect(page.locator('#team-details h3')).toHaveText((await choices.nth(i).innerText()).trim());
+    }
+    await choices.last().press('ArrowRight');
+    await expect(choices.first()).toHaveAttribute('aria-pressed','true');
+    await page.locator('#opportunities a[href="/contact"]').click();
+    await expect(page.locator('#enquiry')).toBeVisible();
+  }
+});
+
 test('form controls share the site design: fields, dropdown list, ticks and arrows', async ({ page, browserName }) => {
   const violet = 'rgb(121, 18, 255)';
-  await page.goto('/contact');
+  await page.goto('http://127.0.0.1:3007/contact');
   const service = page.locator('select[name=service]');
   const styled = await page.evaluate(() => CSS.supports('appearance', 'base-select'));
   // Firefox still draws the open list itself, so only its closed field can be checked
   if (browserName !== 'firefox') expect(styled).toBe(true);
   if (styled) {
+    await expect(service).toBeEnabled();
     await service.focus();
     await page.keyboard.press('Space');
     const option = service.locator('option', { hasText: 'Brand Build' });
@@ -637,10 +754,10 @@ test('ONE direct content and all diagrams work without a reader and the download
   await expect(page.locator('[data-framework]:visible')).toHaveCount(1);
   const figures=page.locator('main [data-figure]');
   const expected='signals promise segments profit vendors pentagon flows rhythm marketing sales hiring automation outcomes journey year change leadership india ownership outputs assessment'.split(' ');
-  expect(await figures.evaluateAll(els=>els.map(el=>el.getAttribute('data-figure')))).toEqual(expected);
+  expect(await figures.evaluateAll(els=>els.map(el=>el.getAttribute('data-figure')).sort())).toEqual([...expected].sort());
   await expect(figures.locator('img, image, canvas, object, iframe')).toHaveCount(0);
   await expect(figures.filter({has:page.locator('button[aria-pressed]')})).toHaveCount(expected.length);
-  await expect(page.locator('[data-art-page]:visible')).toHaveCount(3);
+  await expect(page.locator('[data-art-page]:visible')).toHaveCount(1);
   await expect(page.locator('#story')).toContainText('35 employees');
   await expect(page.locator('#experience')).toContainText('15,000+');
   await expect(page.locator('#academy address')).toContainText('Coimbatore');
@@ -661,7 +778,7 @@ test('ONE direct content and all diagrams work without a reader and the download
   for(const file of ['one-catalogue/trademindone.pdf','one-figures/plant.webp','one-figures/website.webp','one-figures/leadership.webp']){
     expect((await request.get('http://127.0.0.1:3006/api/'+file)).status()).toBe(404);
   }
-  for(const file of ['one-catalogue/1.webp','one-catalogue/cover.webp','one-figures/coach.webp','one-figures/pentagon.webp','one-figures/assessment.webp']){
+  for(const file of ['one-figures/website.webp','one-figures/academy.webp','one-catalogue/1.webp','one-catalogue/cover.webp','one-figures/coach.webp','one-figures/pentagon.webp','one-figures/assessment.webp']){
     expect((await request.get('/api/'+file)).status()).toBe(404);
   }
   expect(errors).toEqual([]);
@@ -670,12 +787,13 @@ test('ONE direct content and all diagrams work without a reader and the download
 test('ONE business fit, example, comparison, frameworks, timeline and diagnostic wheel', async({page})=>{
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.goto(oneUrl);
-  await page.getByText(/Check 15 challenges/).click();
+  await page.locator('#symptoms summary').click();
   const boxes=page.locator('#business-health input[type=checkbox]');
   await expect(boxes).toHaveCount(15);
   for(let i=0;i<5;i++) await boxes.nth(i).check();
   await expect(page.locator('#business-health [role=status]')).toContainText('Five or more');
   await expect(page.getByTestId('one-difference')).toHaveText('₹27.36 lakh');
+  await page.locator('#cost > summary').click();
   await expect(page.getByRole('table',{name:'Profit in ₹ lakh'}).locator('tbody tr').last().locator('td')).toHaveText(['60.00','87.36','27.36']);
   await page.locator('#cost input').nth(1).press('Home');
   await expect(page.getByTestId('one-difference')).toHaveText('₹0.00 lakh');
@@ -685,17 +803,19 @@ test('ONE business fit, example, comparison, frameworks, timeline and diagnostic
   await expect(page.locator('#comparison table').last().locator('tbody td')).toHaveCount(50);
   await page.locator('#capacities [data-step] button').nth(1).click();
   await expect(page.locator('#capacity-detail')).toContainText('Market Authority Ladder');
-  const buttons=page.locator('#frameworks [role=group] button');
+  await page.locator('#capacities a[href="#frameworks"]').click();
+  await expect(page.locator('#frameworks')).toBeInViewport();
+  const buttons=page.locator('#frameworks [data-choice]');
   for(const [i,n] of [8,6,5,6,6].entries()){
     await buttons.nth(i).click();
     await expect(buttons.nth(i)).toHaveAttribute('aria-pressed','true');
     await expect(page.locator('#capacity-detail dt')).toHaveCount(n);
     await expect(page.locator('#capacities [data-step] button').nth(i)).toHaveAttribute('aria-pressed','true');
   }
-  await expect(page.locator('#method li')).toHaveCount(10);
-  await expect(page.locator('#roadmap ol > li')).toHaveCount(9);
-  await expect(page.locator('#responsibilities dt')).toHaveCount(21);
-  await expect(page.locator('#transformation table tbody tr')).toHaveCount(6);
+  await expect(page.locator('#method [data-figure="journey"] li')).toHaveCount(10);
+  await expect(page.locator('#first-quarter > li, #full-year ol > li')).toHaveCount(9);
+  await expect(page.locator('#responsibilities dt, #ownership dt, #outputs dt')).toHaveCount(21);
+  await expect(page.locator('#changes table tbody tr')).toHaveCount(6);
   const wheel=page.locator('#diagnosis [role=group] button');
   await expect(wheel).toHaveCount(12);
   await wheel.last().click();
@@ -755,7 +875,17 @@ test('hero marquee moves in opposite directions, pauses and respects reduced mot
   }).toBe(true);
   const toggle=page.getByRole('checkbox',{name:'Pause scrolling highlights'});
   await toggle.check();
-  await page.waitForTimeout(150);
+  // Both tracks must pause. WebKit can present the last composited frame
+  // after CSS reports "paused", so sample positions once the frame has landed.
+  await expect.poll(()=>rows.evaluateAll(lists=>lists.map(list=>{
+    const animation=list.parentElement!.getAnimations()[0];
+    return !animation?.pending && animation?.playState==='paused';
+  })), {timeout:1500}).toEqual([true,true]);
+  await expect.poll(async()=>{
+    const at=await positions();
+    await page.waitForTimeout(90);
+    return (await positions()).every((v,i)=>v===at[i]);
+  }, {timeout:1500}).toBe(true);
   const paused=await positions();
   await page.waitForTimeout(230);
   expect(await positions()).toEqual(paused);
@@ -824,3 +954,76 @@ for (const touch of [false, true]) {
     } finally { await page.close(); }
   });
 }
+
+
+test('Design 05 bookmarks open their full detail pages',async({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  const archived = {
+  "outcomes": "/about#outcomes",
+  "founder": "/founder-story#founder",
+  "connection": "/founder-story#connection",
+  "compare": "/solutions/trade-minds-one#differences",
+  "systems": "/solutions/business-management-systems#systems",
+  "method": "/solutions/trade-minds-one#method",
+  "cost": "/insights#cost",
+  "tools": "/assessment"
+};
+  for(const [id,path] of Object.entries(archived)){
+    await page.goto('/#'+id);
+    await expect(page).toHaveURL(path,{timeout:15000});
+    const fragment=path.split('#')[1];
+    await expect(page.locator(fragment ? '#'+fragment : 'main h1')).toBeInViewport({timeout:10000});
+  }
+});
+
+test('Direct homepage sections support touch, keyboard and tools',async({browser})=>{
+  for (const width of [390,1440]){
+    const ctx=await browser.newContext({viewport:{width,height:844},hasTouch:width<600,reducedMotion:'reduce'});
+    const page=await ctx.newPage();
+    await page.goto('/');
+    await expect(page.locator('main [role=tablist], main [role=tabpanel], .tool-tabs')).toHaveCount(0);
+    const sections=page.locator('main > section[data-section]');
+    await expect(sections).toHaveCount(12);
+    for (const item of await sections.all()) {
+      await expect(item).toBeVisible();
+      await item.scrollIntoViewIfNeeded();
+      await expect(item).toBeInViewport();
+    }
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(0);
+    const link=page.locator('#insights a[data-tool=funnel]');
+    if(width<600) await link.tap(); else await link.press('Enter');
+    await expect(page).toHaveURL('/insights#funnel');
+    await expect(page.getByTestId('customers')).toHaveText('20');
+    await page.getByLabel('Enquiries per month').fill('500');
+    await expect(page.getByLabel('Enquiries per month')).toHaveValue('500');
+    await page.goto('/#reality');
+    await page.locator('#reality [data-tool=health]').click();
+    await expect(page.locator('#symptoms').getByRole('checkbox').first()).toBeVisible();
+    await page.goto('/#roadmap');
+    await page.locator('#roadmap a').click();
+    await expect(page).toHaveURL('/solutions/trade-minds-one#roadmap');
+    await page.locator('#roadmap button').last().click();
+    await expect(page.locator('#days-2')).toBeVisible();
+    await ctx.close();
+  }
+});
+
+test('Each detailed topic has a single location and shared software terms stay in the catalogue', async({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('/solutions/business-management-systems');
+  await expect(page.locator('#delivery details')).toHaveCount(5);
+  await expect(page.locator('#industry-summary')).toHaveCount(0);
+  const titles = new Set<string>();
+  for(const slug of ['real-estate','trading-distribution']) {
+    await page.goto('/systems/'+slug);
+    await expect(page.locator('#detail a[href$="#delivery"]')).toBeVisible();
+    await expect(page.getByText('Who can see what?')).toHaveCount(0);
+    titles.add(await page.locator('#workflow h2').innerText());
+  }
+  expect(titles.size).toBe(2);
+  await page.goto('/about');
+  await expect(page.locator('.atlas')).toHaveCount(0);
+  await page.goto('/case-studies');
+  await expect(page.locator('.case-strip')).toHaveCount(0);
+  await expect(page.locator('#stories dl')).toBeVisible();
+});

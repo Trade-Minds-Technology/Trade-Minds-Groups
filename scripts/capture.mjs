@@ -35,7 +35,7 @@ const record = async () => {
   // 1: home -> Recruit -> preselected hiring enquiry
   await scrollTo('#divisions');
   for (const name of ['Brand Build', 'Recruit']) { await page.getByRole('button', { name, exact: true }).click(); await pause(); }
-  await page.getByRole('link', { name: 'Explore Recruit' }).click(); await pause(1600);
+  await page.getByRole('link', { name: 'Explore division: Recruit' }).click(); await pause(1600);
   await scrollTo('#framework');
   await page.getByRole('link', { name: 'Submit Your Hiring Requirements' }).last().click(); await pause(1800);
   // 2: home -> ONE -> roadmap

@@ -2,95 +2,145 @@
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 
-/** Reveals blocks that start below the fold, and moves focus to the page after client navigation. */
-export function Motion() {
-  const path = usePathname();
-  const previous = useRef(path);
-  // The page can be used now, so the startup loader need not wait for every photograph.
-  useEffect(() => { dispatchEvent(new Event('tmg:ready')); }, []);
-  useEffect(() => {
-    const scene = document.querySelector<HTMLElement>('[data-inner-hero] [data-scene]');
-    if (!scene) return;
-    const media = matchMedia('(prefers-reduced-motion: no-preference)');
-    let frame = 0, x = 0, y = 0, toX = 0, toY = 0;
-    const paint = () => {
-      frame = 0;
-      if (!media.matches) { scene.removeAttribute('style'); return; }
-      const bounds = scene.getBoundingClientRect();
-      if (bounds.bottom < 0) return;
-      const compact = innerWidth < 900;
-      const progress = Math.min(1, Math.max(0, scrollY / Math.max(1, bounds.height))) * (compact ? .52 : 1);
-      x += (toX - x) * .115; y += (toY - y) * .115;
+const clamp = (n: number) => Math.max(0, Math.min(1, n));
+
+/** Read only visible scenes. One animation frame handles both scroll and pointer motion. */
+function trackScenes() {
+  const scene = document.querySelector<HTMLElement>('[data-inner-hero] [data-scene], [data-inner-hero="document"]');
+  const tracks = document.querySelectorAll<HTMLElement>('[data-sequence], [data-closing]');
+  if (!scene && !tracks.length) return;
+  let frame = 0, x = 0, y = 0, toX = 0, toY = 0;
+  const visible = new Set<HTMLElement>();
+  const paint = () => {
+    frame = 0;
+    const bounds = scene?.getBoundingClientRect();
+    const rows = Array.from(visible, el => ({ el, rect: el.getBoundingClientRect() }));
+    const compact = innerWidth < 900;
+    const height = innerHeight;
+    if (scene && bounds && bounds.bottom >= 0) {
+      const progress = clamp(scrollY / Math.max(1, bounds.height)) * (compact ? .52 : 1);
+      x += (toX - x) * .115;
+      y += (toY - y) * .115;
       scene.style.setProperty('--dx', x.toFixed(2) + 'px');
       scene.style.setProperty('--dy', y.toFixed(2) + 'px');
       scene.style.setProperty('--angle', (-18 * progress).toFixed(2) + 'deg');
       scene.style.setProperty('--lift', (-32 * progress).toFixed(1) + 'px');
       scene.style.setProperty('--photo-scale', (1 + .052 * progress).toFixed(4));
       if (Math.abs(x - toX) + Math.abs(y - toY) > .06) request();
-    };
-    const request = () => { frame ||= requestAnimationFrame(paint); };
-    const move = (event: PointerEvent) => {
-      if (event.pointerType !== 'mouse' || innerWidth < 900 || !media.matches) return;
-      toX = (event.clientX / innerWidth - .5) * 24;
-      toY = (event.clientY / innerHeight - .5) * 17;
-      request();
-    };
-    const reset = () => { toX = toY = 0; request(); };
-    media.addEventListener('change', reset);
-    addEventListener('scroll', request, { passive: true });
-    addEventListener('resize', reset);
-    addEventListener('pointermove', move, { passive: true });
-    document.addEventListener('pointerleave', reset);
+    }
+    for (const { el, rect } of rows) {
+      if (el.hasAttribute('data-sequence')) {
+        const progress = clamp((height * .92 - rect.top) / Math.max(1, rect.height + height * .12));
+        el.style.setProperty('--journey', progress.toFixed(4));
+      } else {
+        const offset = clamp((height - rect.top) / (height + rect.height)) - .5;
+        el.style.setProperty('--wave-y', (offset * (compact ? 22 : 42)).toFixed(2) + 'px');
+        el.style.setProperty('--mark-y', (offset * -38).toFixed(2) + 'px');
+        el.style.setProperty('--wave-angle', (offset * 28).toFixed(2) + 'deg');
+      }
+    }
+  };
+  const request = () => { frame ||= requestAnimationFrame(paint); };
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const el = entry.target as HTMLElement;
+      if (entry.isIntersecting) visible.add(el);
+      else visible.delete(el);
+    }
     request();
-    return () => {
-      cancelAnimationFrame(frame);
-      media.removeEventListener('change', reset);
-      removeEventListener('scroll', request);
-      removeEventListener('resize', reset);
-      removeEventListener('pointermove', move);
-      document.removeEventListener('pointerleave', reset);
-      scene.removeAttribute('style');
-    };
-  }, [path]);
+  }, { rootMargin: '120px' });
+  tracks.forEach(el => observer.observe(el));
+  const move = (event: PointerEvent) => {
+    if (!scene || event.pointerType !== 'mouse' || innerWidth < 900 || scrollY > innerHeight) return;
+    toX = (event.clientX / innerWidth - .5) * 24;
+    toY = (event.clientY / innerHeight - .5) * 17;
+    request();
+  };
+  const reset = () => { toX = toY = 0; request(); };
+  addEventListener('scroll', request, { passive: true });
+  addEventListener('resize', reset);
+  addEventListener('pointermove', move, { passive: true });
+  document.addEventListener('pointerleave', reset);
+  request();
+  return () => {
+    observer.disconnect();
+    cancelAnimationFrame(frame);
+    removeEventListener('scroll', request);
+    removeEventListener('resize', reset);
+    removeEventListener('pointermove', move);
+    document.removeEventListener('pointerleave', reset);
+    for (const key of ['--dx', '--dy', '--angle', '--lift', '--photo-scale']) scene?.style.removeProperty(key);
+    tracks.forEach(el => {
+      for (const key of ['--journey', '--wave-y', '--mark-y', '--wave-angle']) el.style.removeProperty(key);
+    });
+  };
+}
+
+function revealBlocks() {
+  const reveal = (el: Element) => { el.classList.remove('pre'); io.unobserve(el); };
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting || entry.boundingClientRect.top < 0) reveal(entry.target);
+    });
+  }, { rootMargin: '0px 0px 36px' });
+  const groups = document.querySelectorAll<HTMLElement>('[data-chapter] > .wrap > *, [data-chapter] ol > li, [data-chapter] ul > li, [data-chapter] dl > div, [data-resources] > li');
+  groups.forEach(el => {
+    if (el.matches('ol, ul, dl') || el.closest('details, [hidden], [role="group"], [data-reveal="example"]')) return;
+    el.dataset.reveal ||= el.matches('li, dl > div') ? 'step' : 'body';
+  });
+  // Use the innermost blocks, so no item waits on a second, invisible container.
+  const blocks = Array.from(document.querySelectorAll('[data-reveal]'));
+  const below = blocks.filter(el => !el.querySelector('[data-reveal]') &&
+    !el.closest('details:not([open]) > :not(summary), [hidden]') &&
+    el.getBoundingClientRect().top >= innerHeight);
+  below.forEach(el => { el.classList.add('pre'); io.observe(el); });
+  const focus = (e: Event) => {
+    if (!(e.target instanceof Element)) return;
+    const el = e.target.closest('[data-reveal].pre');
+    if (el) reveal(el);
+  };
+  const show = () => { io.disconnect(); below.forEach(el => el.classList.remove('pre')); };
+  addEventListener('beforeprint', show);
+  document.addEventListener('focusin', focus);
+  return () => {
+    show();
+    removeEventListener('beforeprint', show);
+    document.removeEventListener('focusin', focus);
+  };
+}
+
+export function Motion() {
+  const path = usePathname();
+  const previous = useRef(path);
+  useEffect(() => { dispatchEvent(new Event('tmg:ready')); }, []);
+  // A plain # link adds a history entry the router does not know, and Back would then show the wrong page.
+  // Give that entry the state of the page it belongs to.
+  useEffect(() => {
+    let state = history.state;
+    const before = () => { if (history.state?.__NA) state = history.state; };
+    const after = () => { if (!history.state && state) history.replaceState(state, ''); };
+    document.addEventListener('click', before, true);
+    addEventListener('hashchange', after);
+    return () => { document.removeEventListener('click', before, true); removeEventListener('hashchange', after); };
+  }, []);
   useEffect(() => {
     if (previous.current !== path) {
       previous.current = path;
       if (!location.hash) document.getElementById('main')?.focus({ preventScroll: true });
     }
+    if (!('IntersectionObserver' in window)) return;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    if (reduced.matches || !('IntersectionObserver' in window)) return;
-    // Leave the first viewport visible. Each later block has a single entrance,
-    // including items in long lists, without changing the native scroll position.
-    const reveal = (el: Element) => { el.classList.remove('pre'); io.unobserve(el); };
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting || entry.boundingClientRect.top < 0) reveal(entry.target);
-      });
-    }, { rootMargin: '0px 0px -24px' });
-    const groups = document.querySelectorAll<HTMLElement>('[data-chapter] > .wrap > :not([data-reveal]), [data-chapter] ol > li, [data-chapter] ul > li, [data-chapter] dl > div, [data-resources] > li');
-    groups.forEach((el, i) => {
-      if (el.matches('ol, ul, dl') || el.closest('details, [hidden], [role="group"]')) return;
-      el.dataset.reveal ||= el.matches('li,dt,dl > div') ? 'step' : 'body';
-      if (el.dataset.reveal === 'step') el.style.setProperty('--delay', (i % 3) * 68 + 'ms');
-    });
-    const blocks = Array.from(document.querySelectorAll('[data-reveal]'));
-    const below = blocks.filter(el => el.getBoundingClientRect().top >= innerHeight);
-    below.forEach(el => { el.classList.add('pre'); io.observe(el); });
-    const focus = (e: Event) => {
-      if (!(e.target instanceof Element)) return;
-      const el = e.target.closest('[data-reveal].pre');
-      if (el) reveal(el);
+    let stop: (() => void) | undefined;
+    const sync = () => {
+      stop?.();
+      if (reduced.matches) { stop = undefined; return; }
+      const stopScenes = trackScenes();
+      const stopBlocks = revealBlocks();
+      stop = () => { stopScenes?.(); stopBlocks(); };
     };
-    const show = () => { io.disconnect(); below.forEach(el => el.classList.remove('pre')); };
-    addEventListener('beforeprint', show);
-    document.addEventListener('focusin', focus);
-    reduced.addEventListener('change', show);
-    return () => {
-      show();
-      removeEventListener('beforeprint', show);
-      document.removeEventListener('focusin', focus);
-      reduced.removeEventListener('change', show);
-    };
+    sync();
+    reduced.addEventListener('change', sync);
+    return () => { stop?.(); reduced.removeEventListener('change', sync); };
   }, [path]);
   return null;
 }

@@ -1,3 +1,4 @@
+import { DesignMotion } from '@/components/DesignMotion';
 import type { Metadata } from 'next';
 import { Band, Cta, PageHero } from '@/components/ui';
 import { Worksheets } from '@/components/Resources';
@@ -10,8 +11,13 @@ export default function Insights() {
   gate(19);
   return (
     <>
-      <PageHero image="resources" crumbs={[['Insights']]} label="Insights and resources" title="Tools that give you an answer first." lede="Calculators and checklists for owners. Results appear immediately; contact details are never required." />
-      <div id="library" className="wrap section"><ToolLibrary /><Worksheets /><p className="note" style={{ marginTop: 22 }}>Articles will appear here with an author, date and references once approved.</p></div>
+      <DesignMotion/>
+      <PageHero image="resources" crumbs={[['Insights']]} label="Insights and resources" title="Business growth tools and templates." lede="Calculators and checklists for owners. See your results immediately without entering contact details." />
+      <div id="library" className="wrap section">
+        <h2 style={{marginBottom:'.7em'}}>Choose a <em>growth tool.</em></h2>
+        <ToolLibrary />
+        <Worksheets />
+      </div>
       <Band title="Want the wider picture?" text="Review twelve areas of the business."><Cta href="/assessment">Start the self-review</Cta></Band>
     </>
   );

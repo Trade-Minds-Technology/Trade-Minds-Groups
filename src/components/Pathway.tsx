@@ -5,10 +5,10 @@ import { Icon } from './Icon';
 import type { Pathway as Model } from '@/content/paths';
 import s from './Pathway.module.css';
 
-export function Pathway({ model }: { model: Model }) {
+export function Pathway({ model, variant }: { model: Model; variant: string }) {
   const [index, choose] = useState(0);
   const [stage, detail] = model.steps[index];
-  return <div className={s.path} data-reveal="path">
+  return <div className={s.path} data-reveal="path" data-division-model={variant}>
     <h3>{model.name}</h3>
     <div className={s.steps} role="group" aria-label={model.name}
       onKeyDown={e => {

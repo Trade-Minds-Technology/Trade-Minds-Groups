@@ -39,7 +39,7 @@ export function Worksheets() {
   const [selected, setSelected] = useState(0);
   const [drafts, setDrafts] = useState<Record<string,string>>({});
   const sheet = worksheets[selected];
-  return <section className={s.panel} id="worksheets" style={{marginTop:32}} data-reveal>
+  return <section className={s.panel} id="worksheets" style={{marginTop:32}} data-reveal="form">
     <p className="label">Planning resources</p>
     <h2>Turn a priority into a plan.</h2>
     <div className={s.filters} role="group" aria-label="Choose a worksheet">{worksheets.map((x,i) => <button type="button" key={x.name} aria-pressed={selected===i} onClick={()=>setSelected(i)}>{x.name}</button>)}</div>

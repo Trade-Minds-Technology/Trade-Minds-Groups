@@ -15,3 +15,21 @@
 @media (prefers-reduced-motion:no-preference) { .step { animation: change .45s var(--ease); } }
 @keyframes change { from {opacity:.3; translate: 0 12px;} }
 @media(max-width:740px){ .content { grid-template-columns:1fr;gap:1em; } .steps button { padding:.4em .85em; font-size:13px; } }
+
+.path[data-division-model="brand-build"] { background:linear-gradient(125deg,#391376,#6223ae); }
+.path[data-division-model="brand-build"] .steps button { border-radius:12px; flex:1 0 7em; }
+.path[data-division-model="technologies"] { background:linear-gradient(100deg,#081637,#133e61); }
+.path[data-division-model="technologies"] .steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr)); }
+.path[data-division-model="technologies"] .steps button { border-radius:8px; min-height:60px; }
+.path[data-division-model="skill-build"] { background:radial-gradient(circle at 90% 5%,#62459f,transparent 55%),#211958; }
+.path[data-division-model="skill-build"] .steps { counter-reset:phase; }
+.path[data-division-model="skill-build"] .steps button { counter-increment:phase; border-radius:0; border-width:0 0 3px; }
+.path[data-division-model="skill-build"] .steps button::before { content:counter(phase, decimal-leading-zero) "  "; font-weight:700; }
+@media(min-width:850px) {
+  .path[data-division-model="recruit"] { display:grid; grid-template-columns:minmax(200px,1fr) 2fr; column-gap:5%; }
+  .path[data-division-model="recruit"] h3 { grid-column:1/-1; }
+  .path[data-division-model="recruit"] .steps { flex-direction:column; }
+  .path[data-division-model="recruit"] .steps button { border-radius:0 20px 20px 0; text-align:left; }
+  .path[data-division-model="recruit"] .rail { display:none; }
+  .path[data-division-model="recruit"] .content { grid-template-columns:1fr; align-content:center; }
+}

@@ -43,7 +43,7 @@ try {
     }
     assert.ok(fractions.every((v,i) => !i || v >= fractions[i-1]) && fractions[0] < .5 && fractions.at(-1) === 1);
     const revealed = [];
-    for (const selector of ['#one', '#systems', '#next-step', 'footer']) {
+    for (const selector of ['#one', '#industries', '#insights', '#faq', '#next-step', 'footer']) {
       await page.locator(selector).evaluate(el => el.scrollIntoView({block:'center', behavior:'instant'}));
       await page.waitForFunction(sel => ![...document.querySelector(sel).querySelectorAll('.pre, [data-waiting]')].some(el => el.getClientRects().length && el.getBoundingClientRect().top < innerHeight - 24), selector);
       assert.equal((await state()).overflow, 0);
@@ -54,9 +54,9 @@ try {
     assert.equal(back.opacity, 0);
     await page.emulateMedia({ reducedMotion:'reduce' });
     await go(450);
-    assert.equal(await page.locator('#home').evaluate(el=>el.style.getPropertyValue('--lift')), '');
+    assert.equal(await page.locator('[data-hero-stage]').evaluate(el=>el.style.getPropertyValue('--lift')), '');
     const photos = new Set();
-    for (const route of ['/', '/divisions/sales-growth-mentoring', '/divisions/brand-build', '/divisions/recruit', '/divisions/skill-build', '/divisions/technologies', '/solutions/business-management-systems', '/systems/real-estate', '/systems/trading-distribution', '/about', '/solutions/trade-minds-one', '/insights', '/assessment', '/case-studies', '/contact', '/founder-story']) {
+    for (const route of ['/', '/divisions/sales-growth-mentoring', '/divisions/brand-build', '/divisions/recruit', '/divisions/skill-build', '/divisions/technologies', '/solutions/business-management-systems', '/systems/real-estate', '/systems/trading-distribution', '/about', '/solutions/trade-minds-one', '/insights', '/assessment', '/case-studies', '/contact', '/careers', '/founder-story']) {
       await page.goto(base + route);
       const names = await page.locator('img[src^="/photos/"]').evaluateAll(images => Promise.all(images.map(async image => {
         image.loading = 'eager';

@@ -1,7 +1,7 @@
 /* One wide photograph; the choices sit on it and the summary floats as a card. */
 .layout { position: relative; isolation: isolate; display: grid; align-items: end; min-height: clamp(470px, 41vw, 760px); padding: clamp(18px, 2vw, 40px); border-radius: clamp(26px, 2.6vw, 50px); overflow: hidden; background: var(--midnight); }
 .photo { position: absolute; inset: 0; z-index: -1; margin: 0; overflow: hidden; }
-.photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #0b103066, #0b103000 60%), linear-gradient(#0b103000 45%, #0b1030b8); }
+.photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#0b103000 45%, #0b1030b8); }
 .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; scale: 1.09; transition: opacity .62s, scale 1.12s var(--ease); }
 .photo img[src*="tn-realestate"] { object-position: 50% 74%; }
 .photo img[data-shot="on"] { opacity: 1; scale: 1; }
@@ -11,6 +11,7 @@
 .choices button img { width: 100%; aspect-ratio: 2.1; object-fit: cover; border-radius: .8em; }
 .choices button:hover { translate: 0 -5px; }
 .choices button[aria-pressed="true"] { border-color: #fff; background: #fff; color: var(--indigo); }
+@media (min-width: 681px) { .choices button:focus-visible { outline-color: #fff; box-shadow: 0 0 0 9px var(--violet); } }
 .summary { grid-column: 1; grid-row: 1; padding: clamp(20px, 2vw, 38px); border-radius: clamp(20px, 1.8vw, 34px); background: #fff; box-shadow: 0 30px 60px -30px #050a2acc; }
 .summary h3 { margin-bottom: .55em; font-size: clamp(23px, 1.95vw, 38px); }
 .summary p { max-width: 35em; margin: 0 0 .5em; }

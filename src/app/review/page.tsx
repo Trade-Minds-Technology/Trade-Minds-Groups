@@ -1,8 +1,8 @@
+import homeSections from '../../../content/home-sections.json';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import inventory from '@content/site-map.json';
-import { sections } from '@/content/design-index';
 import { coverage } from '@/content/master-review';
 import { ReviewDesk } from '@/components/ReviewDesk';
 import { PageHero, Section, Ticks, Disclosure } from '@/components/ui';
@@ -20,17 +20,17 @@ export default function Review() {
   return (
     <>
       <PageHero crumbs={[['Review status']]} label="Private · for CEO review" title="What is ready and what needs approval." lede="Public mode hides every item that is not ready, and this page." />
-      <nav className={s.toc} aria-label="Review sections"><ul className="wrap">{[['master','Master V2'],['topics','20 topics'],['routes','20 records'],['products','Product drafts'],['drafts','Case review'],['operations','CMS and CRM'],['approvals','Approvals']].map(([id,name])=><li key={id}><a href={'#'+id}>{name}</a></li>)}</ul></nav>
+      <nav className={s.toc} aria-label="Review sections"><ul className="wrap">{[['master','Master V2'],['topics','20 topics'],['routes','21 records'],['products','Product drafts'],['drafts','Case review'],['operations','CMS and CRM'],['approvals','Approvals']].map(([id,name])=><li key={id}><a href={'#'+id}>{name}</a></li>)}</ul></nav>
       <Section id="master" label="Architecture Master V2" title="Find each requirement." intro="All 43 document pages are mapped below. Each entry identifies the work or review needed. A mapped requirement can still be awaiting approval.">
         <div className={s.table} tabIndex={0} role="region" aria-label="Architecture Master coverage">
         <table><thead><tr><th scope="col">PDF</th><th scope="col">Open</th><th scope="col">Coverage and limits</th></tr></thead>
           <tbody>{coverage.map(([first,last,name,href,note])=><tr key={first}><th scope="row">{first}{first!==last && '–'+last}</th><td><Link href={href}>{name}</Link></td><td>{note}</td></tr>)}</tbody>
         </table></div>
       </Section>
-      <Section id="topics" title="Where the 20 homepage topics live." tint>
+      <Section id="topics" title="Where the 20 master topics live." tint>
         <ol className={s.cards}>{inventory.sectionDestinations.map(item => {
           const record = repository.byId(item.pageId)!;
-          return <li key={item.section}><small>Topic {item.section} · PDF {item.masterPage}</small><h3><Link href={record.path + (item.fragment ? '#' + item.fragment : '')}>{item.name}</Link></h3><p>{record.title}</p><Link className="link" href={'/#'+sections[item.section - 1][0]}>View on homepage</Link></li>;
+          return <li key={item.section}><small>Topic {item.section} · PDF {item.masterPage}</small><h3><Link href={record.path + (item.fragment ? '#' + item.fragment : '')}>{item.name}</Link></h3><p>{record.title}</p>{homeSections.order.includes(inventory.homepage[item.section-1].id) && record.path!=='/' && <Link className="link" href={'/#'+inventory.homepage[item.section-1].id}>View on homepage</Link>}</li>;
         })}</ol>
       </Section>
       <Section id="routes" title="Content records">
@@ -66,7 +66,7 @@ export default function Review() {
         </Disclosure>
       </Section>
       <Section id="approvals" title="Approvals needed">
-        <Ticks columns plain items={['Founder sign-off on copy, vision, mission and values', 'Founder biography, portrait and video', 'Track-record figures with evidence', 'Case-study evidence and client permission', `Assessment rubric ${assessment.version} (no score is shown until approved)`, 'Names and readiness of products 3–6', 'Module lists and screenshots for the two named systems', 'Verified email, phone, address, social links and domain', 'Privacy notice, terms and consent wording', 'CRM endpoint, owners and response times', 'Released photography to replace stock']} />
+        <Ticks columns plain items={['Founder sign-off on copy, vision, mission and values', 'Founder biography, portrait and video', 'Track-record figures with evidence', 'Case-study evidence and client permission', `Assessment rubric ${assessment.version} (no score is shown until approved)`, 'Names and readiness of products 3–6', 'Module lists and screenshots for the two named systems', 'Email, social channels and domain hosting', 'Privacy notice, terms and consent wording', 'CRM endpoint, owners and response times', 'Released photography to replace stock']} />
       </Section>
     </>
   );

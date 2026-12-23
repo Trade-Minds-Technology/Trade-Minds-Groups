@@ -112,7 +112,7 @@ export function DivisionFan({ cards, label, title }: { cards: Card[]; label: str
                 <div className={s.face}>
                   {front && <span className={s.brand}><img src="/brand/trade-minds.webp" alt="" width={180} height={161} loading="lazy" />Trade Minds Groups</span>}
                   <strong>{c.name}</strong>
-                  {front && <><small>{c.tagline}</small><Link href={`/divisions/${c.slug}`} aria-label={`Explore ${c.name}`} draggable={false}>Explore division<Icon name="diagonal" /></Link></>}
+                  {front && <><small>{c.tagline}</small><Link href={`/divisions/${c.slug}`} aria-label={`Explore division: ${c.name}`} draggable={false}>Explore division<Icon name="diagonal" /></Link></>}
                 </div>
               </div>
             );

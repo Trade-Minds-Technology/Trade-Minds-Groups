@@ -1,3 +1,4 @@
+import { serviceErrors } from './serviceFields.ts';
 // Server-side validation, routing and CRM hand-over for enquiries.
 import type { Service } from '../content/services';
 
@@ -20,21 +21,7 @@ export function validate(body: unknown, services: Service[]): { ok: true; lead: 
   if (text('phone') && (!/^\+?[0-9 ()-]{7,22}$/.test(text('phone')) || !/^\d{7,15}$/.test(text('phone').replace(/\D/g, '')))) errors.phone = 'Use digits with the country code, for example +44 20 7946 0000.';
   if (input.privacy !== true) errors.privacy = 'Confirm that your details may be used to answer this enquiry.';
   if (text('contactMethod') === 'Phone' && !text('phone')) errors.phone = 'Add a phone number, or choose email.';
-  for (const field of service?.fields ?? []) {
-    const value = text(field.name);
-    if (!value) continue;
-    if (field.options && !field.options.includes(value)) errors[field.name] = 'Choose one of the listed options.';
-    if (field.type === 'number') {
-      const min = field.name === 'salesTeam' ? 0 : 1;
-      if (!/^\d+$/.test(value) || !Number.isSafeInteger(Number(value)) || Number(value) < min)
-        errors[field.name] = 'Enter a whole number of ' + min + ' or more.';
-    }
-    if (field.type === 'url') {
-      const url = URL.parse(value.startsWith('www.') ? 'https://' + value : value);
-      if (!url || !['https:', 'http:'].includes(url.protocol))
-        errors[field.name] = 'Use a full web address, for example https://example.com.';
-    }
-  }
+  if (service) Object.assign(errors,serviceErrors(service,text));
   if (text('contactMethod') && !['Email', 'Phone'].includes(text('contactMethod'))) errors.contactMethod = 'Choose email or phone.';
   const names = [...COMMON, ...(service?.fields.map((f) => f.name) ?? [])];
   for (const k of names) if (text(k).length > 1000) errors[k] = 'Keep this under 1,000 characters.';

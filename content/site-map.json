@@ -4,13 +4,64 @@
   "locale": "en-GB",
   "homepage": [
     {
-      "title": "Hero",
+      "title": "Introduction",
       "id": "home",
       "sourceSections": [
         1
       ],
       "links": [
+        4,
         5,
+        11
+      ]
+    },
+    {
+      "title": "In numbers",
+      "id": "experience",
+      "sourceSections": [
+        2
+      ],
+      "links": [
+        3
+      ]
+    },
+    {
+      "title": "Our founding belief",
+      "id": "belief",
+      "sourceSections": [
+        3
+      ],
+      "links": [
+        2
+      ]
+    },
+    {
+      "title": "Six fundamental outcomes",
+      "id": "outcomes",
+      "sourceSections": [
+        4
+      ],
+      "links": [
+        2
+      ]
+    },
+    {
+      "title": "Business reality",
+      "id": "reality",
+      "sourceSections": [
+        5
+      ],
+      "links": [
+        4
+      ]
+    },
+    {
+      "title": "The hidden growth killer",
+      "id": "connection",
+      "sourceSections": [
+        6
+      ],
+      "links": [
         4
       ]
     },
@@ -32,19 +83,27 @@
       "title": "Trade Minds ONE",
       "id": "one",
       "sourceSections": [
-        8,
-        11,
-        17
+        8
       ],
       "links": [
-        4
+        4,
+        5
       ]
     },
     {
-      "title": "Systems and industries",
+      "title": "Technology product showcase",
       "id": "systems",
       "sourceSections": [
-        9,
+        9
+      ],
+      "links": [
+        11
+      ]
+    },
+    {
+      "title": "Industries",
+      "id": "industries",
+      "sourceSections": [
         10
       ],
       "links": [
@@ -54,17 +113,105 @@
       ]
     },
     {
-      "title": "Next step",
-      "id": "next-step",
+      "title": "Implementation methodology",
+      "id": "method",
       "sourceSections": [
-        14,
-        18,
+        11
+      ],
+      "links": [
+        4
+      ]
+    },
+    {
+      "title": "Client transformation stories",
+      "id": "stories",
+      "sourceSections": [
+        12
+      ],
+      "links": [
+        18
+      ]
+    },
+    {
+      "title": "Founder and our story",
+      "id": "founder",
+      "sourceSections": [
+        13
+      ],
+      "links": [
+        3
+      ]
+    },
+    {
+      "title": "Tools and resources",
+      "id": "insights",
+      "sourceSections": [
+        14
+      ],
+      "links": [
+        19,
+        5
+      ]
+    },
+    {
+      "title": "The cost of staying stuck",
+      "id": "cost",
+      "sourceSections": [
+        15
+      ],
+      "links": [
+        19
+      ]
+    },
+    {
+      "title": "Vendor model vs system model",
+      "id": "compare",
+      "sourceSections": [
+        16
+      ],
+      "links": [
+        4
+      ]
+    },
+    {
+      "title": "First 90 days and 12-month journey",
+      "id": "roadmap",
+      "sourceSections": [
+        17
+      ],
+      "links": [
+        4
+      ]
+    },
+    {
+      "title": "Interactive lead magnets",
+      "id": "tools",
+      "sourceSections": [
+        18
+      ],
+      "links": [
+        5
+      ]
+    },
+    {
+      "title": "Questions",
+      "id": "faq",
+      "sourceSections": [
+        19
+      ],
+      "links": [
+        20
+      ]
+    },
+    {
+      "title": "Contact",
+      "id": "contact",
+      "sourceSections": [
         20
       ],
       "links": [
-        5,
-        19,
-        20
+        20,
+        5
       ]
     }
   ],
@@ -318,6 +465,15 @@
       "purpose": "Accept service and product context, collect relevant details, and explain the actual submission status.",
       "next": null,
       "stage": "preview"
+    },
+    {
+      "id": 21,
+      "title": "Careers",
+      "path": "/careers",
+      "masterPages": [],
+      "purpose": "Explore the five teams and ask about career opportunities at Trade Minds Groups.",
+      "next": "/contact",
+      "stage": "preview"
     }
   ],
   "sectionDestinations": [
@@ -337,7 +493,7 @@
     {
       "section": 3,
       "name": "Our founding belief",
-      "pageId": 2,
+      "pageId": 1,
       "fragment": "belief",
       "masterPage": 5
     },
@@ -358,8 +514,8 @@
     {
       "section": 6,
       "name": "The hidden growth killer",
-      "pageId": 4,
-      "fragment": "coordination",
+      "pageId": 3,
+      "fragment": "connection",
       "masterPage": 6
     },
     {
@@ -386,7 +542,7 @@
     {
       "section": 10,
       "name": "Industries we serve",
-      "pageId": 11,
+      "pageId": 1,
       "fragment": "industries",
       "masterPage": 6
     },
@@ -401,19 +557,22 @@
       "section": 12,
       "name": "Client transformation stories",
       "pageId": 18,
-      "masterPage": 7
+      "masterPage": 7,
+      "fragment": "stories"
     },
     {
       "section": 13,
       "name": "Founder and our story",
       "pageId": 3,
-      "masterPage": 7
+      "masterPage": 7,
+      "fragment": "founder"
     },
     {
       "section": 14,
       "name": "Business insights and growth tools",
       "pageId": 19,
-      "masterPage": 7
+      "masterPage": 7,
+      "fragment": "insights"
     },
     {
       "section": 15,
@@ -426,7 +585,7 @@
       "section": 16,
       "name": "Vendor model vs system model",
       "pageId": 4,
-      "fragment": "comparison",
+      "fragment": "differences",
       "masterPage": 8
     },
     {
@@ -445,7 +604,7 @@
     {
       "section": 19,
       "name": "Frequently asked questions",
-      "pageId": 4,
+      "pageId": 1,
       "fragment": "faq",
       "masterPage": 8
     },

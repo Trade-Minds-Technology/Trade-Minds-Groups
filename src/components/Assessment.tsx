@@ -27,6 +27,7 @@ export function Assessment() {
 function Flow({ live }: { live: boolean }) {
   const [draft, setDraft] = useState(() => (live ? stored() : empty()));
   const [error, setError] = useState('');
+  const [asking, setAsking] = useState(false);
   const head = useRef<HTMLDivElement>(null);
   const moved = useRef(false);
 
@@ -40,10 +41,17 @@ function Flow({ live }: { live: boolean }) {
     // the first entry is recorded once; later steps push their own
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  useEffect(() => { if (moved.current) head.current?.focus(); }, [draft.step]);
+  useEffect(() => {
+    if (!moved.current) return;
+    head.current?.focus({ preventScroll: true });
+    // two frames later the new step has its height; keep its question on screen
+    let second = 0;
+    const first = requestAnimationFrame(() => { second = requestAnimationFrame(() => head.current?.scrollIntoView({ block: 'nearest', behavior: 'instant' })); });
+    return () => { cancelAnimationFrame(first); cancelAnimationFrame(second); };
+  }, [draft.step]);
 
   const go = (step: number) => {
-    moved.current = true; setError('');
+    moved.current = true; setError(''); setAsking(false);
     history.pushState({ ...history.state, review: step }, '');
     setDraft((d) => ({ ...d, step }));
   };
@@ -53,7 +61,15 @@ function Flow({ live }: { live: boolean }) {
     if (step >= 1 && step <= total && answers[step - 1] === null) { setError('Choose the answer that is closest, then continue.'); return; }
     go(step + 1);
   };
-  const reset = () => { setDraft(empty()); moved.current = true; setError(''); history.pushState({ ...history.state, review: 0 }, ''); };
+  // answers cannot be brought back, so the first press asks and the second clears them
+  const reset = (e: React.MouseEvent<HTMLButtonElement>) => {
+    if (e.detail > 1) return;
+    // Safari does not focus a pressed button; without focus, moving away would not take the question back
+    if (!asking && answers.some((a) => a !== null)) { e.currentTarget.focus(); setAsking(true); return; }
+    setAsking(false); setDraft(empty()); moved.current = true; setError('');
+    history.pushState({ ...history.state, review: 0 }, '');
+  };
+  const again = asking ? 'Clear my answers?' : 'Start again';
 
   if (step > total) {
     const flagged = assessment.areas.map(([name], i) => ({ name, value: answers[i] ?? 0, i })).filter((a) => answers[a.i] !== null);
@@ -63,9 +79,9 @@ function Flow({ live }: { live: boolean }) {
     return (
       <div className={s.panel}>
         <div ref={head} tabIndex={-1}><h2>Your self-review</h2></div>
-        <p>These are your own answers grouped for discussion. We do not publish a score: the scoring method is still awaiting approval, and only a diagnosis can find causes.</p>
+        <p>These are your own answers grouped for discussion. Use them to decide what to investigate with your team. A detailed diagnosis can help identify the causes.</p>
         {[['Start here: you marked these as weak', weak], ['Worth a closer look', partly], ['Working for you', strong]].map(([title, list]) => (list as typeof flagged).length > 0 && (
-          <section key={title as string} style={{ marginTop: 20 }}><h3>{title as string}</h3><ul>{(list as typeof flagged).map((a) => <li key={a.name}>• {a.name}: <em>{assessment.scale[a.value].toLowerCase()}</em></li>)}</ul></section>
+          <section key={title as string} style={{ marginTop: 20 }}><h3>{title as string}</h3><ul className={s.list}>{(list as typeof flagged).map((a) => <li key={a.name}>{a.name}: <em>{assessment.scale[a.value].toLowerCase()}</em></li>)}</ul></section>
         ))}
         <p className={s.status}>{weak.length ? `Pick one area above, name an owner and agree what "better" looks like in 30 days.` : 'Nothing is marked as weak. Choose the area that would matter most if it improved.'}</p>
         <details className={s.responseChart}>
@@ -75,7 +91,7 @@ function Flow({ live }: { live: boolean }) {
         <div className={s.row}>
           <SaveReport title="Business growth self-review" rows={['Personal reflection · ' + assessment.version, ...Object.values(context).filter(Boolean), ...flagged.map(a=>a.name+' — '+assessment.scale[a.value]), '', 'Take one area to your next review. Set an owner, a deadline and a measure of progress.']} />
           <button type="button" className="btn quiet" onClick={() => go(total)}>Back to the last question</button>
-          <button type="button" className="btn quiet" onClick={reset}>Start again</button>
+          <button type="button" className="btn quiet" onClick={reset} onBlur={() => setAsking(false)}>{again}</button>
           <Link className="btn" href="/contact?service=trade-minds-one&tool=assessment">Book a diagnostic discussion</Link>
         </div>
       </div>
@@ -107,7 +123,7 @@ function Flow({ live }: { live: boolean }) {
       {error && <p className={s.error} id="review-error" role="alert" style={{ marginTop: 12 }}>{error}</p>}
       <div className={s.row}>
         {step > 0 && <button type="button" className="btn quiet" onClick={() => go(step - 1)}>Back</button>}
-        {step > 0 && <button type="button" className="link" style={{ background: 'none', border: 0, color: 'var(--link)' }} onClick={reset}>Start again</button>}
+        {step > 0 && <button type="button" className="link" style={{ background: 'none', border: 0, color: 'var(--link)' }} onClick={reset} onBlur={() => setAsking(false)}>{again}</button>}
         <button type="submit" className="btn">{step === 0 ? 'Start the 12 questions' : step === total ? 'See my guidance' : 'Next'}</button>
       </div>
     </form>

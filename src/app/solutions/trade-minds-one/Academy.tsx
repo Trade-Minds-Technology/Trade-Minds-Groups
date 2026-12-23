@@ -1,7 +1,10 @@
+import { office, officeAddress, directions } from '@/content/company';
+import { Cta } from '@/components/ui';
 import { TrackRecord } from './Explorers';
-import { Artwork, Photos } from './Inline';
+import { Photos } from './Inline';
 import Link from 'next/link';
 import { Icon } from '@/components/Icon';
+import { FounderSignature } from '@/components/FounderSignature';
 import { mode } from '@/lib/site';
 import s from './direct.module.css';
 
@@ -55,7 +58,7 @@ export function CaseStory(){
 export function Experience(){
   return <article className={s.case} data-academy="leadership">
     <h3>Why business owners can trust the direction</h3>
-    <h4>Sam · CEO, Business Coach and Sales Growth Specialist</h4>
+    <FounderSignature variant="light" role="CEO, Business Coach and Sales Growth Specialist" />
     <p>Trade Minds ONE is led by field experience in sales, marketing, recruitment, team building and business implementation for Indian SMEs and MSMEs.</p>
     {mode==='review'&&<>
       <p className={s.notice}>Private review · These are the experience indicators reported by Trade Minds Academy. The figures await verification.</p>
@@ -68,15 +71,15 @@ export function Experience(){
 }
 
 export function AcademyContact(){
-  if(mode!=='review') return null;
-  return <section className={s.contact} id="academy" data-academy="contact" aria-labelledby="academy-heading">
+  return <section className={s.contact} id="academy" aria-labelledby="academy-heading">
     <div>
-      <Artwork name="academy" alt="Trade Minds Academy · Scale your business faster"/>
-      <h3 id="academy-heading">Trade Minds ONE</h3>
-      <p>From stuck to scalable · Tamil Nadu, India</p>
-      <address>+91 81221 76424<br/>www.trademindsacademy.in<br/>No. 40, Periyar Nagar East, Masakalipalayam, Coimbatore - 641015</address>
-      <small>Private review · Academy contact details and QR code await confirmation.</small>
+      <h3 id="academy-heading">Speak to the Trade Minds ONE team.</h3>
+      <address>{office.name}<br/>{officeAddress}</address>
+      <a href={directions} target="_blank" rel="noopener noreferrer">Get directions</a>
     </div>
-    <figure><Artwork name="website" alt="Website QR code supplied by Trade Minds Academy"/><figcaption>Scan website</figcaption></figure>
+    <div className="actions">
+      <a className="btn white" href={office.tel}><Icon name="phone"/>{office.phone}</a>
+      <Cta variant="white" href="/contact?service=trade-minds-one#enquiry">Discuss ONE</Cta>
+    </div>
   </section>;
 }

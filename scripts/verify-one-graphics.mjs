@@ -12,7 +12,7 @@ try{
     p.setDefaultTimeout(8000);
     p.on('pageerror',e=>errors.push(e.message));
     p.on('response',r=>{
-      if(r.status()>=400||(/one-figures/.test(r.url())&&!/\/(website|academy|plant)\.webp$/.test(r.url())))errors.push(r.url());
+      if(r.status()>=400||(/one-figures/.test(r.url())&&!/\/plant\.webp$/.test(r.url())))errors.push(r.url());
     });
     await p.goto(site,{waitUntil:'networkidle'});
     const visit=async el=>{

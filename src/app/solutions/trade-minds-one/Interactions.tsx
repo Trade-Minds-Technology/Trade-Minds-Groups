@@ -36,7 +36,7 @@ export function CapacityExplorer() {
             <article className={s.framework}>
               <div className={s.frameLead}>
                 <span>Capacity 0{i+1}</span>
-                <h3>{card.title}</h3><p>{card.purpose}</p>
+                <h3>{card.title}</h3>
                 <p className={s.sequence}>{card.flow.join(' → ')}</p>
                 <Process index={i}/>
                 <Link className="link" href={'/divisions/'+card.slug}>Explore the division <Icon name="arrow"/></Link>

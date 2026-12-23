@@ -1,10 +1,13 @@
+import { Compare, Method } from '@/components/DesignChapters';
+import { Journey as Quarter } from '@/components/DesignInteractions';
+import { DesignMotion } from '@/components/DesignMotion';
 import type { Metadata } from 'next';
-import { Band, Breadcrumbs, Cta, Disclosure, Photo, Section, Ticks } from '@/components/ui';
+import { Breadcrumbs, Cta, Disclosure, Photo, Section, Ticks } from '@/components/ui';
 import { Icon } from '@/components/Icon';
 import { HealthCheck } from '@/components/HealthCheck';
 import { Roadmap } from '@/components/Roadmap';
 import { method } from '@/content/one';
-import { symptoms, inaction, providerComparison, coverage, providers, frameworks, implementation,
+import { symptoms, inaction, providerComparison, coverage, providers, implementation,
   firstQuarter, fullYear, transformation, questions } from '@/content/one-catalogue';
 import { gate } from '@/lib/gate';
 import { mode } from '@/lib/site';
@@ -15,7 +18,7 @@ import { BusinessReality, ClientFit, Transformation, Delivery, Responsibilities 
 import { Journey } from './Journey';
 import d from './direct.module.css';
 import { CapacityExplorer, CostExample, AssessmentWheel } from './Interactions';
-import shared from '@/components/pages.module.css';
+import plan from './plan.module.css';
 import s from './one.module.css';
 
 export const metadata: Metadata = {
@@ -31,10 +34,15 @@ function Comparison({labels,rows}:{labels:string[];rows:string[][]}) {
   </table></div>;
 }
 function CoverageTable() {
-  const symbols=['—','◐','✓'];
+  // drawn marks, so they look the same on every device
+  const symbols=[
+    <svg key="0" viewBox="0 0 24 24"><path d="M6 12h12"/></svg>,
+    <svg key="1" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 4.5a7.5 7.5 0 0 0 0 15z" fill="currentColor" stroke="none"/></svg>,
+    <svg key="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="M7.6 12.4l3 3 5.8-6.2" stroke="#fff"/></svg>,
+  ];
   const meanings=['Not normally included','Limited or partial','Complete coverage'];
   return <>
-    <p>Five different vendors or one connected growth system? The catalogue compares a typical service scope. Individual providers may offer different services.</p>
+    <p>Five different vendors or one connected growth system? This comparison uses typical service scopes. Individual providers may offer different services.</p>
     <ul className={s.key}>{meanings.map((text,i)=><li key={text}><b aria-hidden="true">{symbols[i]}</b> {text}</li>)}</ul>
     <div className={s.matrix} role="region" tabIndex={0} aria-label="Typical service coverage by provider">
       <table><thead><tr><th scope="col">Business capacity</th>{providers.map(name=><th scope="col" key={name}>{name}</th>)}</tr></thead>
@@ -48,15 +56,17 @@ function CoverageTable() {
 function Hero() {
   return <header id="one-intro" className={s.hero} data-inner-hero="">
     <div className="wrap">
-      <Breadcrumbs items={[[ 'Solutions' ],[ 'Trade Minds ONE' ]]}/>
+      <Breadcrumbs items={[['Trade Minds ONE']]}/>
       <div className={s.heroLayout}>
         <div className={s.copy}>
-          <p className="label">Trade Minds ONE</p>
-          <h1>From stuck<br/><em>to scalable.</em></h1>
+          <p className="label">From stuck to scalable</p>
+          <h1>Trade Minds <em>ONE</em></h1>
           <h2>Profit Acceleration System</h2>
-          <p>One coach. One strategy. Five capacities. One implementation rhythm.</p>
-          <p>Designed for established Indian SMEs and MSMEs, and selected growth-minded entrepreneurs and startups.</p>
-          <div className="actions"><Cta href="/assessment">Start your growth assessment</Cta>
+          <p>One coach brings marketing, sales, hiring, training and technology into a single plan for your business.</p>
+          <p>We find where growth slows down, agree who owns each action and review progress with your team.</p>
+          <div className="actions">
+            <a className="btn" href="#roadmap">See the first 90 days <Icon name="drop"/></a>
+            <Cta href="/assessment" variant="text">Assess your business</Cta>
           </div>
         </div>
         <div className={s.scene} data-scene="one">
@@ -79,112 +89,116 @@ export default function One() {
   gate(4);
   const review = mode==='review';
   return <DirectPage review={review} className={s.page}>
+    <DesignMotion/>
     <Hero/>
 
-    <Section id="business-health" label="The business reality" title={<>Hard work builds your business. <em>Systems help it scale.</em></>}
-      intro="Winning in business is a game of skill, systems and strategy. The next stage requires marketing, sales, team, processes and technology to work together.">
-      <BusinessReality/>
-      <Disclosure id="audience" title="Is Trade Minds ONE right for your business?">
+    <Section id="business-health" label="Who it’s for" title={<>When should you choose <em>ONE?</em></>}>
+      <div className={plan.fit}>
+        <div><h3>Several teams need to work together</h3>
+          <p>ONE suits established small and medium businesses with repeat customers, or startups that have proven demand. An owner needs to lead the changes.</p>
+        </div>
+        <div><h3>Just one priority?</h3>
+          <p>For a single need like hiring a salesperson or setting up a CRM, start with a specialist division.</p>
+          <Cta href="/#divisions" variant="text">Compare the five divisions</Cta>
+        </div>
+      </div>
+      <Disclosure id="audience" icon="target" title="Check the business size, stage and owner commitment">
         <ClientFit/>
         <p className="notice">Idea-stage ventures without customers, commitment or implementation capacity are not suitable for the complete system.</p>
       </Disclosure>
-      <Disclosure id="symptoms" title="Are you working hard but still stuck? Check 15 challenges">
+      <Disclosure id="signals" icon="signal" title="Why growth can stall even when your team works hard">
+        <h3>Hard work builds a business. Systems help it scale.</h3>
+        <BusinessReality/>
+      </Disclosure>
+      <Disclosure id="symptoms" icon="list" title="Check your business against 15 common challenges">
         <p>If five or more of these problems are present, your business may be missing important growth capacities.</p>
         <HealthCheck groups={symptoms} showThreshold/>
       </Disclosure>
     </Section>
 
-    <section id="cost" className={'section '+s.ice} data-chapter="">
-      <div className="wrap">
-        <CostExample/>
-        <Disclosure id="inaction" title="The cost is not only money">
+    <FiveCapacities/>
+    <div className={'wrap '+plan.frameworks}>
+      <Disclosure id="framework-guide" icon="grid" title="Explore the five frameworks and their implementation steps">
+        <CapacityExplorer/>
+      </Disclosure>
+      <Disclosure id="connections" icon="nodes" title="See how one weak link affects the whole business">
+        <Network outcomes/>
+        <p className="note">Select each team in the diagram to see its responsibility and the risk when that connection is missing.</p>
+      </Disclosure>
+    </div>
+
+    <Quarter phases={firstQuarter}/>
+    <div className={'wrap '+plan.support}>
+      <Disclosure id="full-year" icon="steps" title="Follow the complete 12-month roadmap">
+        <div data-figure="year"><Roadmap phases={fullYear} label="Twelve months" chart/></div>
+      </Disclosure>
+      <Disclosure id="method" icon="loop" title="Step through the implementation method">
+        <Method><Journey steps={method} descriptions={implementation}/></Method>
+      </Disclosure>
+      <Disclosure id="responsibilities" icon="people" title="How coaching and on-site support work">
+        <Delivery/>
+      </Disclosure>
+      <Disclosure id="ownership" icon="person" title="See who owns each task"><Responsibilities type="ownership"/></Disclosure>
+      <Disclosure id="outputs" icon="list" title="Review the deliverables and Day 90 checklist">
+        <Responsibilities type="outputs"/>
+        <h3>What must be clear by Day 90</h3>
+        <Ticks items={['The real reasons the business is stuck.','Which capabilities to strengthen first.','Who owns every important action.','Which numbers to review every week and month.','The next six to twelve months of implementation.']}/>
+        <p className="notice">Deliverables, timeline and investment are confirmed after diagnosis and depend on the work you choose.</p>
+      </Disclosure>
+    </div>
+
+    <Section id="transformation" label="Business outcomes" title={<>What could <em>change?</em></>}
+      intro="Compare how each team might work before and after implementation. Actual results depend on your business and the agreed scope.">
+      <Transformation/>
+      <div className={s.details}>
+        <Disclosure id="changes" icon="layers" title="Compare all six changes"><Comparison labels={['Business area','Before','After']} rows={transformation}/></Disclosure>
+        <Disclosure id="cost" icon="coin" title="Calculate the potential cost of delayed improvements">
+          <CostExample/>
+        </Disclosure>
+        <Disclosure id="inaction" icon="clock" title="How delays affect profit, time and ownership">
           <h3>The original scenario</h3><p>At ₹20 lakh annual profit, the flat three-year total is ₹60 lakh. With 20% yearly improvement, the total reaches ₹87.36 lakh and the potential difference is ₹27.36 lakh.</p>
           {review&&<p className="note">The original table prints ₹20 lakh for the three-year flat total. The calculation here includes all three years.</p>}
           <Comparison labels={['Without action','With the right system']} rows={inaction}/>
           <p>Doing nothing is also a decision. The cost may appear as profit you never earn, time you never recover and growth you never achieve.</p>
         </Disclosure>
-      </div>
-    </section>
-
-    <Section id="coordination" label="The hidden growth killer" title={<>Who connects <em>the work?</em></>}>
-      <div className={s.disconnected}>
-        <div>
-          <h3>Disconnected vendors</h3>
-          <p>Different vendors handle marketing, sales, recruitment, training and CRM. There is little coordination between them. Each vendor works only within its own activity. No one person owns the complete business result. When results are weak, one vendor blames another.</p>
-          <p>The business owner pays the cost in time, money and peace of mind. Individual vendors can be strong while nobody owns the connection between all the activities.</p>
-          <strong>You need one connected system to scale the business.</strong>
+        <Disclosure id="coordination" icon="nodes" title="What happens when suppliers work separately?">
+          <div className={s.disconnected}>
+            <div>
+              <h3>Disconnected vendors</h3>
+              <p>Different vendors handle marketing, sales, recruitment, training and CRM. When each works in isolation, nobody owns the handover. A lead can go unanswered even when the campaign did its job.</p>
+              <p>The owner spends time tracing the problem and resolving disagreements. A shared plan makes the next action and its owner visible.</p>
+              <strong>You need one connected system to scale the business.</strong>
+            </div>
+            <Network/>
+          </div>
+        </Disclosure>
+        <div id="comparison" className={plan.differences}>
+          <Disclosure id="differences" icon="layers" title="Vendor model vs system model · 12 differences"><Compare rows={providerComparison}/></Disclosure>
+          <Disclosure id="coverage" icon="grid" title="Compare coverage across five types of provider"><CoverageTable/></Disclosure>
         </div>
-        <Network/>
-      </div>
-      <div id="comparison" className={s.details}>
-        <Disclosure id="differences" title="Vendor model vs system model · 12 differences"><Comparison labels={['Area','Typical vendor model','Trade Minds ONE system model']} rows={providerComparison}/></Disclosure>
-        <Disclosure id="coverage" title="Compare coverage across five types of provider"><CoverageTable/></Disclosure>
+        {review && <Disclosure id="story" icon="trend" title="An anonymised example from the programme"><CaseStory/></Disclosure>}
+        <Disclosure id="experience" icon="person" title="Leadership and experience"><Experience/></Disclosure>
       </div>
     </Section>
-
-    <FiveCapacities/>
-    <CapacityExplorer/>
-
-    <section className={'section '+s.ice} data-chapter="" id="connections"><div className="wrap">
-      <p className="label">One connected system</p><h2>How the five capacities <em>work together.</em></h2>
-      <Network outcomes/>
-      <Disclosure title="What happens when one link is weak?"><ol className={d.catalog}>{frameworks.map(f=><li key={f.name}><b>{f.title}</b><p>{f.role}</p></li>)}</ol><Ticks plain items={[1,2,3,4,0].map(i=>frameworks[i].gap)}/></Disclosure>
-    </div></section>
-
-    <Section id="method" label="Implementation journey" title="How we move from stuck to scalable."
-      intro="We start with the facts. Diagnosis comes before decisions about software, advertising or hiring.">
-      <Journey steps={method} descriptions={implementation}/>
-    </Section>
-
-    <Section id="roadmap" label="The complete engagement" title={<>The first 90 days and <em>the year ahead.</em></>} tint
-      intro="Clarity first. Quick wins next. Capability building begins. The exact sequence changes after diagnosis. Every business needs a different mix of activities at each stage.">
-      <div className={s.timeline}>
-        <div id="first-quarter"><h3>The first 90 days</h3><Roadmap phases={firstQuarter} label="First 90 days"/></div>
-        <div id="full-year" data-figure="year"><h3>A 12-month capability-building journey</h3><Roadmap phases={fullYear} label="Twelve months" chart/></div>
-      </div>
-      <Disclosure title="What must be clear by Day 90">
-        <Ticks items={['The real reasons the business is stuck.','The first capacities to strengthen.','Who owns every important action.','Which numbers to review every week and month.','The next six to twelve months of implementation.']}/>
-      </Disclosure>
-    </Section>
-
-    <Section id="transformation" label="Business transformation" title="What changes after implementation?"
-      intro="These are the intended changes. The results depend on the agreed scope and implementation.">
-      <Transformation/>
-      <div className={s.details}>
-        <Disclosure title="Compare all six changes"><Comparison labels={['Business area','Before','After']} rows={transformation}/></Disclosure>
-        <Disclosure id="story" title="Anonymised transformation story"><CaseStory/></Disclosure>
-        <Disclosure id="experience" title="Leadership and experience"><Experience/></Disclosure>
-      </div>
-    </Section>
-
-    <section className={'section '+s.ice} data-chapter="" id="responsibilities"><div className="wrap">
-      <Delivery/>
-      <Disclosure id="ownership" title="Who is responsible for what?"><Responsibilities type="ownership"/></Disclosure>
-      <Disclosure id="outputs" title="What will the business actually receive?"><Responsibilities type="outputs"/>
-        <p className="notice">Final deliverables, timeline and investment are confirmed after diagnosis and depend on the capacities selected.</p></Disclosure>
-    </div></section>
 
     <section className={'section '+s.assessment} data-chapter="" id="diagnosis"><div className="wrap">
       <AssessmentWheel/>
-      <h3>What you receive</h3><Ticks columns items={['Overall business health score from the full diagnosis','Clear strengths and weak areas','Root causes behind stalled growth','Priority actions for the next stage','Business diagnostic report and growth direction']}/>
+      <Disclosure id="diagnostic-report" icon="list" title="What does the full diagnosis include?">
+        <Ticks columns items={['Overall business health score from the full diagnosis','Clear strengths and weak areas','Root causes behind stalled growth','Priority actions for the next stage','Business diagnostic report and growth direction']}/>
+      </Disclosure>
     </div></section>
 
-    <Section id="faq" label="Frequently asked questions" title="What business owners usually want to know." tint>
+    <Section id="faq" label="Frequently asked questions" title="Questions owners ask." tint>
       {questions.map(([q,a])=><Disclosure key={q} title={q}><p>{a}</p></Disclosure>)}
     </Section>
-    <Section id="next" label="Why Trade Minds Academy" title="Built for field implementation.">
-      <div className={shared.two}>
-        <div><h3>Your one-stop growth partner</h3><p>Trade Minds ONE is built around the realities of Indian SME and MSME owners. It combines coaching, marketing, sales, people, process and technology under one implementation direction.</p>
-          <Ticks items={['Diagnosis before recommendation.','A strategy customised to your business.','Practical support throughout implementation.','One coordination rhythm across all capacities.','Simple numbers, visible ownership and regular reviews.','Capability transfer that reduces permanent dependency.']}/>
-        </div>
-        <div><h3>Your next step</h3><p>Apply for the Trade Minds ONE Business Growth Assessment to identify your present growth stage, critical bottlenecks, missing capacities and the right first implementation priority.</p>
-          <ol className={s.steps}>{['Complete the initial business questionnaire.','Attend the owner-level diagnosis discussion.','Review the findings and priority roadmap.','Choose the right starting point for implementation.'].map((item)=><li key={item}>{item}</li>)}</ol>
-        </div>
-      </div>
+    <Section id="next" label="Your next step" title={<>Start with <em>one conversation.</em></>}
+      intro="Share your priorities with us. Together we’ll decide whether you need one division or the complete programme.">
+      <Disclosure icon="steps" title="What happens after your initial assessment?">
+        <ol className={s.steps}>{['Complete the initial business questionnaire.','Attend the owner-level diagnosis discussion.','Review the findings and priority roadmap.','Choose the right starting point for implementation.'].map(item=><li key={item}>{item}</li>)}</ol>
+        <h3>How we work with owners</h3>
+        <Ticks items={['Diagnosis before recommendation.','A strategy customised to your business.','Practical support throughout implementation.','A shared schedule for coordination and review.','Simple numbers and clear ownership.','Training that helps your team run the system independently.']}/>
+      </Disclosure>
       <AcademyContact/>
     </Section>
-    <Band title="Bring disconnected activities into one connected growth system." text="Start with clarity. Build the right capacities. Move from stuck to scalable.">
-      <Cta href="/assessment">Start your growth assessment</Cta><Cta href="/contact?service=trade-minds-one" variant="quiet">Speak to the team</Cta>
-    </Band>
   </DirectPage>;
 }

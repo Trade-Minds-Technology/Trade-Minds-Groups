@@ -15,7 +15,9 @@ export function Cta({ href, children, variant = 'primary' }: { href: string; chi
 
 export function Photo({ name, sizes, priority = false, className = '' }: { name: PhotoName; sizes: string; priority?: boolean; className?: string }) {
   const p = photo(name);
-  return <img className={className} src={p.large.src} srcSet={p.srcSet} sizes={sizes} width={p.large.width} height={p.large.height} alt={p.alt} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : undefined} decoding="async" />;
+  const img = <img className={className} src={p.large.src} srcSet={p.srcSet} sizes={sizes} width={p.large.width} height={p.large.height} alt={p.alt} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : undefined} decoding="async" />;
+  // inside <picture>, links to this page do not download its opening photo in advance
+  return priority ? <picture>{img}</picture> : img;
 }
 
 export function Breadcrumbs({ items }: { items: [string, string?][] }) {
@@ -26,16 +28,20 @@ export function Breadcrumbs({ items }: { items: [string, string?][] }) {
   );
 }
 
-export function PageHero({ crumbs, label, title, lede, children, image, story }: { crumbs: [string, string?][]; label: string; title: React.ReactNode; lede: string; children?: React.ReactNode; image?: PhotoName; story?: boolean }) {
+export function PageHero({ crumbs, label, title, lede, children, image, story }: { crumbs: [string, string?][]; label: React.ReactNode; title: React.ReactNode; lede: string; children?: React.ReactNode; image?: PhotoName; story?: boolean }) {
   const words = typeof title === 'string' ? title.split(' ') : [];
   const tail = words.length > 6 ? 3 : 2;
+  const scene = image || story;
   return (
-    <header className={s.hero} data-inner-hero="">
+    <header className={s.hero} data-inner-hero={image ?? (story ? 'story' : 'document')}>
       <div className="wrap">
         <Breadcrumbs items={crumbs} />
-        <div className={image || story ? s.split : undefined}>
-          <div className={s.copy}><p className="label">{label}</p><h1>{words.length > 2 ? <>{words.slice(0, -tail).join(' ')} <em>{words.slice(-tail).join(' ')}</em></> : title}</h1><p className="lede">{lede}</p>{children}</div>
-          {(image || story) && <InnerHero image={image} />}
+        <div className={scene ? s.split : s.document}>
+          <div className={s.copy}><p className="label">{label}</p><h1>{words.length > 2 ? <>{words.slice(0, -tail).join(' ')} <em>{words.slice(-tail, -1).join(' ')} <span className={s.signed}>{words.at(-1)}<svg aria-hidden="true" viewBox="0 0 180 12" preserveAspectRatio="none" fill="none"><path d="M3 8 Q81 -1 176 6" pathLength="1" stroke="currentColor" strokeWidth="3.1" strokeLinecap="round"/></svg></span></em></> : title}</h1><p className="lede">{lede}</p>{children}</div>
+          {scene ? <InnerHero image={image} /> :
+            <div className={s.documentArt} aria-hidden="true">
+              <i/><i/><i/><span><Icon name={title === 'Privacy' ? 'key' : title === 'Terms' ? 'list' : title === 'Cookie preferences' ? 'chip' : 'layers'} size={48}/></span>
+            </div>}
         </div>
       </div>
     </header>
@@ -47,15 +53,15 @@ export function Section({ id, label, title, intro, children, tint = false }: { i
   return (
     <section id={id} data-chapter="" className={`section${tint ? ' tint' : ''}`} aria-labelledby={id ? `${id}-title` : undefined}>
       <div className="wrap">
-        <div className={s.head} data-reveal>{label && <p className="label">{label}</p>}<h2 id={id ? `${id}-title` : undefined}>{words.length > 3 ? <>{words.slice(0, -2).join(' ')} <em>{words.slice(-2).join(' ')}</em></> : title}</h2>{intro && <p className="lede">{intro}</p>}</div>
+        <div className={s.head} data-reveal="heading">{label && <p className="label">{label}</p>}<h2 id={id ? `${id}-title` : undefined}>{words.length > 3 ? <>{words.slice(0, -2).join(' ')} <em>{words.slice(-2).join(' ')}</em></> : title}</h2>{intro && <p className="lede">{intro}</p>}</div>
         {children}
       </div>
     </section>
   );
 }
 
-export function Disclosure({ title, children, open = false, id }: { title: string; children: React.ReactNode; open?: boolean; id?: string }) {
-  return <details data-reveal="question" className={s.disclosure} open={open} id={id}><summary>{title}<Icon name="down" size={20} /></summary><div>{children}</div></details>;
+export function Disclosure({ title, children, open = false, id, icon }: { title: string; children: React.ReactNode; open?: boolean; id?: string; icon?: string }) {
+  return <details data-reveal="question" className={s.disclosure} open={open} id={id}><summary>{icon ? <span className={s.lead}><i><Icon name={icon} size={20} /></i><span>{title}</span></span> : title}<Icon name="down" size={20} /></summary><div>{children}</div></details>;
 }
 
 /** `plain` swaps the tick for a dot: use it for problems and open items, which are not achievements. */
@@ -65,7 +71,7 @@ export function Ticks({ items, columns = false, plain = false }: { items: string
 
 export function Band({ title, text, children }: { title: string; text: string; children: React.ReactNode }) {
   return (
-    <section className={s.band}>
+    <section className={s.band} data-closing="">
       <Waves className={s.waves} />
       <div className={`wrap ${s.bandRow}`}>
         <div data-reveal><h2>{title}</h2><p>{text}</p><div className="actions">{children}</div></div>

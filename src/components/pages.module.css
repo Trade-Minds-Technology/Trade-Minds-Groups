@@ -10,6 +10,7 @@
 /* one link in the card: the whole card opens it */
 .cards > li:has(> .icon) a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 .cards h3, .cards h4 { margin-bottom: .4em; }
+.cards > li > strong { display: block; color: var(--navy); font-size: 1.05em; font-weight: 600; line-height: 1.4; }
 .cards p { font-size: .95rem; }
 .cards p:global(.label) { font-size: .75rem; }
 .cardPhoto { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 22px 22px 64px 22px; }
@@ -18,7 +19,7 @@
 .two > div:is(:has(> h3), :has(> h3) + div) { height: 100%; padding: clamp(20px, 2.2vw, 42px); border-radius: clamp(22px, 2vw, 36px); background: linear-gradient(140deg, #f3ecff, #e6dcff); }
 .two > div:has(> h3) + div, .two > ul + div { background: linear-gradient(140deg, #e9f7ff, #cfeeff); }
 .toc { position: sticky; top: var(--header); z-index: 20; background: #fffffff2; backdrop-filter: blur(8px); border-block: 1px solid var(--line); }
-.toc ul { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: thin; }
+.toc ul { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--violet) transparent; }
 .toc a { display: flex; align-items: center; min-height: 48px; padding: 0 12px; white-space: nowrap; font-size: .9rem; font-weight: 540; color: var(--navy); text-decoration: none; }
 .toc a:hover { color: var(--violet); }
 .flow { counter-reset: flow; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 14px; }
@@ -90,8 +91,57 @@
 @media (max-width: 620px) {
   .cards > li:has(> .icon) { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 16px; padding: 15px; }
   .cards > li > .icon { grid-row: span 2; width: 46px; height: 46px; margin: 0; border-radius: 15px; }
-  .cards > li > .icon:has(+ h3:last-child) { grid-row: auto; }
+  .cards > li > .icon:has(+ :is(h3, strong):last-child) { grid-row: auto; }
   .cards > li:has(> .icon) > h3 { margin: 0; font-size: 18px; }
   .cards > li:has(> .icon) > p { grid-column: 2; margin-top: .25em; line-height: 1.45; }
   .cards { gap: 10px; }
 }
+
+/* The progress rail follows the reading direction of the steps. */
+.flow[data-sequence] { position:relative; padding-top:18px; }
+.flow[data-sequence]::before,.flow[data-sequence]::after {
+  content:""; position:absolute; inset:0 0 auto; height:3px; border-radius:4px;
+  background:#dbe4fa; pointer-events:none;
+}
+.flow[data-sequence]::after {
+  background:linear-gradient(90deg,#7e1fff,#375cf7,#06b2de);
+  transform-origin:left; transform:scaleX(var(--journey,1));
+}
+@media (prefers-reduced-motion:no-preference) {
+  .flow[data-sequence] li::before { transition:transform .62s var(--ease) var(--delay,0ms); }
+  .flow[data-sequence] li:global(.pre)::before { transform:scale(.55) rotate(-25deg); }
+}
+@media (max-width:620px) {
+  .flow[data-sequence] { padding:0 0 0 14px; grid-template-columns:1fr; gap:10px; }
+  .flow[data-sequence]::before,.flow[data-sequence]::after { inset:12px auto 12px 0; width:3px; height:auto; }
+  .flow[data-sequence]::after {
+    background:linear-gradient(#7e1fff,#375cf7,#06b2de);
+    transform:scaleY(var(--journey,1)); transform-origin:top;
+  }
+}
+
+/* three points about fit, on the tinted cards with an icon tile */
+.fit > div { --tint: #6a10e0; --wash: #ece2ff; position: relative; background: radial-gradient(circle at 100% 0, var(--wash), transparent 58%), #fff; }
+.fit > div:nth-child(2) { --tint: #0070ad; --wash: #d8f1ff; }
+.fit > div:nth-child(3) { --tint: #a3286e; --wash: #ffe3f1; }
+.fit > div::before { display: none; }
+.fit .icon { display: grid; margin-bottom: 14px; }
+@media (max-width: 620px) {
+  .cards > li:has(> .icon):has(> ul) { align-items: start; }
+  .cards > li:has(> .icon) > ul { grid-column: 2; margin-top: .5em; }
+  .fit > div { padding-left: 77px; }
+  .fit .icon { position: absolute; top: 15px; left: 15px; width: 46px; height: 46px; margin: 0; border-radius: 15px; }
+}
+
+/* Rows fill up: no card is left alone on a line of its own. */
+@media (min-width: 640px) { .flow:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 640px) and (max-width: 899px) { .flow:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 640px) and (max-width: 999px) {
+  .flow:has(> :nth-child(5):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .flow:has(> :nth-child(5):last-child) > :last-child { grid-column: span 2; }
+}
+@media (min-width: 720px) { :is(.defs, .cards):has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 900px) and (max-width: 1199px) { .defs:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 900px) and (max-width: 1279px) { .flow:has(> :nth-child(6):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .flow:has(> :nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (min-width: 1280px) { .flow:has(> :nth-child(6):last-child) { grid-template-columns: repeat(6, minmax(0, 1fr)); } }

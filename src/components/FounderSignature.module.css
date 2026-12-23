@@ -1,0 +1,147 @@
+/* Editorial founder signature — clean accent bar, expressive wordmark, no pill clutter */
+.sig {
+  display: flex;
+  width: fit-content;
+  align-items: stretch;
+  gap: 16px;
+  max-width: 100%;
+  padding: 2px 0;
+}
+
+.dark {
+  margin: .65em 0 1.65em;
+}
+
+.light {
+  margin: .45em 0 1.3em;
+}
+
+.bar {
+  width: 4px;
+  flex: none;
+  border-radius: 99px;
+  background: var(--gradient);
+  box-shadow: 0 0 16px #7912ff66;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.wordmark {
+  font-size: clamp(24px, 2vw, 32px);
+  font-weight: 760;
+  letter-spacing: -.05em;
+  line-height: 1;
+}
+
+.dark .wordmark {
+  background: linear-gradient(100deg, #fff 15%, #9de5ff 60%, #c8a6ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.light .wordmark {
+  background: var(--headline);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--sky);
+  align-self: center;
+  flex: none;
+}
+
+.tag {
+  font-size: max(.72em, 12px);
+  font-weight: 720;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.dark .tag {
+  color: var(--light);
+}
+
+.light .tag {
+  color: var(--indigo);
+}
+
+.role {
+  font-size: .88em;
+  font-weight: 480;
+  line-height: 1.35;
+  letter-spacing: -.005em;
+}
+
+.dark .role {
+  color: #ccd9ff;
+}
+
+.light .role {
+  color: var(--muted);
+}
+
+/* Open editorial eyebrow for PageHero label slot */
+.eyebrow {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.eyebrowName {
+  font-size: 1.25em;
+  font-weight: 780;
+  letter-spacing: -.04em;
+  background: var(--headline);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.slash {
+  color: var(--sky);
+  font-weight: 700;
+  opacity: .85;
+}
+
+.eyebrowRole {
+  font-size: .92em;
+  font-weight: 680;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--deep);
+}
+
+/* Clean underline accent for inline body prose */
+.inline {
+  font-weight: 760;
+  letter-spacing: -.025em;
+  color: var(--indigo);
+  border-bottom: 2px solid transparent;
+  background-image: linear-gradient(var(--violet), var(--sky));
+  background-repeat: no-repeat;
+  background-size: 100% 2px;
+  background-position: 0 100%;
+  padding-bottom: 1px;
+}

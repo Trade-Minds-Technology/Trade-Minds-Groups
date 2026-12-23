@@ -1,0 +1,26 @@
+{
+  "order": [
+    "home",
+    "experience",
+    "reality",
+    "one",
+    "divisions",
+    "industries",
+    "roadmap",
+    "stories",
+    "belief",
+    "insights",
+    "faq",
+    "contact"
+  ],
+  "bookmarks": {
+    "outcomes": "/about#outcomes",
+    "founder": "/founder-story#founder",
+    "connection": "/founder-story#connection",
+    "compare": "/solutions/trade-minds-one#differences",
+    "systems": "/solutions/business-management-systems#systems",
+    "method": "/solutions/trade-minds-one#method",
+    "cost": "/insights#cost",
+    "tools": "/assessment"
+  }
+}

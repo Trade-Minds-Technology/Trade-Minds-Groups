@@ -1,9 +1,11 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useState, useSyncExternalStore } from 'react';
+import { ResourceCards } from './ResourceCards';
+import { useHydrated } from './useHydrated';
 import { SaveReport } from './Resources';
 import { checklists, tools, type ToolId } from '@/content/tools';
-import { count, money, salesFunnel, stagnationCost } from '@/lib/tools';
+import { count, money, salesFunnel, stagnationCost, type Failure, type Result } from '@/lib/tools';
 import s from './forms.module.css';
 
 type Currency = Parameters<typeof money>[1];
@@ -12,11 +14,12 @@ const currencies: [Currency, string][] = [['INR', '₹ Indian rupee'], ['USD', '
 const subscribe = (cb: () => void) => { addEventListener('hashchange', cb); addEventListener('popstate', cb); return () => { removeEventListener('hashchange', cb); removeEventListener('popstate', cb); }; };
 
 export function ToolLibrary() {
+  const ready = useHydrated();
   const hash = useSyncExternalStore(subscribe, () => location.hash.slice(1), () => '');
   const [filter, setFilter] = useState('All');
   const current = (tools.find((t) => t.id === hash)?.id ?? 'cost') as ToolId;
   useEffect(() => {
-    if (tools.some((t) => t.id === hash)) document.getElementById('tool')?.scrollIntoView();
+    if (tools.some((t) => t.id === hash)) document.getElementById('tool')?.scrollIntoView({ block: 'start', behavior: 'instant' });
   }, [hash]);
   const tool = tools.find((t) => t.id === current)!;
   return (
@@ -26,38 +29,57 @@ export function ToolLibrary() {
         <Link href="#worksheets" className="link">Planning templates</Link>
         <Link href="/assessment" className="link">Growth assessment</Link>
       </div>
-      <ul className={s.library} data-resources="" aria-label="Growth tools">
-        {tools.filter(t => filter === 'All' || t.type === filter).map((t) => <li key={t.id}><a href={`#${t.id}`} aria-current={t.id === current}><small>{t.type}</small><strong>{t.title}</strong><span>{t.blurb}</span></a></li>)}
-      </ul>
-      <div id="tool" className={s.panel}>
-        {/* anchors for direct links; only the selected tool is rendered */}
-        <span id={current} />
-        <h2>{tool.title}</h2>
+      <section className="chapter library-cards" data-design="05" data-section="14" id="insights" aria-label="Growth tools">
+        <ResourceCards current={current} items={[
+          ...(filter==='All'?[{id:'growth',title:'Business growth',type:'Assessment',blurb:'Review twelve areas of your business.',icon:'compass',href:'/assessment'}]:[]),
+          ...tools.filter(t=>filter==='All'||t.type===filter).map(t=>({...t,href:'#'+t.id,icon:({
+            cost:'pie',funnel:'target',marketing:'megaphone',automation:'chip','owner-dependency':'people'
+          } as Record<string,string>)[t.id]}))
+        ]}/>
+      </section>
+      <fieldset id="tool" data-reveal="form" className={current==='cost'?s.calculator:s.panel} disabled={!ready} aria-labelledby="tool-title" style={{minWidth:0,border:0,margin:0}}>
+        {tools.filter(t=>t.id!==current).map(item=><span key={item.id} id={item.id}/>)}
+        <div id={current} className={current==='cost'?'chapter profit library-profit':undefined} data-design="05" data-section={current==='cost'?'15':undefined}>
+        <div className={current==='cost'?'wrap':undefined}>
+        <h2 id="tool-title">{tool.title}</h2>
         {current === 'cost' ? <Cost /> : current === 'funnel' ? <Funnel /> : <Checklist key={current} id={current} />}
         <div className={s.row}><SaveReport title={tool.title} /><Link className="link" href={`/contact?service=${tool.service}&tool=${current}`}>Discuss this with the team</Link></div>
         <p className="note">Inputs stay in this browser. Only the tool name follows you to the contact form.</p>
-      </div>
+        </div>
+        </div>
+      </fieldset>
     </>
   );
 }
 
+/** While a field is empty the last answer stays on screen, dimmed, so a number can be cleared and typed again. */
+function useScenario<V extends Record<string, string>, R>(defaults: V, work: (v: V) => Result<R> | Failure) {
+  const [v, setV] = useState(defaults);
+  const [last, setLast] = useState(() => work(defaults));
+  const now = work(v);
+  const errors = now.ok ? {} : now.errors;
+  const pending = Object.keys(errors).length > 0 && Object.keys(errors).every((k) => !v[k].trim());
+  const change = (next: V) => { const r = work(next); setV(next); if (r.ok) setLast(r); };
+  return { v, errors, pending, shown: pending ? last : now, set: (k: keyof V) => (x: string) => change({ ...v, [k]: x }), reset: () => change(defaults) };
+}
+
 function Field({ label, name, value, onChange, error, suffix }: { label: string; name: string; value: string; onChange: (v: string) => void; error?: string; suffix?: string }) {
+  // an emptied field reports its error once the visitor leaves it; a wrong value reports it at once
+  const [left, setLeft] = useState(false);
+  const shown = left || value.trim() ? error : undefined;
   return (
     <div className={s.field}>
       <label htmlFor={`t-${name}`}>{label}{suffix ? ` (${suffix})` : ''}</label>
-      <input id={`t-${name}`} name={name} inputMode="decimal" value={value} onChange={(e) => onChange(e.target.value)} aria-invalid={!!error} aria-describedby={error ? `${name}-error` : undefined} />
-      {error && <span className={s.error} id={`${name}-error`} role="alert">{error}</span>}
+      <input id={`t-${name}`} name={name} inputMode="decimal" value={value} onChange={(e) => { setLeft(false); onChange(e.target.value); }} onBlur={() => setLeft(true)} aria-invalid={!!shown} aria-describedby={shown ? `${name}-error` : undefined} />
+      {shown && <span className={s.error} id={`${name}-error`} role="alert">{shown}</span>}
     </div>
   );
 }
 
 const costDefaults = { profit: '2000000', rate: '20', years: '3' };
 export function Cost() {
-  const [v, setV] = useState(costDefaults);
+  const { v, set, reset, errors, pending, shown: r } = useScenario(costDefaults, stagnationCost);
   const [currency, setCurrency] = useState<Currency>('INR');
-  const r = stagnationCost(v);
-  const set = (k: keyof typeof costDefaults) => (x: string) => setV((old) => ({ ...old, [k]: x }));
-  const errors = r.ok ? {} : r.errors;
   return (
     <>
       <p>What would it mean if profit grew each year instead of staying flat?</p>
@@ -67,9 +89,9 @@ export function Cost() {
         <Field name="rate" label="Assumed yearly improvement" suffix="%" value={v.rate} onChange={set('rate')} error={errors.rate} />
         <Field name="years" label="Years, 1 to 10" value={v.years} onChange={set('years')} error={errors.years} />
       </div>
-      <div className={s.row}><button type="button" className="btn quiet" onClick={() => { setV(costDefaults); setCurrency('INR'); }}>Reset to the example</button></div>
+      <div className={s.row}><button type="button" className="btn quiet" onClick={() => { reset(); setCurrency('INR'); }}>Reset to the example</button></div>
       {r.ok && (
-        <div className={s.results} aria-live="polite">
+        <div className={s.results} aria-live="polite" data-pending={pending || undefined}>
           <p className="note">Difference over {r.value.years.length} {r.value.years.length === 1 ? 'year' : 'years'} in this scenario</p>
           <p className={s.figure} data-testid="gap">{money(r.value.gap, currency)}</p>
           <ul className={s.bars}>
@@ -87,11 +109,8 @@ export function Cost() {
 
 const funnelDefaults = { enquiries: '200', qualification: '50', conversion: '20', orderValue: '' };
 export function Funnel() {
-  const [v, setV] = useState(funnelDefaults);
+  const { v, set, reset, errors, pending, shown: r } = useScenario(funnelDefaults, salesFunnel);
   const [currency, setCurrency] = useState<Currency>('INR');
-  const r = salesFunnel(v);
-  const set = (k: keyof typeof funnelDefaults) => (x: string) => setV((old) => ({ ...old, [k]: x }));
-  const errors = r.ok ? {} : r.errors;
   return (
     <>
       <p>Change one rate to see its effect on customers each month.</p>
@@ -102,9 +121,9 @@ export function Funnel() {
         <Field name="orderValue" label="Average order value, optional" value={v.orderValue} onChange={set('orderValue')} error={errors.orderValue} />
         <label className={s.field}>Currency (no conversion)<select value={currency} onChange={(e) => setCurrency(e.target.value as Currency)}>{currencies.map(([c, n]) => <option key={c} value={c}>{n}</option>)}</select></label>
       </div>
-      <div className={s.row}><button type="button" className="btn quiet" onClick={() => { setV(funnelDefaults); setCurrency('INR'); }}>Reset to the example</button></div>
+      <div className={s.row}><button type="button" className="btn quiet" onClick={() => { reset(); setCurrency('INR'); }}>Reset to the example</button></div>
       {r.ok && (
-        <div className={s.results} aria-live="polite">
+        <div className={s.results} aria-live="polite" data-pending={pending || undefined}>
           <p className="note">Customers per month in this scenario</p>
           <p className={s.figure} data-testid="customers">{count(r.value.customers)}</p>
           <ul className={s.bars}>
@@ -146,9 +165,9 @@ export function Checklist({ id }: { id: keyof typeof checklists }) {
       <div className={s.status} role="status">
         <p><strong>{done.length} of {list.items.length} ticked.</strong>{dependency ? ' Self-reported; not a validated diagnosis.' : ''}</p>
         {done.length === 0 ? <p>Tick the items to see suggested next steps.</p> : gaps.length === 0 ? <p>{dependency ? 'Nothing left to tick: nearly everything runs through you. Start with approvals and lead follow-up.' : 'Every item is in place. Review them on a fixed rhythm.'}</p>
-          : <><p>Suggested priorities</p><ul>{gaps.slice(0, 3).map(([label, action]) => <li key={label}>• {action}</li>)}</ul></>}
+          : <><p>Suggested priorities</p><ul className={s.list}>{gaps.slice(0, 3).map(([label, action]) => <li key={label}>{action}</li>)}</ul></>}
       </div>
-      <div className={s.row}><button type="button" className="btn quiet" onClick={() => setDone([])} disabled={!done.length}>Reset</button>
+      <div className={s.row}><button type="button" className="btn quiet" onClick={() => setDone([])} aria-disabled={!done.length}>Reset</button>
         {dependency && <Link className="link" href="/assessment">Review all twelve areas</Link>}
         {id === 'automation' && <Link className="link" href="/solutions/business-management-systems#systems">Compare system workflows</Link>}
       </div>
