@@ -15,8 +15,8 @@ export const metadata: Metadata = {
 
 export default async function Contact() {
   gate(20);
-  await connection();
-  const connected = !!process.env.CRM_ENDPOINT || ['accept','fail'].includes(process.env.CRM_FIXTURE ?? '');
+  if (process.env.GITHUB_PAGES !== 'true') await connection();
+  const connected = process.env.GITHUB_PAGES !== 'true' && (!!process.env.CRM_ENDPOINT || ['accept','fail'].includes(process.env.CRM_FIXTURE ?? ''));
   const profile = {
     '@context':'https://schema.org', '@type':'Organization', name:office.name, url:office.url,
     telephone:office.tel.slice(4), address:{ '@type':'PostalAddress', streetAddress:office.street + ', ' + office.area,
