@@ -14,7 +14,7 @@ export function Experience() {
   return (
     <section data-design="05" data-section="02" id="experience" className="chapter proof">
       <div className="wrap">
-        <div className="mh"><div><span className="label">Experience & credibility</span><h2>Our approach in <span className="number-accent">numbers.<svg aria-hidden="true" viewBox="0 0 40 32" fill="none" stroke="var(--sky)" strokeLinecap="round" strokeWidth="3.5"><path d="M5 21 2 7M14 18 21 3M23 26 36 18"/></svg></span></h2></div><a href="/founder-story" className="text-link">Meet our founder<Icon name="arrow" /></a></div>
+        <div className="mh"><div><span className="label">Experience & credibility</span><h2>Our approach in <span className="number-accent">numbers.<svg aria-hidden="true" viewBox="0 0 40 32" fill="none" stroke="var(--sky)" strokeLinecap="round" strokeWidth="3.5"><path d="M5 21 2 7M14 18 21 3M23 26 36 18"/></svg></span></h2></div><Link href="/founder-story" className="text-link">Meet our founder<Icon name="arrow" /></Link></div>
         <div className="figures">
           <div><strong>5</strong><span>Specialist divisions</span><i className="art stack" aria-hidden="true">{divisions.map(d => <b key={d.slug}><Icon name={d.icon} /></b>)}</i></div>
           <div><strong>1</strong><span>Connected programme</span><svg className="art hub" viewBox="0 0 120 120" aria-hidden="true">{[0, 1, 2, 3, 4].map(i => { const a = (i * 72 - 90) * Math.PI / 180, x = +(60 + 47 * Math.cos(a)).toFixed(1), y = +(60 + 47 * Math.sin(a)).toFixed(1); return <g key={i}><path d={`M60 60 ${x} ${y}`} pathLength="1" /><circle cx={x} cy={y} r="8" /></g>; })}<circle cx="60" cy="60" r="17" /></svg></div>
@@ -83,7 +83,7 @@ export function Reality() {
         </figure>
         <div><span className="label">Business reality</span><h2>Hard work builds your business. <em>Systems help it scale.</em></h2><p>Even with good products, loyal customers and a skilled team, these problems can keep coming back.</p>
           <ul className="symptoms tinted">{signs.map(([icon, text]) => <li key={text}><span className="ico"><Icon name={icon} /></span>{text}</li>)}</ul>
-          <a className="btn" data-tool="health" href="/solutions/trade-minds-one#symptoms">Check your business health <Icon name="arrow" /></a>
+          <Link className="btn" data-tool="health" href="/solutions/trade-minds-one#symptoms">Check your business health <Icon name="arrow" /></Link>
         </div>
       </div>
     </section>

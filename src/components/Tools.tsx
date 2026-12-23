@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { ResourceCards } from './ResourceCards';
+import { assetPath } from '@/lib/site';
 import { useHydrated } from './useHydrated';
 import { SaveReport } from './Resources';
 import { checklists, tools, type ToolId } from '@/content/tools';
@@ -31,7 +32,7 @@ export function ToolLibrary() {
       </div>
       <section className="chapter library-cards" data-design="05" data-section="14" id="insights" aria-label="Growth tools">
         <ResourceCards current={current} items={[
-          ...(filter==='All'?[{id:'growth',title:'Business growth',type:'Assessment',blurb:'Review twelve areas of your business.',icon:'compass',href:'/assessment'}]:[]),
+          ...(filter==='All'?[{id:'growth',title:'Business growth',type:'Assessment',blurb:'Review twelve areas of your business.',icon:'compass',href:assetPath('/assessment')}]:[]),
           ...tools.filter(t=>filter==='All'||t.type===filter).map(t=>({...t,href:'#'+t.id,icon:({
             cost:'pie',funnel:'target',marketing:'megaphone',automation:'chip','owner-dependency':'people'
           } as Record<string,string>)[t.id]}))
