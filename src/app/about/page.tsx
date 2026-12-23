@@ -7,7 +7,7 @@ import a from './about.module.css';
 import { Outcomes } from '@/components/DesignChapters';
 import { values } from '@/content/one';
 import { gate } from '@/lib/gate';
-import { mode } from '@/lib/site';
+import { showPrivateReview } from '@/lib/site';
 import s from '@/components/pages.module.css';
 
 export const metadata: Metadata = { title: 'About', description: 'Why Trade Minds Groups exists, what it values and how its five divisions work together.' };
@@ -50,7 +50,7 @@ export default function About() {
           <li><strong>Follow the handover</strong><span>Technologies connects the enquiry to its owner, next action and follow-up date.</span></li>
         </ol>
         <Link className="link" href="/#divisions">Explore the specialist divisions</Link>
-        {mode === 'review' && (
+        {showPrivateReview && (
           <div style={{ marginTop: 32 }}>
             <Disclosure title="Vision, mission and values">
               <p><strong>Vision.</strong> To become a globally trusted business transformation partner for small and medium-sized businesses.</p>

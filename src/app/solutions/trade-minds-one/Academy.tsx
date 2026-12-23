@@ -5,7 +5,7 @@ import { Photos } from './Inline';
 import Link from 'next/link';
 import { Icon } from '@/components/Icon';
 import { FounderSignature } from '@/components/FounderSignature';
-import { mode } from '@/lib/site';
+import { showPrivateReview } from '@/lib/site';
 import s from './direct.module.css';
 
 const story = [
@@ -42,7 +42,7 @@ const indicators=[
 ];
 
 export function CaseStory(){
-  if(mode!=='review') return <p>The approach brings marketing, sales, training and CRM workflows together with regular performance reviews.</p>;
+  if(!showPrivateReview) return <p>The approach brings marketing, sales, training and CRM workflows together with regular performance reviews.</p>;
   return <article className={s.case} data-academy="case">
     <p className={s.notice}>Private review · Academy case study, pending evidence and permission. Client identity is withheld to protect confidentiality.</p>
     <h3>From manual confusion to a predictable marketing and sales system</h3>
@@ -60,7 +60,7 @@ export function Experience(){
     <h3>Why business owners can trust the direction</h3>
     <FounderSignature variant="light" role="CEO, Business Coach and Sales Growth Specialist" />
     <p>Trade Minds ONE is led by field experience in sales, marketing, recruitment, team building and business implementation for Indian SMEs and MSMEs.</p>
-    {mode==='review'&&<>
+    {showPrivateReview&&<>
       <p className={s.notice}>Private review · These are the experience indicators reported by Trade Minds Academy. The figures await verification.</p>
       <TrackRecord items={indicators}/>
     </>}

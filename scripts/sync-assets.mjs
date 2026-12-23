@@ -10,7 +10,7 @@ for (const file of files) {
   const source=file.startsWith('tmg-')?'assets/business/':'derived/photos/';
   cpSync(source+file, 'public/photos/'+file);
 }
-if (existsSync('assets/one-figures')) {
+if (process.env.GITHUB_PAGES !== 'true' && existsSync('assets/one-figures')) {
   mkdirSync('public/one-figures', { recursive: true });
   for (const f of readdirSync('assets/one-figures')) if (f.endsWith('.webp')) cpSync(`assets/one-figures/${f}`, `public/one-figures/${f}`);
 }

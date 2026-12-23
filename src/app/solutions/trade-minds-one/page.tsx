@@ -10,7 +10,7 @@ import { method } from '@/content/one';
 import { symptoms, inaction, providerComparison, implementation,
   firstQuarter, fullYear, transformation, questions } from '@/content/one-catalogue';
 import { gate } from '@/lib/gate';
-import { mode } from '@/lib/site';
+import { showPrivateReview as review } from '@/lib/site';
 import { CoverageTable } from './CoverageTable';
 import { StartingPoint } from './StartingPoint';
 import { divisions } from '@/content/divisions';
@@ -73,7 +73,6 @@ function Hero() {
 
 export default function One() {
   gate(4);
-  const review = mode==='review';
   return <DirectPage review={review} className={s.page}>
     <DesignMotion/>
     <Hero/>

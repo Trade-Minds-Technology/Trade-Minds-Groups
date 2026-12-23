@@ -10,7 +10,7 @@ The rules of the UI UX Pro Max skill were used to check contrast, focus, touch s
 
 | Check | Result |
 | --- | --- |
-| Full browser suite (Chromium, Firefox, WebKit), project as it stood at 17:43 | 198 passed, 3 failed: the test "startup loader moves only by transform and opacity" in each browser, see below |
+| Full browser suite (Chromium, Firefox, WebKit), project as it stood at 17:43 | 197 passed, 4 failed: "startup loader moves only by transform and opacity" in each browser, and the moving link row by touch in WebKit. Both are explained below |
 | Unit tests, TypeScript, lint, review build, public build | Passed |
 | Horizontal overflow | 0 px on 19 addresses at 390, 768 and 1440 px |
 | Drawn lines against words in the closing bands | No word touched on 15 pages at 30 widths |
@@ -32,7 +32,7 @@ The rules of the UI UX Pro Max skill were used to check contrast, focus, touch s
 - A block that is still sliding in is held while it is pressed. Before, a footer link could move away between press and release and the press was lost.
 - The new cover (`#tmg-splash` in `globals.css`) stayed for ever when the loader file was missing or JavaScript was off. It now leaves by itself: after 6 seconds, or at once without JavaScript.
 
-The WebKit test of the moving link row on Home failed once in an earlier full run (17:40) and then passed 8 of 8 repeats and the 17:43 run.
+**Open: a lost tap in WebKit.** The test "hero marquee navigates to all six destinations by touch" failed in the full runs of 17:40 and 17:43, in 3 of 16 repeats and once beside other tests. It passed in more than 150 other repeats. When it fails, a page has loaded in full around the quick Back to Home, and the next tap is lost. What starts that load is not known. Chromium and Firefox did not show it. The press fix above cannot affect this row, which is not inside a sliding block.
 
 ## Section by section update, 23 December 2026
 
