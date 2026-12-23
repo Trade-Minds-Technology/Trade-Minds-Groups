@@ -52,26 +52,30 @@ export function ToolLibrary() {
   );
 }
 
-/** While a field is empty the last answer stays on screen, dimmed, so a number can be cleared and typed again. */
+/** Empty, or on the way to 25,00,000: not a mistake until the visitor leaves the field. */
+const unfinished = (value: string) => !value.trim() || value.includes(',');
+
+/** While a field is unfinished the last answer stays on screen, dimmed, so a number can be cleared and typed again. */
 function useScenario<V extends Record<string, string>, R>(defaults: V, work: (v: V) => Result<R> | Failure) {
   const [v, setV] = useState(defaults);
   const [last, setLast] = useState(() => work(defaults));
   const now = work(v);
   const errors = now.ok ? {} : now.errors;
-  const pending = Object.keys(errors).length > 0 && Object.keys(errors).every((k) => !v[k].trim());
+  const pending = Object.keys(errors).length > 0 && Object.keys(errors).every((k) => unfinished(v[k]));
   const change = (next: V) => { const r = work(next); setV(next); if (r.ok) setLast(r); };
   return { v, errors, pending, shown: pending ? last : now, set: (k: keyof V) => (x: string) => change({ ...v, [k]: x }), reset: () => change(defaults) };
 }
 
 function Field({ label, name, value, onChange, error, suffix }: { label: string; name: string; value: string; onChange: (v: string) => void; error?: string; suffix?: string }) {
-  // an emptied field reports its error once the visitor leaves it; a wrong value reports it at once
+  // an unfinished field reports its error once the visitor leaves it; a wrong value reports it at once
   const [left, setLeft] = useState(false);
-  const shown = left || value.trim() ? error : undefined;
+  const shown = left || !unfinished(value) ? error : undefined;
   return (
     <div className={s.field}>
       <label htmlFor={`t-${name}`}>{label}{suffix ? ` (${suffix})` : ''}</label>
       <input id={`t-${name}`} name={name} inputMode="decimal" value={value} onChange={(e) => { setLeft(false); onChange(e.target.value); }} onBlur={() => setLeft(true)} aria-invalid={!!shown} aria-describedby={shown ? `${name}-error` : undefined} />
-      {shown && <span className={s.error} id={`${name}-error`} role="alert">{shown}</span>}
+      {/* its line is reserved while it waits, so the buttons below do not move at the moment they are pressed */}
+      {error && <span key={shown ? 'on' : 'off'} className={s.error} id={`${name}-error`} role={shown ? 'alert' : undefined} style={shown ? undefined : { visibility: 'hidden' }}>{error}</span>}
     </div>
   );
 }

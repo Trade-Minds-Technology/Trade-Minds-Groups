@@ -40,7 +40,7 @@ export function PageHero({ crumbs, label, title, lede, children, image, story }:
           <div className={s.copy}><p className="label">{label}</p><h1>{words.length > 2 ? <>{words.slice(0, -tail).join(' ')} <em>{words.slice(-tail, -1).join(' ')} <span className={s.signed}>{words.at(-1)}<svg aria-hidden="true" viewBox="0 0 180 12" preserveAspectRatio="none" fill="none"><path d="M3 8 Q81 -1 176 6" pathLength="1" stroke="currentColor" strokeWidth="3.1" strokeLinecap="round"/></svg></span></em></> : title}</h1><p className="lede">{lede}</p>{children}</div>
           {scene ? <InnerHero image={image} /> :
             <div className={s.documentArt} aria-hidden="true">
-              <i/><i/><i/><span><Icon name={title === 'Privacy' ? 'key' : title === 'Terms' ? 'list' : title === 'Cookie preferences' ? 'chip' : 'layers'} size={48}/></span>
+              <i/><i/><i/><span><Icon name={title === 'Privacy' ? 'key' : title === 'Terms' ? 'list' : 'layers'} size={48}/></span>
             </div>}
         </div>
       </div>

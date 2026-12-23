@@ -4,6 +4,27 @@ For the 17 named pages and four utility pages, see [the current section audit](.
 
 Open the [website](http://127.0.0.1:3015/), [Architecture Master V2 coverage](http://127.0.0.1:3015/review#master), [twenty-section comparison](design-05-full/index.html) or [handover guide](master-handover.md). The review uses a loopback server with no live CRM credentials.
 
+## Usability pass with UI UX Pro Max, 23 December 2026
+
+The rules of the UI UX Pro Max skill were used to check contrast, focus, touch size, forms, layout and loading on every page. The section designs stayed. See [design rules](design-rules.md).
+
+| Check | Result |
+| --- | --- |
+| Full browser suite (Chromium, Firefox, WebKit), 17:22 build | 189 passed, 0 failed |
+| Unit tests, TypeScript, lint, review build, public build | Passed |
+| Horizontal overflow | 0 px on 19 addresses at 390, 768 and 1440 px |
+| Drawn lines against words in the closing bands | No word touched on 15 pages at 30 widths |
+| axe, WCAG 2.2 A and AA with best practice | 0 violations on 20 addresses at 390 and 1440 px, before the last form and footer edits |
+
+| Page (mobile Lighthouse) | Performance |
+| --- | --- |
+| / | 95, 91, 94 |
+| /about | 95, 98 |
+| /divisions/recruit | 97, 98 |
+| /assessment | 92 |
+
+These runs used the opening loader as a normal script in `src/app/layout.tsx`. With `strategy="afterInteractive"`, added at 17:01, the page shows for about a second before the loader covers it, and the test "startup loader moves only by transform and opacity" fails in all three browsers.
+
 ## Section by section update, 23 December 2026
 
 The 20 Home sections and the shared styles of the other pages were restyled on top of Sample 05. The tables further down describe the build before this update.

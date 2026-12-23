@@ -2,8 +2,8 @@
 .header::before { content: ""; position: absolute; inset: 0; background: white; opacity: 0; transition: opacity .26s var(--ease); pointer-events: none; }
 .header[data-scrolled]::before { opacity: 1; }
 .header[data-scrolled] { box-shadow: 0 5px 28px #13295312; }
-.track { position: absolute; inset: auto 0 0; height: 2px; background: var(--gradient); transform-origin: left; transform: scaleX(0); }
-.bar { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1em; min-height: var(--header); }
+.track { position: absolute; z-index: 1; inset: auto 0 0; height: 2px; background: var(--gradient); transform-origin: left; transform: scaleX(0); pointer-events: none; }
+.bar { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 1em; min-height: var(--header); }
 @media (min-width: 1782px) { .bar { left: -5px; } }
 .brand { display: flex; align-items: center; gap: .44em; min-height: 44px; text-decoration: none; color: var(--navy); font-weight: 720; font-size: clamp(18px, 1.49vw, 27px); line-height: 1; letter-spacing: -.055em; white-space: nowrap; }
 .brand img { width: 1.77em; height: auto; flex: none; }
@@ -25,7 +25,8 @@
 .nav li ul b { display: block; font-weight: 620; line-height: 1.3; }
 .nav li ul small { display: block; margin-top: 2px; font-size: 13.5px; font-weight: 440; line-height: 1.35; letter-spacing: -.005em; color: var(--muted); }
 .nav li ul a:is(:hover, [aria-current]) { background: var(--pale); }
-.nav li ul a:is(:hover, [aria-current]) .tile { background: var(--violet); color: #fff; }
+.nav li ul a:hover .tile { background: #dfd3ff; color: var(--indigo); }
+.nav li ul a[aria-current] .tile { background: var(--gradient); color: #fff; }
 .nav li ul a[aria-current] b { color: var(--indigo); }
 .bar .cta { font-size: clamp(14px, 1vw, 18px); font-weight: 650; padding: .8em 1.8em; min-height: clamp(44px, 3.2vw, 58px); gap: 1.35em; white-space: nowrap; box-shadow: none; }
 .bar .cta svg { width: 1.24em; height: 1.24em; }
@@ -37,7 +38,7 @@
   .nav > ul > li > :is(a:hover, button:hover, button[aria-expanded="true"]) { color: var(--indigo); background: #e7ddff; }
   .nav > ul > li.active > :is(a, button) { color: #fff; background: var(--gradient); box-shadow: 0 8px 20px -10px #7912ff70; }
   .nav > ul > li.active > :is(a:hover, button:hover, button[aria-expanded="true"]) { color: #fff; background: var(--gradient); }
-  .nav li ul { position: absolute; left: -5px; top: calc(100% + 14px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; width: min(660px, 64vw); max-height: calc(100dvh - var(--header) - 12px); padding: 10px; overflow-y: auto; border: 1px solid var(--line); border-radius: 26px; background: #fff; box-shadow: 0 26px 70px -18px #1b265447; }
+  .nav li ul { position: absolute; left: -5px; top: calc(100% + 22px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; width: min(660px, 64vw); max-height: calc(100dvh - var(--header) - 24px); padding: 12px; overflow-y: auto; border: 1px solid var(--line); border-radius: 26px; background: #fff; box-shadow: 0 26px 70px -18px #1b265447; }
   .nav li ul[hidden] { display: none; }
   .nav li ul li:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .nav > ul > li:is(:last-child, :nth-last-child(2)) ul { left: auto; right: -5px; }

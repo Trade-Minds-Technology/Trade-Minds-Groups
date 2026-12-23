@@ -27,7 +27,7 @@ p + .disclosure { margin-top: 1.4em; }
 /* the closing band, shared with Home */
 .band { position: relative; isolation: isolate; overflow: hidden; margin-top: clamp(16px, 2vw, 36px); padding-block: clamp(46px, 4.4vw, 92px); background: radial-gradient(ellipse 54% 129% at 86% 58%, #3947ad, transparent 78%), linear-gradient(108deg, #101840, #161944); color: #fff; }
 /* two full-colour chapters meet without a white strip */
-:global(.chapter) + .band { margin-top: 0; }
+:global(.chapter) + .band { margin-top: -1px; }
 .band :focus-visible { outline-color: #fff; }
 .waves { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; }
 .bandRow { position: relative; }
@@ -45,10 +45,10 @@ p + .disclosure { margin-top: 1.4em; }
   .split { grid-template-columns: minmax(0, 1fr); }
   .bandRow > div { width: 100%; }
   /* the lines stay below the words */
-  .bandArt { right: -34%; bottom: -120%; top: auto; width: 78%; translate: none; opacity: .5; }
+  .bandArt { right: -46%; bottom: -120%; top: auto; width: 66%; translate: none; opacity: .5; }
   .waves { inset: auto 0 0; height: 7.2em; }
 }
-@media (max-width: 620px) { .bandArt { right: -60%; bottom: -84%; width: 100%; } }
+@media (max-width: 540px) { .bandArt { right: -60%; bottom: -84%; width: 100%; } }
 
 
 @media (prefers-reduced-motion: no-preference) {
@@ -232,3 +232,4 @@ p + .disclosure { margin-top: 1.4em; }
 .disclosure:nth-of-type(5n + 4) > summary { --tint: #0a746c; --wash: #d3f4ee; }
 .disclosure:nth-of-type(5n + 5) > summary { --tint: #935000; --wash: #ffedd2; }
 @media (max-width: 620px) { .lead { gap: .7em; } .lead i { width: 30px; height: 30px; border-radius: 10px; } }
+@media (max-width: 374px) { .disclosure > summary:has(.lead) { gap: 10px; padding-inline: .95em .85em; } .lead { gap: .6em; } }

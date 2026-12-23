@@ -32,7 +32,8 @@ test('amounts can be typed with Indian grouping and a rupee sign', () => {
     const r = stagnationCost({ profit, rate: 20, years: 3 });
     assert.ok(r.ok && r.value.flat === 7_500_000, profit);
   }
-  assert.equal(stagnationCost({ profit: '₹', rate: 20, years: 3 }).ok, false);
+  for (const bad of [{ profit: '₹' }, { profit: '1234,50' }, { profit: '25,00' }, { rate: '7,5' }, { rate: '7,50' }, { years: '1,0' }])
+    assert.equal(stagnationCost({ profit: 100, rate: 10, years: 3, ...bad }).ok, false, JSON.stringify(bad));
 });
 
 test('a website may be typed with or without https', () => {
@@ -40,7 +41,7 @@ test('a website may be typed with or without https', () => {
   const name = brand.fields.find((f) => f.type === 'url')!.name;
   const check = (value: string) => serviceErrors(brand, (key) => (key === name ? value : ''))[name];
   for (const site of ['example.com', 'www.example.com', 'https://example.com/shop', 'example.com:8080']) assert.equal(check(site), undefined, site);
-  for (const wrong of ['abc', 'me@example.com', 'ftp://example.com', 'two words']) assert.ok(check(wrong), wrong);
+  for (const wrong of ['abc', '12345', '.', 'none.', 'www.', 'example..com', 'me@example.com', 'ftp://example.com', 'two words']) assert.ok(check(wrong), wrong);
 });
 
 test('sales funnel: 200 enquiries at 50% and 20% gives 20 customers', () => {

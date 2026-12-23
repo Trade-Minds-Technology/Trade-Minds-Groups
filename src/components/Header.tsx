@@ -59,6 +59,14 @@ export function Header({ menu }: { menu: Menu[] }) {
       removeEventListener('scroll', schedule); removeEventListener('resize', schedule);
     };
   }, [path]);
+  // enlarged text can wrap the bar: keep scrolled-to and focused items below its real height
+  useEffect(() => {
+    const bar = root.current;
+    if (!bar) return;
+    const watch = new ResizeObserver(() => { document.documentElement.style.scrollPaddingTop = `${bar.offsetHeight + 10}px`; });
+    watch.observe(bar);
+    return () => watch.disconnect();
+  }, []);
 
   const active = (m: Menu) => {
     if (path === '/') {

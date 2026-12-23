@@ -254,7 +254,10 @@
 @media (max-width: 359px) { .actions :global(.btn), .walk { font-size: 11.8px; white-space: nowrap; } .actions { gap: .7em; } .actions :global(.btn) { padding-inline: .78em; } }
 @media (prefers-reduced-motion: reduce) { .trails, .chip, .orb > svg, .bandLines { transform: none; } }
 @media (forced-colors: active) { .lead h1 .last { color: CanvasText; background: none; } }
-/* the closing waves run below the words, not through them */
+/* the closing rings and waves run below the words, not through them */
+@media (min-width: 861px) and (max-width: 960px) { .band p { max-width: 30em; } }
+@media (min-width: 475px) and (max-width: 680px) { .bandArt { right: 50%; width: 270px; bottom: -4vw; translate: 50% 0; } }
+@media (min-width: 681px) and (max-width: 719px) { .bandCopy { width: 58%; } }
 .waves { inset: auto 0 0; height: 44%; }
-@media (max-width: 1000px) { .waves { height: 38%; } }
+@media (max-width: 1280px) { .waves { height: 36%; } }
 @media (max-width: 860px) { .waves { height: 7.2em; } }

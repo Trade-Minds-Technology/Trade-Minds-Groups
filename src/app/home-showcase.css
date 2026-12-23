@@ -38,6 +38,7 @@
 @media(max-width:760px) {
   #experience:where([data-section]) .number-accent svg { top: -.25em; width: .56em; left: 100%; }
 }
+@media(max-width:374px) { #experience:where([data-section]) .number-accent svg { top: .02em; left: calc(100% + .1em); } }
 #experience:where([data-section]) strong { font-size: clamp(52px, 5.4vw, 98px); font-weight: 580; line-height: .95; letter-spacing: -.07em; }
 #experience:where([data-section]) .figures span { margin-top: .5em; font-weight: 560; }
 #experience:where([data-section]) .art { margin-top: auto; }

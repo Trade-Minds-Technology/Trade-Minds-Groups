@@ -134,14 +134,21 @@
 }
 
 /* Rows fill up: no card is left alone on a line of its own. */
+@media (max-width: 639px) { .flow:has(> :nth-child(3):last-child) { grid-template-columns: minmax(0, 1fr); } }
 @media (min-width: 640px) { .flow:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 640px) and (max-width: 899px) { .flow:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 640px) and (max-width: 999px) {
+@media (min-width: 640px) and (max-width: 1199px) {
   .flow:has(> :nth-child(5):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .flow:has(> :nth-child(5):last-child) > :last-child { grid-column: span 2; }
 }
 @media (min-width: 720px) { :is(.defs, .cards):has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (min-width: 900px) and (max-width: 1199px) { .defs:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 719px) { :is(.defs, .cards):has(> :nth-child(3):last-child) > :last-child { grid-column: 1 / -1; } }
+@media (max-width: 1239px) { .defs:has(> :nth-child(7):last-child) > :last-child { grid-column: 1 / -1; } }
+@media (min-width: 1000px) and (max-width: 1239px) { .defs:has(> :nth-child(7):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 720px) and (max-width: 1199px) { .cards:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { .cards:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* 34%: two columns in a full-width list, one column where the list sits in half a panel */
+@media (min-width: 720px) and (max-width: 1279px) { .defs:has(> :nth-child(4):last-child) { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(250px, 34%)), 1fr)); } }
 @media (min-width: 900px) and (max-width: 1279px) { .flow:has(> :nth-child(6):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (min-width: 1000px) { .flow:has(> :nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { .flow:has(> :nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 @media (min-width: 1280px) { .flow:has(> :nth-child(6):last-child) { grid-template-columns: repeat(6, minmax(0, 1fr)); } }

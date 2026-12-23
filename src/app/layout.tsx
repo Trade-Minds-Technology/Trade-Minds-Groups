@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
+import Script from 'next/script';
 import './globals.css';
 import './controls.css';
 import { Header } from '@/components/Header';
@@ -27,8 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         {/* Keep the splash host stable through hydration. Its artwork lives in a shadow root. */}
         <div id="tmg-splash" suppressHydrationWarning/>
-        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
-        <script src="/startup-loader.js" data-min-ms="1100" />
+        <Script src="/startup-loader.js" strategy="afterInteractive" data-min-ms="1100" />
         <a className="skip" href="#main">Skip to content</a>
         {!onHold && <Header menu={headerNavigation()} />}
         <main id="main" tabIndex={-1}>{children}</main>

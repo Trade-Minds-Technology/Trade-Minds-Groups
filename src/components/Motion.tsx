@@ -122,7 +122,7 @@ export function Motion() {
     document.addEventListener('click', before, true);
     addEventListener('hashchange', after);
     return () => { document.removeEventListener('click', before, true); removeEventListener('hashchange', after); };
-  }, []);
+  }, [path]);
   useEffect(() => {
     if (previous.current !== path) {
       previous.current = path;

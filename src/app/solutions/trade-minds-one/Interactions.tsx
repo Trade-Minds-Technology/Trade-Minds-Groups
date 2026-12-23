@@ -14,20 +14,24 @@ import ui from '@/components/ui.module.css';
 import s from './one.module.css';
 
 const summaries = ['Accountability rhythm','Non-negotiable rules','Non-negotiable rules','Standalone hiring flow','Client value'];
+function Sequence({steps}:{steps:readonly string[]}) {
+  return <p className={s.sequence}>{steps.map((step,i)=><span key={i}>{step}</span>)}</p>;
+}
+
 export function CapacityExplorer() {
   const {selected,setSelected}=useCapacity();
   return <>
     <section className="section" id="frameworks" data-chapter="" aria-labelledby="framework-heading">
       <div className="wrap">
-        <p className="label">A systematic approach</p>
-        <h2 id="framework-heading">Every capacity has <em>a framework.</em></h2>
-        <p>Implement the complete Profit Acceleration System or begin with one priority capacity.</p>
+        <p className="label">Your action plan</p>
+        <h2 id="framework-heading">How we <em>{['set priorities','reach buyers','follow up on leads','build your team','connect your systems'][selected]}.</em></h2>
+        <p>See the steps for this area or choose another to compare.</p>
         <details className={ui.disclosure} id="all-flows">
           <summary>Compare all five framework flows <Icon name="down" size={20}/></summary>
           <FlowChooser selected={selected} choose={setSelected}/>
         </details>
         <div className={s.choices} role="group" aria-label="Select a framework" onKeyDown={stepKeys}>
-          {names.map((name,i)=><button type="button" data-choice="" key={name} aria-pressed={selected===i} aria-controls="capacity-detail" onClick={()=>setSelected(i)}>0{i+1} · {name}</button>)}
+          {names.map((name,i)=><button type="button" data-choice="" key={name} aria-pressed={selected===i} aria-controls="capacity-detail" onClick={()=>setSelected(i)}><span>0{i+1} · </span>{name}</button>)}
         </div>
         <span className="sr" role="status">{frameworks[selected].name} framework selected</span>
         <div className={d.frames}>
@@ -37,7 +41,7 @@ export function CapacityExplorer() {
               <div className={s.frameLead}>
                 <span>Capacity 0{i+1}</span>
                 <h3>{card.title}</h3>
-                <p className={s.sequence}>{card.flow.join(' → ')}</p>
+                <Sequence steps={card.flow}/>
                 <Process index={i}/>
                 <Link className="link" href={'/divisions/'+card.slug}>Explore the division <Icon name="arrow"/></Link>
               </div>
@@ -48,10 +52,14 @@ export function CapacityExplorer() {
                 <strong>{card.note}</strong>
                 {card.ladder && <ol className={s.ladder}>{card.ladder.map(x=><li key={x}>{x}</li>)}</ol>}
                 <h4>{summaries[i]}</h4>
-                {i===3?<p>{card.rules.join(' → ')}</p>:<ul>{card.rules.map(rule=><li key={rule}>{rule}</li>)}</ul>}
+                {i===3?<Sequence steps={card.rules}/>:<ul>{card.rules.map(rule=><li key={rule}>{rule}</li>)}</ul>}
               </div>
             </article>
           </div>)}
+        </div>
+        <div className={s.afterPlan}>
+          <a className="link" href="#capacities"><Icon name="nodes" /> All five areas</a>
+          <a className="link" href="#roadmap">First 90 days <Icon name="drop" /></a>
         </div>
       </div>
     </section>

@@ -6,11 +6,15 @@ import s from './direct.module.css';
 
 type Name = keyof typeof art;
 const Review = createContext(false);
-const Capacity = createContext<{selected:number;setSelected:(index:number)=>void}>({selected:0,setSelected:()=>{}});
+type Choice = {selected:number; area:number; setSelected:(index:number)=>void; showOwner:()=>void};
+const Capacity = createContext<Choice>({selected:0,area:0,setSelected:()=>{},showOwner:()=>{}});
 export function useCapacity(){return useContext(Capacity);}
 
 export function DirectPage({children,review,className}:{children:ReactNode;review:boolean;className:string}) {
-  const [selected,setSelected]=useState(0);
+  // The before/after view also has an owner perspective beyond the five capacities.
+  const [choice,choose]=useState({selected:0,area:0});
+  const setSelected=(index:number)=>choose({selected:index,area:index});
+  const showOwner=()=>choose(current=>({...current,area:5}));
   // Keep links to individual topics useful even when a reader hasn't opened the group.
   useEffect(()=>{
     const expand=(hash:string)=>{
@@ -39,7 +43,7 @@ export function DirectPage({children,review,className}:{children:ReactNode;revie
     };
   },[]);
   return <Review.Provider value={review}>
-    <Capacity.Provider value={{selected,setSelected}}><div data-one-content="" className={className}>{children}</div></Capacity.Provider>
+    <Capacity.Provider value={{...choice,setSelected,showOwner}}><div data-one-content="" className={className}>{children}</div></Capacity.Provider>
   </Review.Provider>;
 }
 

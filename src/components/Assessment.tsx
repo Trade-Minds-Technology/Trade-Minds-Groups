@@ -35,7 +35,7 @@ function Flow({ live }: { live: boolean }) {
   useEffect(() => {
     if (!live) return;
     history.replaceState({ ...history.state, review: draft.step }, '');
-    const pop = (e: PopStateEvent) => { if (typeof e.state?.review === 'number') { moved.current = true; setError(''); setDraft((d) => ({ ...d, step: e.state.review })); } };
+    const pop = (e: PopStateEvent) => { if (typeof e.state?.review === 'number') { moved.current = true; setError(''); setAsking(false); setDraft((d) => ({ ...d, step: e.state.review })); } };
     addEventListener('popstate', pop);
     return () => removeEventListener('popstate', pop);
     // the first entry is recorded once; later steps push their own
@@ -65,11 +65,18 @@ function Flow({ live }: { live: boolean }) {
   const reset = (e: React.MouseEvent<HTMLButtonElement>) => {
     if (e.detail > 1) return;
     // Safari does not focus a pressed button; without focus, moving away would not take the question back
+    // (the mouse-down below is held back for the same reason: Safari would drop the focus before the second click)
     if (!asking && answers.some((a) => a !== null)) { e.currentTarget.focus(); setAsking(true); return; }
     setAsking(false); setDraft(empty()); moved.current = true; setError('');
     history.pushState({ ...history.state, review: 0 }, '');
   };
-  const again = asking ? 'Clear my answers?' : 'Start again';
+  const again = asking ? 'Clear all?' : 'Start again';
+  const resetProps = {
+    onClick: reset, onBlur: () => setAsking(false),
+    onMouseDown: (e: React.MouseEvent) => e.preventDefault(),
+    // holding Enter must not answer the question it has just asked
+    onKeyDown: (e: React.KeyboardEvent) => { if (e.repeat) e.preventDefault(); },
+  };
 
   if (step > total) {
     const flagged = assessment.areas.map(([name], i) => ({ name, value: answers[i] ?? 0, i })).filter((a) => answers[a.i] !== null);
@@ -91,7 +98,7 @@ function Flow({ live }: { live: boolean }) {
         <div className={s.row}>
           <SaveReport title="Business growth self-review" rows={['Personal reflection · ' + assessment.version, ...Object.values(context).filter(Boolean), ...flagged.map(a=>a.name+' — '+assessment.scale[a.value]), '', 'Take one area to your next review. Set an owner, a deadline and a measure of progress.']} />
           <button type="button" className="btn quiet" onClick={() => go(total)}>Back to the last question</button>
-          <button type="button" className="btn quiet" onClick={reset} onBlur={() => setAsking(false)}>{again}</button>
+          <button type="button" className="btn quiet" {...resetProps}>{again}</button>
           <Link className="btn" href="/contact?service=trade-minds-one&tool=assessment">Book a diagnostic discussion</Link>
         </div>
       </div>
@@ -123,7 +130,7 @@ function Flow({ live }: { live: boolean }) {
       {error && <p className={s.error} id="review-error" role="alert" style={{ marginTop: 12 }}>{error}</p>}
       <div className={s.row}>
         {step > 0 && <button type="button" className="btn quiet" onClick={() => go(step - 1)}>Back</button>}
-        {step > 0 && <button type="button" className="link" style={{ background: 'none', border: 0, color: 'var(--link)' }} onClick={reset} onBlur={() => setAsking(false)}>{again}</button>}
+        {step > 0 && <button type="button" className="link" style={{ background: 'none', border: 0, color: 'var(--link)' }} {...resetProps}>{again}</button>}
         <button type="submit" className="btn">{step === 0 ? 'Start the 12 questions' : step === total ? 'See my guidance' : 'Next'}</button>
       </div>
     </form>

@@ -126,7 +126,7 @@
 }
 
 .eyebrowRole {
-  font-size: .92em;
+  font-size: max(.92em, 12px);
   font-weight: 680;
   letter-spacing: .12em;
   text-transform: uppercase;

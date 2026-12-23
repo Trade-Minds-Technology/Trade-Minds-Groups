@@ -90,5 +90,5 @@
   @keyframes signal { from {stroke-dashoffset:0} to {stroke-dashoffset:-1} }
   .wheel[data-detailed] button:not([aria-pressed=true]):hover { scale:1.035; }
 }
-@media (max-width:760px) { .wheel[data-detailed] { width:min(100%,342px); } }
-@container (max-width:320px) { .core small { display:none; } }
+@media (max-width:760px) { .wheel[data-detailed] { width:min(100%,clamp(280px,37svh,342px)); } }
+@container (max-width:290px) { .core small { display:none; } }

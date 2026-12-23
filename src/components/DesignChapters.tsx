@@ -182,15 +182,22 @@ const questions = [
   ['How is investment decided?', 'After diagnosis, a proposal sets out priorities, scope, timing and investment. You review the plan before deciding.'],
   ['Are results guaranteed?', 'No. We agree on what to measure and review progress with your team. Results depend on implementation, your market and other business conditions.'],
 ];
-export function Questions() {
+export function Questions({ items = questions, title = 'Before we begin.', contact = '/contact', description, multiple = false }: {
+  items?: readonly (readonly string[])[];
+  title?: string;
+  contact?: string;
+  multiple?: boolean;
+  description?: string;
+} = {}) {
   return (
     <section data-design="05" data-section="19" id="faq" className="chapter faq">
       <div className="wrap">
         <div className="questions">
-          <div className="ask"><span className="label">Frequently asked questions</span><h2>Before we begin.</h2>
+          <div className="ask"><span className="label">Frequently asked questions</span><h2>{title}</h2>
+            {description && <p>{description}</p>}
             <img className="unsure" src="/art/unsure.svg" alt="Still not sure?" width={512} height={124} loading="lazy" />
-            <Link className="btn navy" href="/contact">Ask a question <Icon name="arrow" /></Link></div>
-          <div>{questions.map(([question, answer]) => <details key={question} name="questions"><summary>{question}<Icon name="plus" /></summary><p>{answer}</p></details>)}</div>
+            <Link className="btn navy" href={contact}>Ask a question <Icon name="arrow" /></Link></div>
+          <div>{items.map(([question, answer]) => <details key={question} name={multiple ? undefined : "questions"}><summary>{question}<Icon name="plus" /></summary><p>{answer}</p></details>)}</div>
         </div>
       </div>
     </section>

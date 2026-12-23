@@ -75,7 +75,7 @@ export const coverage: [string,number[]][] = [
 export const frameworks = [
   {
     title:'Business coaching and mentoring', name:'Growth Diagnosis and Accountability', slug:'sales-growth-mentoring',
-    purpose:'Diagnose, direct and coordinate. Your business coach owns the direction and coordinates the complete growth journey.',
+    purpose:'Your coach helps you pick one priority, assign each action and review what changed.',
     flow:['Diagnose','Assess','Root cause','Strategy','Solution','Implement','Review','Accelerate'],
     steps:[
       ['Diagnose','Diagnose the business across 12 areas.'],
@@ -94,7 +94,7 @@ export const frameworks = [
   },
   {
     title:'Complete marketing system', name:'Market Authority Building', slug:'brand-build',
-    purpose:'Create visibility, trust and leads. Move from being unknown to becoming visible, trusted and preferred.',
+    purpose:'Define your ideal buyer, show why your offer fits and track which campaigns bring qualified enquiries.',
     flow:['Foundation','Identity','Infrastructure','Nurturing','Sales tools','Campaigns'],
     steps:[
       ['Strategic foundation','Ideal customer, market need, competitors and unique message.'],
@@ -112,7 +112,7 @@ export const frameworks = [
   },
   {
     title:'Complete sales system', name:'Predictable Sales Conversion', slug:'sales-growth-mentoring',
-    purpose:'Convert opportunities into revenue. Turn leads into paying customers without the owner closing every deal.',
+    purpose:'Give each enquiry a next step and a follow-up date so your team can close sales without waiting for you.',
     flow:['Funnel','Pitch','Follow-up','Referral','Measurement'],
     steps:[
       ['Funnel','Map the journey from new lead to customer and referral.'],
@@ -128,7 +128,7 @@ export const frameworks = [
   },
   {
     title:'Team and HR system', name:'Right Team Performance', slug:'recruit',
-    purpose:'Build capable and accountable people. Right people. Right roles. Clear accountability.',
+    purpose:'Clarify each role, check skills before hiring and agree on what a new team member should deliver.',
     flow:['Prepare','Document','Source','Select','Onboard','Perform'],
     steps:[
       ['Prepare','Clarify the business, role, skill, KPI and training need.'],
@@ -145,7 +145,7 @@ export const frameworks = [
   },
   {
     title:'CRM and business process automation', name:'People, Process and Technology', slug:'technologies',
-    purpose:'Understand people and process, then build and train. We bring the right technology to people.',
+    purpose:'Map how work moves between people. Automate routine reminders and make overdue tasks visible.',
     flow:['Understand people','Understand process','Design','Build','Train','Go live','Optimise'],
     steps:[
       ['Understand people','Study the users, their roles, skills, daily work and difficulties.'],

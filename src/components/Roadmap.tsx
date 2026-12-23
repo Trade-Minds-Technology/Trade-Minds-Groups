@@ -38,7 +38,7 @@ export function Roadmap({ phases, label, chart=false }: { phases: Phase[]; label
     <>
     {chart&&<div className={s.year}>
       <div aria-label="Twelve-month phases" role="group" onKeyDown={stepKeys}>{phases.map((phase,i)=><button key={phase.name} style={{flex:[1,2,3,3,2,1][i]}} aria-pressed={active===i}
-        type="button" aria-label={'Focus on '+phase.name} onClick={()=>{manual.current=Date.now()+3000;setActive(i);}}>{i+1}</button>)}</div>
+        type="button" aria-label={'Phase '+(i+1)+' · '+phase.name} onClick={()=>{manual.current=Date.now()+3000;setActive(i);}}>{i+1}</button>)}</div>
       <span aria-live="polite">{phases[active].when} · {phases[active].name}<small key={active}>{phases[active].detail}</small></span>
     </div>}
     <ol className={s.list} aria-label={label}>

@@ -5,8 +5,10 @@ export interface Failure { ok: false; errors: Record<string, string> }
 const LIMITS = { amount: 1e12, years: 10, rate: 100, count: 1e7 };
 
 function read(errors: Record<string, string>, key: string, raw: string | number, label: string, max: number, whole = false): number {
-  // accept amounts the way they are written here: 25,00,000 or ₹25,00,000
-  const text = typeof raw === 'number' ? '' : raw.replace(/[\s,₹]/g, '');
+  // accept amounts the way they are written here: 25,00,000 or ₹25,00,000. A comma that does not group digits stays,
+  // so 7,5 is reported and never read as 75
+  const plain = typeof raw === 'number' ? '' : raw.replace(/[\s₹]/g, '');
+  const text = /^-?\d{1,3}(,\d{2,3})*,\d{3}(\.\d*)?$/.test(plain) ? plain.replaceAll(',', '') : plain;
   const n = typeof raw === 'number' ? raw : text === '' ? NaN : Number(text);
   if (!Number.isFinite(n)) errors[key] = `Enter ${label} as a number.`;
   else if (n < 0) errors[key] = `${label[0].toUpperCase() + label.slice(1)} cannot be negative.`;

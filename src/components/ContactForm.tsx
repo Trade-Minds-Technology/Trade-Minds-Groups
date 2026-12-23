@@ -10,8 +10,23 @@ import s from './forms.module.css';
 
 /** What the visitor typed, kept in page memory only, so it is still here after a look at another page. */
 let typed: Record<string, string> = {};
-const keep = (name: string, value: string) => { typed = { ...typed, [name]: value }; };
-const forget = () => { typed = {}; };
+let typedAt = '';
+// the history entry is marked once, so Back can be told from a new press on the same link
+const keep = (address: string, answers: Record<string, string>) => {
+  if (history.state?.typed !== address) history.replaceState({ ...history.state, typed: address }, '');
+  typedAt = address; typed = { ...typed, ...answers };
+};
+const forget = () => { typed = {}; typedAt = ''; };
+
+const ASK = 'Please send a proposal.';
+/** A new link chooses the service. Going back to the form keeps what the visitor changed there. */
+function opening(address: string, link: { service: string; product: string; proposal: boolean }): Record<string, string> {
+  const back = typedAt === address && !!typed.service && history.state?.typed === address;
+  const goal = !back && typed.objective === ASK ? '' : typed.objective ?? '';
+  return { service: '', product: '', contactMethod: 'Email', ...typed,
+    ...(link.service && !back ? { service: link.service } : {}), ...(link.product && !back ? { product: link.product } : {}),
+    objective: !link.proposal || back || /proposal/i.test(goal) ? goal : [ASK, goal].filter(Boolean).join(' ') };
+}
 
 type Status = { kind: 'idle' | 'sending' } | { kind: 'accepted'; reference: string; test: boolean } | { kind: 'not-configured' | 'failed' | 'limited' };
 
@@ -26,7 +41,7 @@ function Enquiry({ params, connected }: { connected: boolean; params: ReturnType
   const slug = params.get('product') ?? '';
   const tool = params.get('tool') || '';
   const product = fromUrl === 'technologies' && Object.hasOwn(productSlugs, slug) ? productSlugs[slug] : '';
-  const [values, setValues] = useState<Record<string, string>>(() => ({ service: '', product: '', contactMethod: 'Email', ...typed, ...(fromUrl ? { service: fromUrl } : {}), ...(product ? { product } : {}), objective: typed.objective || (params.get('intent') === 'proposal' ? 'Please send a proposal.' : '') }));
+  const [values, setValues] = useState(() => opening(params.toString(), { service: fromUrl, product, proposal: params.get('intent') === 'proposal' }));
   const [privacy, setPrivacy] = useState(false);
   const [marketing, setMarketing] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -58,7 +73,7 @@ function Enquiry({ params, connected }: { connected: boolean; params: ReturnType
       delete next[name];
       return next;
     });
-    keep(name, value);
+    keep(params.toString(), { service: values.service, product: values.product, objective: values.objective, [name]: value });
     setValues(prev => ({ ...prev, [name]: value }));
   };
   const brief = () => {
@@ -143,9 +158,10 @@ function Enquiry({ params, connected }: { connected: boolean; params: ReturnType
           <fieldset disabled={!ready || status.kind === 'sending'} className={s.group}>
             <legend>2. About this requirement</legend>
             <div className={s.grid}>
-              {service.fields.map((f) => field(f.name, f.label, { type: f.type, options: f.options }))}
-              {field('objective', 'What do you want to achieve?', { type: 'textarea', required: !connected })}
+              {service.fields.filter((f) => f.type !== 'textarea').map((f) => field(f.name, f.label, { type: f.type, options: f.options }))}
               {field('timeframe', 'Timeframe', { type: 'select', options: ['Within a month', '1–3 months', '3–6 months', 'Just exploring'] })}
+              {service.fields.filter((f) => f.type === 'textarea').map((f) => field(f.name, f.label, { type: f.type, options: f.options }))}
+              {field('objective', 'What do you want to achieve?', { type: 'textarea', required: !connected })}
             </div>
           </fieldset>
           {connected && <>

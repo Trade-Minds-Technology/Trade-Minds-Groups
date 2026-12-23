@@ -6,6 +6,7 @@ import { Icon } from '@/components/Icon';
 import { frameworks, delivery, roles, deliverables, transformation } from '@/content/one-catalogue';
 import india from '@/content/one-outline.json';
 import { icons, names, number, order } from './Networks';
+import { useCapacity } from './Inline';
 import g from './graphics.module.css';
 import s from './one.module.css';
 import ui from '@/components/ui.module.css';
@@ -110,11 +111,12 @@ export function Process({index}:{index:number}){
 }
 
 export function Transformation(){
-  const [active,select]=useState(0);
+  const {area:active,setSelected,showOwner}=useCapacity();
+  const select=(i:number)=>i===5?showOwner():setSelected(i);
   const [,before,after]=transformation[active];
   return <div data-figure="change" className={g.change}>
     <div className={g.filters} onKeyDown={stepKeys} role="group" aria-label="Choose a business area">
-      {transformation.map(([label],i)=><button key={label} type="button" aria-pressed={active===i} onClick={()=>select(i)}>{label}</button>)}
+      {transformation.map(([label],i)=><button key={label} type="button" aria-pressed={active===i} onClick={()=>select(i)}><Icon name={icons[i]??"person"} size={18}/>{label}</button>)}
     </div>
     <div aria-live="polite"><div className={g.sides} key={active}>
       <div><span>Before</span><p>{before}</p></div>
@@ -140,7 +142,7 @@ export function TrackRecord({items}:{items:string[][]}){
 }
 
 const roleSymbols=['compass','list','megaphone','target','people','chip','key','grid'];
-const roleNames=['Coach','Coordinator','Marketing','Sales','HR','Technology','Owner','Client team'];
+const roleNames=['Coach','Project coordinator','Marketing','Sales','HR','Technology','Owner','Client team'];
 
 function DeliveryMap({active,select}:{active:number;select:(index:number)=>void}){
   const cycle=(delta:number)=>select((active+delta+delivery.length)%delivery.length);
@@ -197,24 +199,27 @@ export function Delivery(){
   </div>;
 }
 
-export function Responsibilities({type}:{type:'ownership'|'outputs'}){
+export function Responsibilities({type}:{type:'ownership'|'outputs'}) {
   const [active,select]=useState(0);
-  const rows=type==='ownership'?roles:deliverables;
-  const labels=type==='ownership'?roleNames:names;
-  const symbols=type==='ownership'?roleSymbols:icons;
-  return <div data-figure={type} className={g.assign}>
-    <div className={g.panel}>
-      <div className={type==='ownership'?g.teamMap:g.stack} onKeyDown={stepKeys}>
-        {rows.map(([key],i)=><button type="button" key={key} style={order(i)} aria-pressed={active===i} onClick={()=>select(i)}>
-          <Icon name={symbols[i]}/><span>{labels[i]}</span>
-        </button>)}
-      </div>
-      <div className={g.focus} aria-live="polite"><div key={active} className={g.enter}>
-        <small>{number(active)} / {number(rows.length-1)}</small>
-        <strong>{rows[active][0]}</strong>
-        <p>{rows[active][1]}</p>
-      </div></div>
+  const owners=type==='ownership';
+  const rows=owners?roles:deliverables;
+  const labels=owners?roleNames:names;
+  const symbols=owners?roleSymbols:icons;
+  const target=type+'-detail';
+  return <div data-figure={type} className={g.panel}>
+    <div className={owners?g.teamMap:g.stack} role="group" aria-label={owners?'Choose a role':'Choose a deliverable'} onKeyDown={stepKeys}>
+      {rows.map(([key],i)=><button type="button" key={key} style={order(i)}
+        aria-pressed={active===i} aria-controls={target} onClick={()=>select(i)}>
+        <Icon name={symbols[i]}/><span>{labels[i]}</span>
+      </button>)}
     </div>
-    <TopicRows rows={rows} active={active} select={select}/>
+    <dl id={target} className={g.focus} aria-live="polite" aria-atomic="true">
+      {rows.map(([label,description],i)=><div key={label} className={g.enter} hidden={i!==active}>
+        <dt><small>{owners?'Role':'Deliverable'} {number(i)} / {number(rows.length-1)}</small>
+          <strong>{label}</strong>
+        </dt>
+        <dd>{description}</dd>
+      </div>)}
+    </dl>
   </div>;
 }

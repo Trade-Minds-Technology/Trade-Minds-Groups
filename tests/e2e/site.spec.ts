@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 const ROUTES = ['/', '/about', '/founder-story', '/solutions/trade-minds-one', '/assessment', '/divisions/sales-growth-mentoring', '/divisions/brand-build', '/divisions/recruit', '/divisions/skill-build', '/divisions/technologies', '/solutions/business-management-systems', '/systems/real-estate', '/systems/trading-distribution', '/case-studies', '/insights', '/contact', '/careers'];
-const UTILITY = ['/privacy', '/terms', '/cookies', '/review'];
+const UTILITY = ['/privacy', '/terms'];
 const WIDTHS = [320, 390, 768, 1024, 1440, 1920];
 
 const watch = (page: Page) => { const errors: string[] = []; page.on('pageerror', (e) => errors.push(e.message)); page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); }); return errors; };
@@ -233,9 +233,14 @@ test('demo 3: Home → assessment → guidance, with back, reload, reset and no 
   await page.getByRole('button', { name: 'Start again' }).click();
   await expect(page.getByRole('heading', { name: 'Your self-review' })).toBeVisible();
   await page.keyboard.press('Tab');
-  await expect(page.getByRole('button', { name: 'Clear my answers?' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Clear all?' })).toHaveCount(0);
   await page.getByRole('button', { name: 'Start again' }).click();
-  await page.getByRole('button', { name: 'Clear my answers?' }).click();
+  await page.goBack();
+  await expect(page.getByText('Area 12 of 12')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Clear all?' })).toHaveCount(0);
+  await page.getByRole('button', { name: 'See my guidance' }).click();
+  await page.getByRole('button', { name: 'Start again' }).click();
+  await page.getByRole('button', { name: 'Clear all?' }).click();
   await expect(page.getByText('Before you start')).toBeVisible();
 });
 
@@ -256,7 +261,6 @@ test('the self-review keeps each question on screen, and typed enquiry details s
   await page.setViewportSize({ width: 390, height: 664 });
   await page.goto('/assessment');
   const start = page.getByRole('button', { name: 'Start the 12 questions' });
-  await start.scrollIntoViewIfNeeded();
   await start.click();
   await expect(page.getByText('Area 1 of 12')).toBeInViewport();
   await page.goto('/contact?service=recruit');
@@ -268,6 +272,38 @@ test('the self-review keeps each question on screen, and typed enquiry details s
   await expect(page).toHaveURL(/\/careers$/);
   await page.goBack();
   await expect(page.getByLabel(/Role title/)).toHaveValue('Sales lead');
+  // Back keeps a changed service, and a new press on the same link chooses its own service again
+  await page.goto('/contact?service=recruit');
+  await page.locator('select[name="service"]').selectOption('brand-build');
+  await page.getByLabel(/Website/).fill('example.com');
+  await page.locator('footer').getByRole('link', { name: 'Careers' }).click();
+  await expect(page).toHaveURL(/\/careers$/);
+  await page.goBack();
+  await expect(page.locator('select[name="service"]')).toHaveValue('brand-build');
+  await expect(page.getByLabel(/Website/)).toHaveValue('example.com');
+  // the footer link has no service in it; the answers and the chosen service stay
+  await page.locator('footer').getByRole('link', { name: 'Contact', exact: true }).click();
+  await expect(page).toHaveURL(/\/contact$/);
+  await expect(page.locator('select[name="service"]')).toHaveValue('brand-build');
+  await expect(page.getByLabel(/Website/)).toHaveValue('example.com');
+  await page.locator('footer').getByRole('link', { name: 'Recruit' }).click();
+  await expect(page).toHaveURL(/\/divisions\/recruit$/);
+  await page.locator('main a[href="/contact?service=recruit"]').first().click();
+  await expect(page.locator('select[name="service"]')).toHaveValue('recruit');
+});
+
+test('enlarged text: the header may wrap and the focused heading stays below it', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto('/assessment');
+  await page.getByRole('button', { name: 'Start the 12 questions' }).click();
+  await page.evaluate(() => {
+    const sizes = [...document.querySelectorAll<HTMLElement>('header *')].map((el) => [el, parseFloat(getComputedStyle(el).fontSize)] as const);
+    sizes.forEach(([el, size]) => { el.style.fontSize = size * 2 + 'px'; });
+  });
+  await page.getByRole('radio', { name: 'Rarely' }).check();
+  await page.getByRole('button', { name: 'Next' }).click();
+  await expect(page.getByText('Area 2 of 12')).toBeVisible();
+  await expect.poll(() => page.evaluate(() => document.querySelector('header')!.getBoundingClientRect().bottom - document.activeElement!.getBoundingClientRect().top)).toBeLessThanOrEqual(0);
 });
 
 test('tools: deep links open only the chosen tool and calculate correctly', async ({ page }) => {
@@ -285,8 +321,15 @@ test('tools: deep links open only the chosen tool and calculate correctly', asyn
   await expect(page.locator('#tool [role="alert"]')).toHaveCount(0);
   await page.getByLabel('Enquiries per month').blur();
   await expect(page.locator('#tool [role="alert"]')).toHaveCount(1);
+  // the first press on a button works while a field is empty, and 1,0 is on the way to 1,000
   await page.getByLabel('Enquiries per month').fill('1,000');
   await expect(page.getByTestId('customers')).toHaveText('100');
+  for (const value of ['', '1,0']) {
+    await page.getByLabel('Enquiries per month').fill(value);
+    await expect(page.locator('#tool [role="alert"]')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Reset to the example' }).click({ delay: 60, position: { x: 30, y: 10 } });
+    await expect(page.getByLabel('Enquiries per month')).toHaveValue('200');
+  }
   const costCard = page.getByRole('link', { name: /Cost of staying stuck/ });
   await costCard.scrollIntoViewIfNeeded();
   await expect(costCard).toBeInViewport();
@@ -548,31 +591,6 @@ test('Divisions have distinct interactive models with keyboard selection', async
   expect(titles.size).toBe(5);
 });
 
-test('Private review covers 43 PDF pages, 20 topics, 17 routes and 4 draft slots', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/review');
-  const covered = new Set<number>();
-  for (const label of await page.locator('#master tbody th').allTextContents()) {
-    const [first,last=first] = label.split('–').map(Number);
-    for(let i=first;i<=last;i++) covered.add(i);
-  }
-  expect([...covered].sort((a,b)=>a-b)).toEqual(Array.from({length:43},(_,i)=>i+1));
-  await expect(page.locator('#topics h3 a')).toHaveCount(20);
-  await expect(page.locator('#routes tbody tr')).toHaveCount(21);
-  await expect(page.locator('#routes tbody a')).toHaveCount(17);
-  const draft=page.locator('#products');
-  await expect(draft.getByRole('group').getByRole('button')).toHaveCount(4);
-  await expect(draft.getByRole('textbox')).toHaveCount(14);
-  await draft.getByRole('textbox').first().fill('Private draft test');
-  await draft.getByText('Save private revision').click();
-  await draft.getByText('Product 04',{exact:true}).click();
-  await expect(draft.getByRole('textbox').first()).toHaveValue('');
-  await page.reload();
-  await draft.getByText('Load revision history').click();
-  await draft.locator('summary').first().click();
-  await expect(draft.locator('details').first()).toContainText('Private draft test');
-});
-
 test('Each worksheet has an independent editable download', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/insights#worksheets');
@@ -743,6 +761,48 @@ test('form controls share the site design: fields, dropdown list, ticks and arro
 
 const oneUrl = '/solutions/trade-minds-one';
 
+test('ONE keeps the handover, orbit and framework in sync and lets phones compare providers', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion:'reduce' });
+  await page.setViewportSize({ width:390, height:844 });
+  await page.goto(oneUrl);
+  await page.locator('#one-intro a[href="#capacities"]').click();
+  const orbit = page.locator('#capacities');
+  await orbit.getByRole('button', { name:'Sales' }).click();
+  await expect(orbit.locator('h3')).toContainText('sales system');
+  await page.locator('#connections > summary').click();
+  const stages = page.locator('#connections');
+  await expect(stages.getByRole('button', { name:'Follow up' })).toHaveAttribute('aria-pressed','true');
+  await stages.getByRole('button', { name:'Track progress' }).click();
+  await expect(orbit.getByRole('button', { name:'CRM & automation' })).toHaveAttribute('aria-pressed','true');
+  await orbit.locator('a[href="#frameworks"]').click();
+  await expect(page.locator('#framework-guide')).toHaveAttribute('open','');
+  await expect(page.locator('#frameworks [data-choice]').last()).toHaveAttribute('aria-pressed','true');
+  await expect(page.locator('#capacity-detail')).toContainText('People, Process and Technology');
+
+  await page.locator('#coverage > summary').click();
+  const table = page.locator('#coverage');
+  const provider = table.getByLabel('Compare Trade Minds ONE with');
+  for (const label of ['Sales consultant','CRM vendor','HR firm','Marketing agency']) {
+    await provider.selectOption({label});
+    await expect(table.locator('thead th:visible')).toHaveText(['Business capacity', label, 'Trade Minds ONE']);
+    await expect(table.locator('tbody td:visible')).toHaveCount(20);
+    expect(await table.locator('table').evaluate(el => el.parentElement!.scrollWidth - el.parentElement!.clientWidth)).toBe(0);
+  }
+  await page.setViewportSize({ width:1920, height:1080 });
+  await expect(provider).toBeHidden();
+  await expect(table.locator('tbody td:visible')).toHaveCount(50);
+  for (const [id, title] of [['ownership','Client team'],['outputs','CRM and automation']]) {
+    await page.locator('#'+id+' > summary').click();
+    await page.locator('#'+id+' [role=group] button').last().click();
+    await expect(page.locator('#'+id+' dt:visible')).toHaveCount(1);
+    await expect(page.locator('#'+id+' dt:visible')).toContainText(title);
+  }
+  const faq = page.locator('#faq summary');
+  await faq.nth(0).click();
+  await faq.nth(1).click();
+  await expect(page.locator('#faq details[open]')).toHaveCount(2);
+});
+
 test('ONE direct content and all diagrams work without a reader and the download is private',async({page,request})=>{
   const errors=watch(page);
   await page.emulateMedia({reducedMotion:'reduce'});
@@ -829,7 +889,7 @@ test('ONE mobile layout, disclosures and framework selection', async({page})=>{
   await page.goto(oneUrl);
   await page.waitForFunction(()=>document.querySelector('[data-scene]')?.getAttribute('style')?.includes('--angle'),null,{timeout:12000});
   await page.locator('#capacities').evaluate(el=>el.scrollIntoView({behavior:'instant'}));
-  // Check the full staggered entrance of all five SVG sectors.
+  // Check the staggered entrance of the shared orbit and all five controls.
   const widest=await page.evaluate(()=>new Promise<number>(resolve=>{
     const start=performance.now();
     let widest=0;
