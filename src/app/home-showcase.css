@@ -81,8 +81,7 @@
 #outcomes:where([data-section]) .no { align-self: start; color: var(--tint); font-size: .95em; font-weight: 620; }
 #outcomes:where([data-section]) :is(h3, p) { grid-column: 1 / -1; }
 #outcomes:where([data-section]) h3 { margin: 1.3em 0 .5em; }
-#outcomes:where([data-section]) article:hover { border-color: var(--tint); box-shadow: 0 24px 44px -20px #273f8240; translate: 0 -5px; }
-#outcomes:where([data-section]) article:hover .ico { background: var(--tint); color: #fff; }
+@media (hover: hover) { #outcomes:where([data-section]) article:hover { border-color: var(--tint); box-shadow: 0 24px 44px -20px #273f8240; translate: 0 -5px; } #outcomes:where([data-section]) article:hover .ico { background: var(--tint); color: #fff; } }
 
 /* 05 reality */
 #reality:where([data-section]) .wrap { grid-template-columns: 47fr 53fr; gap: 5vw; }
@@ -94,7 +93,7 @@
 #reality:where([data-section]) .scribble svg { width: 19%; margin: -.1em 0 0 72%; }
 #reality:where([data-section]) .symptoms { display: grid; gap: .55em; margin: 1.35em 0 1.7em; }
 #reality:where([data-section]) .symptoms li { display: flex; align-items: center; gap: 1em; padding: .62em .8em; border: 1px solid #e4e9fb; border-radius: 1.1em; background: #fff; color: var(--navy); font-weight: 560; transition: translate .4s var(--ease), box-shadow .35s; }
-#reality:where([data-section]) .symptoms li:hover { translate: 7px 0; box-shadow: 0 14px 26px -18px #273f8266; }
+@media (hover: hover) { #reality:where([data-section]) .symptoms li:hover { translate: 7px 0; box-shadow: 0 14px 26px -18px #273f8266; } }
 #reality:where([data-section]) .symptoms .ico { width: 2.6em; height: 2.6em; border-radius: .85em; }
 
 /* 06 connection */
@@ -148,7 +147,7 @@
 #systems:where([data-section]) .workflow-intro { margin-bottom: 1em; }
 #systems:where([data-section]) ul { display: grid; gap: .6em; }
 #systems:where([data-section]) li > a { padding: .95em 1.15em; border: 1px solid #fff; border-radius: 1.1em; background: #ffffffc7; transition: background .3s, box-shadow .3s; }
-#systems:where([data-section]) li > a:hover { background: #fff; box-shadow: 0 16px 30px -20px #23307a80; }
+@media (hover: hover) { #systems:where([data-section]) li > a:hover { background: #fff; box-shadow: 0 16px 30px -20px #23307a80; } }
 
 /* 11 method: the six steps climb */
 .chapter.method { padding-top: clamp(20px, 2vw, 40px); }
@@ -160,7 +159,7 @@
 #method:where([data-section]) li:nth-child(5) { --rise: 4; background: linear-gradient(#5b2ae0, #3f22b8); }
 #method:where([data-section]) li:nth-child(6) { --rise: 5; background: radial-gradient(circle at 80% 0, #01a2e8, transparent 60%), linear-gradient(#27319a, #0b1437); }
 #method:where([data-section]) li:nth-child(n + 4), #method:where([data-section]) li:nth-child(n + 4) p { color: #fff; }
-#method:where([data-section]) li:hover { translate: 0 -7px; }
+@media (hover: hover) { #method:where([data-section]) li:hover { translate: 0 -7px; } }
 #method:where([data-section]) li b { display: grid; place-items: center; width: 2.9em; aspect-ratio: 1; border-radius: 50%; background: #fff; color: var(--indigo); font-size: .95em; font-weight: 680; }
 #method:where([data-section]) h3 { margin: 0 0 .35em; font-size: clamp(16px, 1.32vw, 25px); }
 #method:where([data-section]) p { margin: 0; color: #3b4168; font-size: max(.9em, 14px); line-height: 1.4; }
@@ -170,7 +169,7 @@
 #stories:where([data-section]) .case-strip { counter-reset: none; }
 #stories:where([data-section]) article { display: flex; flex-direction: column; padding: .8em .8em 1.7em; border: 1px solid var(--edge); border-radius: clamp(22px, 1.95vw, 36px); background: #fff; transition: box-shadow .35s, translate .42s var(--ease); }
 #stories:where([data-section]) article > :is(h3, p) { margin-inline: clamp(8px, .95vw, 18px); }
-#stories:where([data-section]) article:hover { box-shadow: 0 26px 44px -22px #273f8252; translate: 0 -5px; }
+@media (hover: hover) { #stories:where([data-section]) article:hover { box-shadow: 0 26px 44px -22px #273f8252; translate: 0 -5px; } }
 #stories:where([data-section]) .shot { position: relative; margin-bottom: 2.4em; }
 #stories:where([data-section]) .shot img { width: 100%; aspect-ratio: 1.72; border-radius: clamp(16px, 1.45vw, 28px); object-fit: cover; }
 #stories:where([data-section]) .shot b { position: absolute; bottom: 0; left: .85em; translate: 0 50%; display: flex; align-items: center; gap: .55em; padding: .55em 1.05em; border: 4px solid #fff; border-radius: 3em; background: #ffe3f1; color: #8f1f5f; font-size: max(.9em, 14px); font-weight: 640; }
@@ -201,9 +200,9 @@
 /* 14 insights: a wide tile opens and closes the set */
 #insights:where([data-section]) .resource-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 #insights:where([data-section]) .resource-grid a { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 2.1em; min-height: clamp(215px, 17.4vw, 320px); padding: clamp(20px, 1.8vw, 34px); border: 1px solid #fff; border-radius: clamp(20px, 1.85vw, 34px); background: radial-gradient(circle at 100% 0, var(--wash), transparent 60%), #fff; color: var(--navy); text-decoration: none; box-shadow: 0 16px 36px -30px #273f82a6; transition: box-shadow .35s, translate .42s var(--ease); }
-#insights:where([data-section]) .resource-grid a:hover { translate: 0 -5px; box-shadow: 0 28px 44px -24px #273f8266; }
+@media (hover: hover) { #insights:where([data-section]) .resource-grid a:hover { translate: 0 -5px; box-shadow: 0 28px 44px -24px #273f8266; } }
 #insights:where([data-section]) .resource-grid a > svg { position: absolute; top: 1.35em; right: 1.35em; width: 2.5em; height: 2.5em; padding: .66em; border-radius: 50%; background: #fff; color: var(--navy); transition: background .3s, color .3s; }
-#insights:where([data-section]) .resource-grid a:hover > svg { background: var(--violet); color: #fff; }
+@media (hover: hover) { #insights:where([data-section]) .resource-grid a:hover > svg { background: var(--violet); color: #fff; } }
 #insights:where([data-section]) small { color: var(--tint); font-weight: 650; }
 #insights:where([data-section]) h3 { margin: .25em 0 .35em; }
 #insights:where([data-section]) p { font-size: .94em; line-height: 1.45; }

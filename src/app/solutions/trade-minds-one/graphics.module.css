@@ -264,8 +264,10 @@
 .journey li:nth-child(n+7) { --stage:#d2dfff }
 .journey li:nth-child(n+9) { --stage:#c3e7ff }
 .journey li button span { flex:none; color:var(--indigo); background:white }
-.journey li button:is(:hover,[aria-pressed=true]) { background:linear-gradient(122deg,#6812e7,#3635be); color:white }
-.journey li button:is(:hover,[aria-pressed=true]) span { color:var(--indigo); background:white }
+.journey li button[aria-pressed=true] { background:linear-gradient(122deg,#6812e7,#3635be); color:white }
+@media (hover: hover) { .journey li button:hover { background:linear-gradient(122deg,#6812e7,#3635be); color:white } }
+.journey li button[aria-pressed=true] span { color:var(--indigo); background:white }
+@media (hover: hover) { .journey li button:hover span { color:var(--indigo); background:white } }
 @media(max-width:540px){
   .journey li button { flex-direction:column; align-items:flex-start; justify-content:center; padding:.65em; font-size:.9em; line-height:1.18 }
   .journey li button span { width:30px; height:30px }

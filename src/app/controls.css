@@ -54,10 +54,10 @@ option { background-color: #fff; color: var(--navy); font-weight: 500; }
 input[type="radio"] { border-radius: 50%; }
 input[type="checkbox"]:checked { border-color: var(--violet); background-color: var(--violet); background-image: var(--tick); }
 input[type="radio"]:checked { border: 7px solid var(--violet); }
-label:hover > :is(input[type="checkbox"], input[type="radio"]):not(:disabled) { border-color: var(--violet); }
+@media (hover: hover) { label:hover > :is(input[type="checkbox"], input[type="radio"]):not(:disabled) { border-color: var(--violet); } }
 
 /* states shared by all of them; a ticked box is no longer an error */
-:is(select, textarea, input):hover:not(:disabled) { border-color: var(--field-hover); }
+@media (hover: hover) { :is(select, textarea, input):hover:not(:disabled) { border-color: var(--field-hover); } }
 :is(select, textarea, input)[aria-invalid="true"]:not(:checked) { border-color: var(--danger); box-shadow: 0 0 0 1px var(--danger); }
 :is(select, textarea, input):disabled { background-color: var(--pale); color: var(--muted); cursor: not-allowed; opacity: 1; }
 

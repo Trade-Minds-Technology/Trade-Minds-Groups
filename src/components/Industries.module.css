@@ -9,7 +9,7 @@
 .choices { grid-column: 2; grid-row: 1; display: flex; gap: .7em; }
 .choices button { position: relative; display: flex; flex: 1; flex-direction: column; align-items: start; gap: .6em; padding: .55em .55em .75em; border: 1px solid #ffffff5c; border-radius: 1.15em; background: #0b1030a6; backdrop-filter: blur(12px); color: #fff; font-size: clamp(14px, 1.06vw, 19px); font-weight: 600; line-height: 1.25; text-align: left; transition: background .35s, color .35s, translate .4s var(--ease); }
 .choices button img { width: 100%; aspect-ratio: 2.1; object-fit: cover; border-radius: .8em; }
-.choices button:hover { translate: 0 -5px; }
+@media (hover: hover) { .choices button:hover { translate: 0 -5px; } }
 .choices button[aria-pressed="true"] { border-color: #fff; background: #fff; color: var(--indigo); }
 @media (min-width: 681px) { .choices button:focus-visible { outline-color: #fff; box-shadow: 0 0 0 9px var(--violet); } }
 .summary { grid-column: 1; grid-row: 1; padding: clamp(20px, 2vw, 38px); border-radius: clamp(20px, 1.8vw, 34px); background: #fff; box-shadow: 0 30px 60px -30px #050a2acc; }

@@ -3,7 +3,7 @@
 .options button { display:flex; align-items:center; gap:.75em; padding:1em; border-radius:18px; border:1px solid var(--line); background:white; font-weight:600; color:var(--navy); font-size:1em; text-align:left; cursor:pointer; min-height:56px; transition:background .25s,color .25s }
 .options button svg { flex-shrink:0 }
 .options button svg:last-child { margin-left:auto }
-.options button:hover { background:var(--lilac) }
+@media (hover: hover) { .options button:hover { background:var(--lilac) } }
 .options button[aria-pressed=true] { background:linear-gradient(112deg,#6911e7,#3c51cf); color:white; border-color:transparent }
 .panel { overflow:hidden; background:linear-gradient(124deg,#e2f3ff,#f4f1ff); border-radius:28px }
 .panel article { display:grid; grid-template-columns: .85fr 1.3fr; position:relative }

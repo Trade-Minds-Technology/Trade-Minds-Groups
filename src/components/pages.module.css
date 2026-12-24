@@ -6,7 +6,7 @@
 .cards > li:nth-child(6n + 5) { --tint: #935000; --wash: #ffedd2; }
 .cards > li:nth-child(6n + 6) { --tint: #3b38cc; --wash: #e2e5ff; }
 .cards :is(h3, h4) a { color: var(--navy); text-decoration: none; }
-.cards :is(h3, h4) a:hover { color: var(--indigo); text-decoration: underline; }
+@media (hover: hover) { .cards :is(h3, h4) a:hover { color: var(--indigo); text-decoration: underline; } }
 /* one link in the card: the whole card opens it */
 .cards > li:has(> .icon) a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 .cards h3, .cards h4 { margin-bottom: .4em; }
@@ -21,7 +21,7 @@
 .toc { position: sticky; top: var(--header); z-index: 20; background: #fffffff2; backdrop-filter: blur(8px); border-block: 1px solid var(--line); }
 .toc ul { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--violet) transparent; }
 .toc a { display: flex; align-items: center; min-height: 48px; padding: 0 12px; white-space: nowrap; font-size: .9rem; font-weight: 540; color: var(--navy); text-decoration: none; }
-.toc a:hover { color: var(--violet); }
+@media (hover: hover) { .toc a:hover { color: var(--violet); } }
 .flow { counter-reset: flow; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 14px; }
 .flow li { counter-increment: flow; border-top: 3px solid; border-image: var(--gradient) 1; padding-top: 14px; }
 .flow li::before { content: counter(flow, decimal-leading-zero); font-weight: 700; color: var(--violet); font-size: .8rem; display: block; }

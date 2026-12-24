@@ -43,11 +43,11 @@
   .teamIcons i:nth-child(3) { transition-delay:.08s; }
   .teamIcons i:nth-child(4) { transition-delay:.12s; }
   .teamIcons i:nth-child(5) { transition-delay:.16s; }
-  .shortcut:hover i { translate:0 -4px; }
+  @media (hover: hover) { .shortcut:hover i { translate:0 -4px; } }
 }
 @media(prefers-reduced-motion:no-preference){
   .shortcut strong svg { transition:translate .3s var(--ease); }
-  .shortcut:hover strong svg { translate:0 3px; }
+  @media (hover: hover) { .shortcut:hover strong svg { translate:0 3px; } }
   .copy h1 em path { stroke-dasharray:1; animation:underline .85s .35s var(--ease) backwards; }
   @keyframes underline { from {stroke-dashoffset:1;} }
 }
@@ -110,7 +110,7 @@
 }
 .choices button { background:white; color:var(--royal); border:1px solid #c5d4ee; border-radius:100px; min-height:46px; padding:.64em 1.3em; font-weight:600; font-size:.92em; }
 .choices [aria-pressed=true] { color:white; background:var(--violet); border-color:var(--violet); }
-.choices button:hover { border-color:var(--violet); }
+@media (hover: hover) { .choices button:hover { border-color:var(--violet); } }
 .framework { display:grid; grid-template-columns:minmax(0,38%) minmax(0,1fr); border-radius:var(--round); border:1px solid var(--fine); overflow:hidden; }
 .frameLead,.frameDetails { padding:clamp(22px,3vw,56px); }
 .frameLead { background:radial-gradient(ellipse at 16% 95%,#6142c5,transparent 42%),linear-gradient(158deg,#18265d,#32499e); color:white; position:relative; }

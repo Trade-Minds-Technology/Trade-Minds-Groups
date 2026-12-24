@@ -6,7 +6,7 @@
 .card p { font-size: .96em; line-height: 1.5; }
 .step { display: flex; justify-content: space-between; align-items: center; gap: 1em; color: #9ddfff; font-size: max(.88em, 13px); font-weight: 570; }
 .step a { display: inline-flex; align-items: center; gap: .4em; min-height: 28px; font-weight: 600; text-decoration: none; }
-.step a:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (hover: hover) { .step a:hover { text-decoration: underline; text-underline-offset: 4px; } }
 .step svg { width: 1em; height: 1em; }
 
 
@@ -28,7 +28,7 @@
 .wheel button { position: absolute; display: grid; justify-items: center; gap: .4em; width: 29%; min-height: 60px; padding: .8em .45em; border: 1px solid #ffffff38; border-radius: 1.2em; background: #172255f2; color: #fff; box-shadow: 0 14px 38px #0002; font-size: clamp(12px, 1vw, 17px); line-height: 1.16; translate: -50% -50%; transition: background .4s, box-shadow .5s, opacity .6s var(--ease), scale .7s var(--ease); }
 .wheel button svg { width: 1.45em; height: 1.45em; }
 .wheel button[aria-pressed="true"] { background: var(--violet); box-shadow: 0 12px 34px #7912ff4d; }
-.wheel button:not([aria-pressed="true"]):hover { background: #26347c; }
+@media (hover: hover) { .wheel button:not([aria-pressed="true"]):hover { background: #26347c; } }
 .wheel button:nth-of-type(1) { left: 50%; top: 10%; }
 .wheel button:nth-of-type(2) { left: 85.5%; top: 38%; transition-delay: 0s, 0s, .12s, .12s; }
 .wheel button:nth-of-type(3) { left: 75%; top: 84%; transition-delay: 0s, 0s, .24s, .24s; }
@@ -57,7 +57,7 @@
   .core strong { font-size: 14px; }
 
 
-  .step a { min-height: 38px; }
+  .step a { min-height: 44px; }
 }
 @media (forced-colors: active) { .wheel button[aria-pressed="true"] { outline: 2px solid Highlight; } }
 /* keep the glow inside the page margin */
@@ -88,7 +88,7 @@
 @media (prefers-reduced-motion:no-preference) {
   .pulse { stroke-dasharray:.08 1; animation:signal .86s var(--ease) both; }
   @keyframes signal { from {stroke-dashoffset:0} to {stroke-dashoffset:-1} }
-  .wheel[data-detailed] button:not([aria-pressed=true]):hover { scale:1.035; }
+  @media (hover: hover) { .wheel[data-detailed] button:not([aria-pressed=true]):hover { scale:1.035; } }
 }
 @media (max-width:760px) { .wheel[data-detailed] { width:min(100%,clamp(280px,37svh,342px)); } }
 @container (max-width:290px) { .core small { display:none; } }

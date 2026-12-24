@@ -48,7 +48,7 @@
 .stages::before { content:""; position:absolute; left:8%; right:8%; top:50%; height:2px; background:var(--gradient); z-index:-1; }
 .stages button { display:flex; flex-direction:column; justify-content:center; align-items:center; gap:.52em; padding:17px 10px;
   border:1px solid #d6def7; border-radius:16px; font-weight:610; background:white; color:var(--royal); line-height:1.25; }
-.stages button:hover { border-color:var(--indigo); }
+@media (hover: hover) { .stages button:hover { border-color:var(--indigo); } }
 .stages [aria-pressed=true] { color:white; background:linear-gradient(114deg,#7811ed,#3041bc); border-color:transparent; box-shadow:0 8px 22px -9px #5933c890; }
 .stages + div > div { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
 .stages + div > div > div { background:white; padding:1em 1.3em; border-radius:14px; }
@@ -68,7 +68,7 @@
 .resources > details > summary,.differences > details > summary {
   padding:.86em var(--inset); min-height:64px; gap:12px; font-size:clamp(16px,1.2vw,21px); letter-spacing:-.02em; line-height:1.38; border-radius:14px;
 }
-.resources > details > summary:hover,.differences > details > summary:hover { color:var(--indigo); }
+@media (hover: hover) { .resources > details > summary:hover, .differences > details > summary:hover { color:var(--indigo); } }
 .resources > details > div,.differences > details > div { padding:12px var(--inset) clamp(20px,1.9vw,32px); }
 .resources > details > summary > svg,.differences > details > summary > svg { width:30px; height:30px; padding:6px; }
 /* Shared gutters for the flat list and the provider comparison inside it. */
@@ -132,7 +132,7 @@
 .options i { display:grid; place-items:center; width:20px; height:20px; border:1px solid #8693b2; border-radius:50%; }
 .options button[aria-pressed=true] { background:linear-gradient(120deg,#f5efff,#eff5ff); border-color:#8653fa; box-shadow:0 8px 20px -12px #6734d648; }
 .options button[aria-pressed=true] i { border:6px solid #6822dc; }
-.options button:hover { border-color:#8556ec; }
+@media (hover: hover) { .options button:hover { border-color:#8556ec; } }
 .recommend {
   position:relative; overflow:clip; isolation:isolate; border-radius:var(--round);
   background:radial-gradient(ellipse at 106% 105%,#34379c,transparent 70%),linear-gradient(115deg,#0c1947,#201959);
@@ -150,7 +150,7 @@
 .actions,.services { display:flex; flex-wrap:wrap; align-items:center; gap:0 1.3em; }
 .services { gap:.4em; }
 .services a { display:inline-flex; gap:.35em; align-items:center; min-height:44px; color:white; text-decoration:none; background:#cbdcff15; border:1px solid #b5c6ff77; border-radius:14px; font-weight:600; font-size:clamp(14px,.9em,17px); padding:.5em .85em; }
-.services a:hover { color:var(--navy); background:white; }
+@media (hover: hover) { .services a:hover { color:var(--navy); background:white; } }
 @media (prefers-reduced-motion:no-preference) {
   .options button { transition:background .38s,border-color .38s,box-shadow .38s; }
   .options i { transition:border .26s; }

@@ -62,7 +62,7 @@
 .matrix tbody td:last-child{background:#f2eeff;color:#3a286b;font-weight:540}
 .matrix thead th,.matrix thead th:first-child{background:var(--deep);color:white;font-weight:590}
 .matrix thead th:last-child{background:var(--violet)}
-.matrix tbody tr:hover>*{box-shadow:inset 0 0 0 100px #5e51aa08}
+@media (hover: hover) { .matrix tbody tr:hover>*{box-shadow:inset 0 0 0 100px #5e51aa08} }
 .year{padding:0 0 clamp(42px,4.8vw,90px);color:white}
 .year h3{font-size:clamp(22px,1.95vw,36px);font-weight:530}
 .year ol{display:grid;grid-template-columns:repeat(6,1fr);margin:2em 0 1.4em}
@@ -125,7 +125,7 @@
 .chapter .text-link { display:inline-flex; align-items:center; gap:.65em; text-decoration:none; min-height:44px; }
 .chapter .ico { display:grid; place-items:center; flex:none; }
 .chapter .text-link svg,.chapter .resource-grid a>svg,.chapter summary svg { width:1.25em; height:1.25em; flex:none; }
-.chapter .text-link:hover { text-decoration:underline; }
+@media (hover: hover) { .chapter .text-link:hover { text-decoration:underline; } }
 .chapter .network svg { margin-inline:auto; }
 .chapter.connection .text-link,.chapter.belief :is(.label,.text-link,h2 em) { color:var(--light); }
 .chapter:is(.belief,.connection) :focus-visible,.profit .wrap > [aria-live] :focus-visible { outline-color:#fff; }
@@ -147,7 +147,7 @@
 .tour-buttons { display:flex; flex-wrap:wrap; gap:8px; }
 .tour-buttons span { display:contents; }
 .tour-buttons :is(button,a) { padding:.72em 1.05em; display:inline-flex; align-items:center; justify-content:center; min-height:44px; background:white; border:1px solid #cbd4ee; border-radius:6em; color:var(--deep); text-decoration:none; font-weight:600; font-size:max(.88em,14px); line-height:1.2; }
-.tour-buttons :is(button,a):hover { border-color:var(--violet); }
+@media (hover: hover) { .tour-buttons :is(button,a):hover { border-color:var(--violet); } }
 .tour-buttons button[aria-pressed=true] { background:var(--violet); color:#fff; border-color:transparent; }
 .workflow-demo article { border-radius:1em; padding:1.5em; background:white; margin-top:1.2em; }
 .workflow-demo dl,.workflow-demo dd { margin:0; }

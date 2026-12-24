@@ -15,7 +15,7 @@
 @media (max-width: 1180px) { :root { --pad: 5vw; } }
 @media (max-width: 680px) { :root { --pad: 5.4vw; --space: 44px; --header: 66px; } }
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header) + 10px); }
+html { -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; scroll-padding-top: calc(var(--header) + 10px); }
 /* DM Sans here has no rupee sign: size the system one to the digits beside it */
 @font-face { font-family: "TM Rupee"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"); font-weight: 600 1000; unicode-range: U+20B9; size-adjust: 96%; }
 @font-face { font-family: "TM Rupee"; src: local("Arial"), local("ArialMT"), local("Roboto"); font-weight: 100 599; unicode-range: U+20B9; size-adjust: 96%; }
@@ -65,23 +65,23 @@ main:focus { outline: none; }
 .lede { font-size: clamp(16px, 1.3vw, 23px); line-height: 1.56; max-width: 34em; color: #404966; }
 .grad { padding-right: .08em; margin-right: -.08em; color: transparent; background: var(--headline); -webkit-background-clip: text; background-clip: text; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1em 2em; margin-top: 1.95em; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 1.2em; min-height: 44px; padding: 1.05em 1.8em; border-radius: 60px; border: 0; background: var(--violet); color: #fff; font-size: clamp(13px, 1.02vw, 18px); font-weight: 610; line-height: 1.25; letter-spacing: -.012em; text-decoration: none; text-align: center; box-shadow: 0 11px 26px -8px #7912ff5e; transition: background .3s, translate .4s var(--ease), box-shadow .4s; }
-.btn:hover { background: var(--indigo); translate: 0 -3px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 1.2em; min-height: 44px; padding: 1.05em 1.8em; border-radius: 60px; border: 0; background: var(--violet); color: #fff; font-size: clamp(13px, 1.02vw, 18px); font-weight: 610; line-height: 1.25; letter-spacing: -.012em; text-decoration: none; text-align: center; box-shadow: 0 11px 26px -8px #7912ff5e; transition: background .3s, translate .4s var(--ease), scale .18s var(--ease), box-shadow .4s; }
+@media (hover: hover) { .btn:hover { background: var(--indigo); translate: 0 -3px; } }
 .btn:active { translate: 0; scale: .975; }
 /* the browser's own tap flash is off, so links and rows answer a press here */
 :is(a, button, summary):not(.btn):active { opacity: .7; }
 .btn svg { width: 1.25em; height: 1.25em; flex: none; transition: translate .42s var(--ease); }
-.btn:hover svg { translate: 4px 0; }
+@media (hover: hover) { .btn:hover svg { translate: 4px 0; } }
 .btn.quiet { background: #fff; color: var(--navy); box-shadow: inset 0 0 0 1px #c3cbe6; }
-.btn.quiet:hover { background: var(--pale); }
+@media (hover: hover) { .btn.quiet:hover { background: var(--pale); } }
 .btn.navy { background: #101a42; box-shadow: none; }
 .btn.white { background: #fff; color: var(--ink); box-shadow: none; }
-.btn.white:hover { background: #e9f4ff; }
+@media (hover: hover) { .btn.white:hover { background: #e9f4ff; } }
 .btn.btn:is(:disabled, [aria-disabled="true"]) { background: #c9cbdc; color: #3f466b; box-shadow: none; translate: none; cursor: not-allowed; }
 .link { display: inline-flex; align-items: center; gap: .65em; min-height: 44px; font-size: clamp(14px, 1.06vw, 19px); font-weight: 640; letter-spacing: -.012em; text-decoration: none; }
-.link:hover { text-decoration: underline; }
+@media (hover: hover) { .link:hover { text-decoration: underline; } }
 .link svg { width: 1.25em; height: 1.25em; flex: none; transition: translate .42s var(--ease); }
-.link:hover svg { translate: 4px 0; }
+@media (hover: hover) { .link:hover svg { translate: 4px 0; } }
 .note { font-size: max(.84em, 13px); color: var(--muted); }
 .notice { padding: 14px 18px; border-radius: 14px; background: var(--pale); border: 1px solid var(--line); font-size: .9rem; max-width: none; }
 /* navy surfaces */
@@ -182,3 +182,12 @@ main:focus { outline: none; }
 #assessment { position: relative; isolation: isolate; }
 #assessment::before { content: ""; position: absolute; z-index: -1; inset-block: clamp(16px, 2vw, 32px); inset-inline: calc((min(100vw - 24px, 1262px) - 100%) / -2); border-radius: clamp(24px, 2.6vw, 48px); background: radial-gradient(ellipse 60% 90% at 0 100%, #cdb9ff, transparent 72%), radial-gradient(ellipse 60% 90% at 75% 0, #c3ecff, transparent 75%), #eef2ff; }
 #assessment > * { box-shadow: 0 0 0 7px #ffffff80, 0 40px 70px -34px #23307a80; }
+
+/* Opening sections unfold: the height eases and the text follows a moment later. Other browsers open them at once. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports selector(::details-content) and (interpolate-size: allow-keywords) {
+    details { interpolate-size: allow-keywords; }
+    details::details-content { height: 0; opacity: 0; overflow: clip; transition: height .42s var(--ease), opacity .16s, content-visibility .42s allow-discrete; }
+    details[open]::details-content { height: auto; opacity: 1; overflow: visible; transition: height .42s var(--ease), opacity .3s ease-out .09s, content-visibility .42s allow-discrete, overflow .42s step-end allow-discrete; }
+  }
+}

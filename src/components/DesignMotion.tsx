@@ -7,7 +7,8 @@ import { useEffect } from 'react';
 type Entrance = [string, Keyframe[], number];
 const pop: Keyframe[] = [{opacity:0,scale:.3,rotate:'-35deg'},{opacity:1,scale:1.14,rotate:'6deg',offset:.62},{opacity:1,scale:1,rotate:'0deg'}];
 const extras: Record<string, Entrance[]> = {
-  '02':[['.figures .art > *',pop,45]],
+  // the drawn hub arrives as one piece: moving the parts of a drawing lays it out again on every frame
+  '02':[['.figures .art:not(svg) > *',pop,45],['.figures svg.art',pop,0]],
   '03':[['.pin',[{opacity:0,scale:.2},{opacity:1,scale:1.12,offset:.6},{opacity:1,scale:1}],0]],
   '04':[['.out-grid .ico',pop,85]],
   '05':[['.scribble',[{opacity:0,rotate:'-16deg',translate:'0 12px'},{opacity:1,rotate:'0deg',translate:'0 0'}],0]],
