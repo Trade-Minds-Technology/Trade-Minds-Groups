@@ -8,13 +8,15 @@ import { Footer } from '@/components/Footer';
 import { Motion } from '@/components/Motion';
 import { assetPath, onHold } from '@/lib/site';
 import { office } from '@/content/company';
+import { siteUrl } from '@/lib/seo';
 import { headerNavigation } from '@/lib/navigation';
 
 const dm = localFont({ src: '../../assets/fonts/dm-sans.woff2', variable: '--font', display: 'swap', weight: '100 1000' });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(office.url),
-  alternates: { canonical: './' },
+  metadataBase: siteUrl,
+  applicationName: office.name,
+  verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
   title: { default: 'Trade Minds Groups · Business growth and transformation', template: '%s · Trade Minds Groups' },
   description: 'Strategy, marketing, hiring, training and business systems coordinated for small and medium-sized businesses.',
   icons: { icon: assetPath('/brand/mark.webp') },
@@ -24,7 +26,7 @@ export const viewport: Viewport = { width: 'device-width', initialScale: 1, them
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-GB" className={dm.variable} data-scroll-behavior="smooth">
+    <html lang="en-IN" className={dm.variable} data-scroll-behavior="smooth">
       <body>
         {/* Keep the splash host stable through hydration. Its artwork lives in a shadow root. */}
         <div id="tmg-splash" suppressHydrationWarning/>

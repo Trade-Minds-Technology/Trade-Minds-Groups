@@ -18,6 +18,9 @@ jobs:
     env:
       GITHUB_PAGES: 'true'
       SITE_MODE: 'review'
+      # Only the public export opts into indexing. Keep local previews out of search.
+      GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
+      SITE_URL: 'https://trade-minds-technology.github.io/Trade-Minds-Groups/'
     steps:
       - name: Checkout
         uses: actions/checkout@v7

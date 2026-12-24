@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
+import { PageSchema } from '@/components/PageSchema';
 import { notFound } from 'next/navigation';
 import { Band, Cta, Disclosure, PageHero, Section, Ticks } from '@/components/ui';
 import { Icon } from '@/components/Icon';
@@ -17,7 +19,7 @@ export const generateStaticParams = () => divisions.filter((d) => route(d.id)).m
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const d = divisionBySlug((await params).slug);
-  return d ? { title: d.name, description: `${d.headline} ${d.outcome}` } : {};
+  return d && route(d.id) ? pageMetadata('/divisions/' + d.slug) : {};
 }
 
 export default async function DivisionPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -37,6 +39,7 @@ export default async function DivisionPage({ params }: { params: Promise<{ slug:
   const [tryIt,method,output,measure]=labels[d.slug];
   return (
     <>
+      <PageSchema path={'/divisions/' + d.slug} />
       {/* 01 */}
       <PageHero crumbs={[['Our Divisions', '/#divisions'], [d.name]]} label={`Trade Minds ${d.name}`} title={d.headline} lede={copy.intro} image={d.photo ?? undefined}>
         <div className="actions"><Cta href={contact}>{record.ctaLabel}</Cta><a className="link" href="#try-it">{tryIt}<Icon name="drop" /></a></div>

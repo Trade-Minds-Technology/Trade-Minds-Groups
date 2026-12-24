@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
+import { PageSchema } from '@/components/PageSchema';
 import { notFound } from 'next/navigation';
 import { Band, Cta, Disclosure, PageHero, Section, Ticks } from '@/components/ui';
 import { Icon } from '@/components/Icon';
@@ -12,7 +14,7 @@ export const generateStaticParams = () => systems.filter((x) => route(x.id)).map
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const x = systemBySlug((await params).slug);
-  return x ? { title: x.name, description: x.outcome } : {};
+  return x && route(x.id) ? pageMetadata('/systems/' + x.slug) : {};
 }
 
 export default async function SystemPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -22,6 +24,7 @@ export default async function SystemPage({ params }: { params: Promise<{ slug: s
   const demo = `/contact?service=technologies&product=${x.slug}`;
   return (
     <>
+      <PageSchema path={'/systems/' + x.slug} />
       <PageHero crumbs={[['Business Management Systems', '/solutions/business-management-systems'], [x.name]]} label={x.industry} title={x.name} lede={x.outcome} image={x.photo}>
         <div className="actions"><Cta href={demo}>Discuss a guided demo</Cta><Cta href={`${demo}&intent=proposal`} variant="text">Request a proposal</Cta></div>
         <p className="notice" style={{ marginTop: 18 }}>{property ? 'Bring a sample project listing and the steps you follow after a site visit.' : 'Bring a sample dealer request and explain how you approve a quotation.'}</p>

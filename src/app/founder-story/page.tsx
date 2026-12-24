@@ -1,12 +1,13 @@
 import { Connection, Founder } from '@/components/DesignChapters';
 import { DesignMotion } from '@/components/DesignMotion';
 import { FounderSignature } from '@/components/FounderSignature';
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
+import { PageSchema } from '@/components/PageSchema';
 import { Band, Cta, PageHero, Section } from '@/components/ui';
 import { gate } from '@/lib/gate';
 import s from '@/components/pages.module.css';
 
-export const metadata: Metadata = { title: 'Founder and our story', description: 'How sales mentoring led to five specialist divisions.' };
+export const metadata = pageMetadata('/founder-story');
 
 const chapters = [
   ['Sales Growth Mentoring', 'Building the right direction', 'The work began by helping owners understand their challenges, find growth opportunities, set strategy and work towards measurable outcomes.'],
@@ -20,6 +21,7 @@ export default function FounderStory() {
   gate(3);
   return (
     <>
+      <PageSchema path="/founder-story" />
       <DesignMotion/>
       <PageHero story crumbs={[['About', '/about'], ['Founder and our story']]} label={<FounderSignature variant="pill" role="Founder and CEO" />} title="From mentoring to transformation." lede="Trade Minds began with one purpose: to help business owners grow sales, improve profit and realise what their business can do." />
       <div id="origin"><Founder/></div>

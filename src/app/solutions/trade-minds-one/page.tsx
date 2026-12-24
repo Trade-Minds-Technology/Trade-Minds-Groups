@@ -1,7 +1,8 @@
 import { Compare, Method, Questions } from '@/components/DesignChapters';
 import { Journey as Quarter } from '@/components/DesignInteractions';
 import { DesignMotion } from '@/components/DesignMotion';
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
+import { PageSchema } from '@/components/PageSchema';
 import { Breadcrumbs, Disclosure, Photo, Section, Ticks } from '@/components/ui';
 import { Icon } from '@/components/Icon';
 import { HealthCheck } from '@/components/HealthCheck';
@@ -24,10 +25,7 @@ import { CapacityExplorer, CostExample, AssessmentWheel } from './Interactions';
 import plan from './plan.module.css';
 import s from './one.module.css';
 
-export const metadata: Metadata = {
-  title: 'Trade Minds ONE · Profit Acceleration System',
-  description: 'From stuck to scalable. Explore the five capacities, growth assessment, first 90 days and 12-month implementation journey for Indian SMEs and MSMEs.',
-};
+export const metadata = pageMetadata('/solutions/trade-minds-one');
 
 function Comparison({labels,rows}:{labels:string[];rows:string[][]}) {
   return <div className={s.table}><table>
@@ -74,6 +72,7 @@ function Hero() {
 export default function One() {
   gate(4);
   return <DirectPage review={review} className={s.page}>
+    <PageSchema path="/solutions/trade-minds-one" />
     <DesignMotion/>
     <Hero/>
     <FiveCapacities/>

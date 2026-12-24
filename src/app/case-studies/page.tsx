@@ -1,16 +1,18 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
+import { PageSchema } from '@/components/PageSchema';
 import { Band, Cta, PageHero, Section, Ticks } from '@/components/ui';
 import { cases, publishable } from '@/content/cases';
 import { gate } from '@/lib/gate';
 import s from '@/components/pages.module.css';
 
-export const metadata: Metadata = { title: 'How we measure results', description: 'How client results are measured and published.' };
+export const metadata = pageMetadata('/case-studies');
 
 export default function CaseStudies() {
   gate(18);
   const approved = cases.filter(publishable);
   return (
     <>
+      <PageSchema path="/case-studies" />
       <PageHero image="evidence" crumbs={[['How we measure results']]} label="Evidence first" title="How we measure results." lede="We publish a story only with the client’s permission and evidence for what changed." />
       <Section id="method" label="What a story shows" title="Before, work done and after.">
         <ol className={s.flow} data-sequence="">

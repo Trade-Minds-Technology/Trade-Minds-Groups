@@ -22,8 +22,14 @@ const config: NextConfig = {
       return { beforeFiles: block ? [{ source: '/photos/:path*', destination: '/unavailable-photo' }] : [] };
     },
     async headers() {
-      // The preview stays private: no indexing, whatever a crawler does with robots.txt.
-      return [{ source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }, { key: 'X-Content-Type-Options', value: 'nosniff' }, { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' }] }];
+      const headers = [
+        { key: 'X-Content-Type-Options', value: 'nosniff' },
+        { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+      ];
+      if (process.env.SITE_MODE !== 'public' || process.env.RELEASE_APPROVED !== 'yes' || process.env.PHOTOS_APPROVED !== 'yes') {
+        headers.push({ key: 'X-Robots-Tag', value: 'noindex, nofollow' });
+      }
+      return [{ source: '/:path*', headers }];
     },
   }),
 };

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { office, directions, officeAddress } from '@/content/company';
+import { siteUrl, websiteLabel } from '@/lib/seo';
 import { navigation } from '@/lib/navigation';
 import { assetPath, canLink } from '@/lib/site';
 import s from './Footer.module.css';
@@ -27,7 +28,7 @@ export function Footer() {
           ))}
         </div>
         <div className={s.bottom}>
-          <p className={s.colophon}>© {new Date().getFullYear()} {office.name} · <a href={office.url}>{office.domain}</a></p>
+          <p className={s.colophon}>© {new Date().getFullYear()} {office.name} · <a href={siteUrl.href}>{websiteLabel}</a></p>
           <a href="#main" className={s.top}>Back to top <span aria-hidden="true">↑</span></a>
         </div>
       </div>

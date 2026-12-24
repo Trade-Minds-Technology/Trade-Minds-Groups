@@ -1,19 +1,21 @@
 import { DesignMotion } from '@/components/DesignMotion';
 import { SystemsChapter } from '@/components/SystemsChapter';
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
+import { PageSchema } from '@/components/PageSchema';
 import { Band, Cta, PageHero, Section, Disclosure } from '@/components/ui';
 import { systems, delivery, systemFaq } from '@/content/systems';
 import { gate } from '@/lib/gate';
 import { route } from '@/lib/site';
 import s from '@/components/pages.module.css';
 
-export const metadata: Metadata = { title: 'Business Management Systems', description: 'Industry workflows connecting website, content management and CRM.' };
+export const metadata = pageMetadata('/solutions/business-management-systems');
 
 export default function Catalogue() {
   gate(11);
   const named = systems.filter((x) => route(x.id));
   return (
     <>
+      <PageSchema path="/solutions/business-management-systems" />
       <DesignMotion/>
       <PageHero image="operations" crumbs={[['Solutions'], ['Business Management Systems']]} label="Website · CMS · CRM" title="One connected system, shaped around your workflow." lede="We map how work moves through your business before recommending software.">
         <div className="actions"><Cta href="/contact?service=technologies">Request a guided demonstration</Cta></div>

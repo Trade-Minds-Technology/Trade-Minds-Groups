@@ -1,8 +1,12 @@
 import type { MetadataRoute } from 'next';
+import { discoverable, siteUrl } from '@/lib/seo';
 
 export const dynamic = 'force-static';
 
-// The preview is private: nothing may be crawled.
 export default function robots(): MetadataRoute.Robots {
-  return { rules: { userAgent: '*', disallow: '/' } };
+  if (!discoverable) return { rules: { userAgent: '*', disallow: '/' } };
+  return {
+    rules: { userAgent: '*', allow: siteUrl.pathname },
+    sitemap: new URL('sitemap.xml', siteUrl).href,
+  };
 }

@@ -1,5 +1,6 @@
 import { DesignMotion } from '@/components/DesignMotion';
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
+import { PageSchema } from '@/components/PageSchema';
 import Link from 'next/link';
 import { Band, Cta, Disclosure, PageHero, Section } from '@/components/ui';
 import { Icon } from '@/components/Icon';
@@ -10,12 +11,13 @@ import { gate } from '@/lib/gate';
 import { showPrivateReview } from '@/lib/site';
 import s from '@/components/pages.module.css';
 
-export const metadata: Metadata = { title: 'About', description: 'Why Trade Minds Groups exists, what it values and how its five divisions work together.' };
+export const metadata = pageMetadata('/about');
 
 export default function About() {
   gate(2);
   return (
     <>
+      <PageSchema path="/about" />
       <DesignMotion/>
       <PageHero image="group" crumbs={[['About']]} label="About the group" title="Built to close the gap between advice and action." lede="Trade Minds Groups brings strategy, marketing, hiring, training and business systems together for small and medium-sized businesses.">
         <div className="actions"><Cta href="/solutions/trade-minds-one">See the connected programme</Cta><Cta href="/founder-story" variant="text">Read the founder story</Cta></div>

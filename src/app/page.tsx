@@ -1,6 +1,8 @@
 import { FirstQuarter, ToolLinks } from '@/components/HomeHighlights';
 import { Experience, Belief, Reality, Stories, Questions } from '@/components/DesignChapters';
 import { Industries } from '@/components/Industries';
+import { pageMetadata } from '@/lib/seo';
+import { PageSchema } from '@/components/PageSchema';
 import { DesignMotion } from '@/components/DesignMotion';
 import Link from 'next/link';
 import { Cta, Photo } from '@/components/ui';
@@ -16,6 +18,8 @@ import { photo } from '@/content/photos';
 import { systems } from '@/content/systems';
 import { assetPath, canLink, route, onHold } from '@/lib/site';
 import s from './home.module.css';
+
+export const metadata = pageMetadata('/');
 
 const dayRange = (when: string) => when.replace('Days ', '').split('–').map(Number);
 
@@ -51,6 +55,7 @@ export default function Home() {
 
   return (
     <>
+      <PageSchema path="/" />
       <DesignMotion />
       <section data-section="01" id="home" className={s.hero} aria-labelledby="home-title">
         <HeroMotion />
@@ -58,7 +63,7 @@ export default function Home() {
           <div className={s.lead}>
             <p className="label">Business growth &amp; transformation</p>
             <h1 id="home-title"><span>Build a Better</span> <span>Business. <em>Grow</em></span> <em className={s.last}>Without Boundaries.<svg className={s.underline} viewBox="0 0 340 14" aria-hidden="true" fill="none"><path d="M3 10Q144 -2 337 8" pathLength="1" stroke="currentColor" strokeWidth="4" strokeLinecap="round" /></svg></em></h1>
-            <p className={s.copy}>We help business owners win customers, build capable teams and improve day-to-day operations. Choose one specialist team or bring all five together with Trade Minds ONE.</p>
+            <p className={s.copy}>Our Coimbatore team helps SMEs grow sales, build their brand, hire and train people, and automate daily work. Choose one division or connect all five with Trade Minds ONE.</p>
             <div className={s.actions}>
               <Cta href="/solutions/trade-minds-one">Discover Trade Minds ONE</Cta>
               <Link className={s.walk} href="/#divisions">See all divisions<Icon name="drop" /></Link>

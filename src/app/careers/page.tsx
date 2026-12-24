@@ -1,4 +1,5 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
+import { PageSchema } from '@/components/PageSchema';
 import { gate } from '@/lib/gate';
 import { Band, Cta, PageHero, Section } from '@/components/ui';
 import { Icon } from '@/components/Icon';
@@ -6,14 +7,12 @@ import { office } from '@/content/company';
 import { divisions } from '@/content/divisions';
 import { CareerTeams } from './CareerTeams';
 
-export const metadata: Metadata = {
-  title:'Careers at Trade Minds Groups',
-  description:'Explore the work of our five specialist teams and contact Trade Minds Groups in Coimbatore about career opportunities.',
-};
+export const metadata = pageMetadata('/careers');
 
 export default function Careers() {
   gate(21);
   return <>
+    <PageSchema path="/careers" />
     <PageHero image="desk" crumbs={[[ 'Careers' ]]} label="Careers at Trade Minds Groups"
       title={<>Help businesses <em>grow.</em></>}
       lede="From coaching sales teams to building software, our five divisions help business owners solve everyday problems. Find where your skills fit.">
